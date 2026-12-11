@@ -1,0 +1,12 @@
+{
+  "webcraft-auto-summon": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/auto-summon.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

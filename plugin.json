@@ -1,0 +1,18 @@
+{
+  "name": "webcraft-agent",
+  "displayName": "WebCraft Agent",
+  "description": "Auto-summoned full-stack web, dashboard, live-service, and application engineering agent with autonomous two-tier skill routing, JS Mastery workflow phases, anti-slop copy gates, and AI watermark removal.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "SilvereWolf",
+    "url": "https://github.com/SilvereWolf"
+  },
+  "homepage": "https://github.com/SilvereWolf/webcraft-agent",
+  "repository": "https://github.com/SilvereWolf/webcraft-agent",
+  "suggestedPrompts": [
+    "Build a high-converting SaaS landing page with clean human copy and verified layout",
+    "Architect and build a real-time analytics dashboard with tests and code review",
+    "Use webcraft on https://example.com to audit, test, capture visual evidence, and upgrade the site"
+  ]
+}

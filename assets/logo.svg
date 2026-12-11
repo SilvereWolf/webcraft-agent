@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="wc-bg" x1="28" y1="28" x2="228" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="wc-accent" x1="56" y1="64" x2="204" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="52%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="wc-spark" x1="156" y1="48" x2="212" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app frame inside 10% safe margin (26px inset on 256px canvas) -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#wc-bg)" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="4"/>
+
+  <!-- Browser top bar -->
+  <path d="M26 70C26 45.6995 45.6995 26 70 26H186C210.301 26 230 45.6995 230 70V84H26V70Z" fill="#1E293B" fill-opacity="0.9"/>
+  <line x1="26" y1="84" x2="230" y2="84" stroke="#64748B" stroke-opacity="0.45" stroke-width="3"/>
+
+  <!-- Window dots -->
+  <circle cx="58" cy="55" r="7" fill="#F87171"/>
+  <circle cx="82" cy="55" r="7" fill="#FBBF24"/>
+  <circle cx="106" cy="55" r="7" fill="#34D399"/>
+
+  <!-- Central routing / craft node graph (W-prism) -->
+  <path d="M58 118L84 176L128 134L172 176L198 118" stroke="url(#wc-accent)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Node anchors representing skill routing & quality gates -->
+  <circle cx="58" cy="118" r="9" fill="#38BDF8" stroke="#0F172A" stroke-width="3"/>
+  <circle cx="128" cy="134" r="10" fill="#A5B4FC" stroke="#0F172A" stroke-width="3"/>
+  <circle cx="198" cy="118" r="9" fill="#2DD4BF" stroke="#0F172A" stroke-width="3"/>
+  <circle cx="84" cy="176" r="8" fill="#6366F1" stroke="#F8FAFC" stroke-width="2.5"/>
+  <circle cx="172" cy="176" r="8" fill="#2DD4BF" stroke="#F8FAFC" stroke-width="2.5"/>
+
+  <!-- Verification spark in top-right chrome -->
+  <path d="M188 41L192 51L202 55L192 59L188 69L184 59L174 55L184 51L188 41Z" fill="url(#wc-spark)"/>
+</svg>

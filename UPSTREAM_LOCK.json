@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-11T10:18:00Z",
+  "upstreams": [
+    {
+      "id": "jsmastery-skills",
+      "repo": "jsmastery-pro/skills",
+      "url": "https://github.com/jsmastery-pro/skills.git",
+      "branch": "main",
+      "commit": "43b69e44c9ca905fe3a3418ccdf4102255e20d40",
+      "commitDate": "2026-08-07T17:42:39+05:30",
+      "license": "MIT",
+      "mode": "verbatim",
+      "bundledSkills": [
+        "scope",
+        "audit",
+        "architect",
+        "develop",
+        "check",
+        "test",
+        "document",
+        "sync",
+        "debug"
+      ]
+    },
+    {
+      "id": "no-ai-slop",
+      "repo": "petergyang/no-ai-slop",
+      "url": "https://github.com/petergyang/no-ai-slop.git",
+      "branch": "main",
+      "commit": "000650b156983f5159695b441477f4e63b25dc85",
+      "commitDate": "2026-09-01T21:19:00-07:00",
+      "license": "MIT",
+      "mode": "verbatim",
+      "bundledSkills": [
+        "no-ai-slop"
+      ]
+    },
+    {
+      "id": "stop-slop",
+      "repo": "hardikpandya/stop-slop",
+      "url": "https://github.com/hardikpandya/stop-slop.git",
+      "branch": "main",
+      "commit": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "commitDate": "2026-03-18T00:20:36+05:30",
+      "license": "MIT",
+      "mode": "verbatim",
+      "bundledSkills": [
+        "stop-slop"
+      ]
+    },
+    {
+      "id": "remove-ai-watermarks",
+      "repo": "wiltodelta/remove-ai-watermarks",
+      "url": "https://github.com/wiltodelta/remove-ai-watermarks.git",
+      "branch": "main",
+      "commit": "4c82bfcadc904d2b90a86e257a03edfc44a18b37",
+      "commitDate": "2026-12-10T21:32:39-08:00",
+      "license": "Apache-2.0",
+      "mode": "verbatim",
+      "bundledSkills": [
+        "remove-ai-watermarks"
+      ]
+    },
+    {
+      "id": "skill-router",
+      "repo": "Liber1917/skill-router",
+      "url": "https://github.com/Liber1917/skill-router.git",
+      "branch": "main",
+      "commit": "e10e884d3c7b9652ab7029f6f384f7d1fe9d613c",
+      "commitDate": "2026-05-15T23:37:34+08:00",
+      "license": "MIT (declared in upstream README.md; no root LICENSE file)",
+      "mode": "adapted",
+      "bundledSkills": [
+        "skill-router"
+      ]
+    }
+  ]
+}
