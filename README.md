@@ -4,23 +4,24 @@
   <img src="assets/logo.svg" alt="WebCraft Agent logo" width="128" height="128" />
 </p>
 
-**`webcraft-agent`** is an auto-summoned engineering agent and Antigravity plugin (with a Claude Code adapter) for building, auditing, testing, and shipping **websites, 2.5D parallax & Live2D web experiences, dashboards, backend APIs, live services, and full-stack applications**.
+**`webcraft-agent`** is a web engineering agent for Codex, Antigravity, and Claude Code. It builds, audits, tests, and ships **websites, 2.5D parallax & Live2D web experiences, dashboards, backend APIs, live services, and full-stack applications**. It can also map an existing project for handoff or design an ICM workspace for a repeatable process.
 
-Instead of relying on one-shot prompts that produce unarchitected code, weak backends, slow Core Web Vitals, generic AI prose, and watermarked assets, `webcraft-agent` unites eight specialized open-source skill projects behind an autonomous two-tier router and a `PreInvocation` auto-summon hook.
+Webcraft’s router selects from nine open-source skill projects and any relevant local skills. Antigravity also provides a `PreInvocation` auto-summon hook.
 
 ---
 
-## Why These Eight Projects Were Combined
+## Bundled projects
 
 Each upstream project covers a distinct failure mode in full-stack web, visual, and service delivery:
 
 | Component | Upstream Repo | Problem It Solves Together With the Rest |
 | --- | --- | --- |
 | **Engineering Lifecycle (9 skills)** | [`jsmastery-pro/skills`](https://github.com/jsmastery-pro/skills) | Prevents ad-hoc code generation by sequencing `scope -> audit -> architect -> develop -> check verify -> test -> check review -> document -> sync` (and `debug`), keeping durable state in `AGENTS.md`, `docs/scope/`, and `docs/specs/`. |
+| **Workspace design (1 skill)** | [`RinDig/icm-architect`](https://github.com/RinDig/icm-architect) | Maps projects for handoff and designs agent workspaces with a routing file and per-stage instructions. |
 | **Web Quality & Lighthouse 13+ (6 skills)** | [`addyosmani/web-quality-skills`](https://github.com/addyosmani/web-quality-skills) | Adds evidence-led audits for Core Web Vitals (`LCP`, `INP`, `CLS`), runtime performance, WCAG 2.2 accessibility, technical SEO, and security best practices instead of guessing optimizations. |
 | **Backend Systems Engineering (1 skill)** | [`codewithowais/senior-backend-dev`](https://github.com/codewithowais/senior-backend-dev) | Grounds APIs (REST, GraphQL, gRPC), database schemas/migrations, ADRs, and failure-mode design across Node.js/TypeScript, Python, Java, Go, and Rust. |
 | **2.5D Parallax & Live2D Visuals (2 skills)** | [`EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`](https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library) | Adds scroll-driven 4K 2.5D multi-plane parallax websites (`nano-banana-parallax`) and zero-dependency WebGL interactive avatars (`nano-banana-live2d`), with generated assets routed straight through `remove-ai-watermarks` before shipping. |
-| **Autonomous Router (1 skill)** | [`Liber1917/skill-router`](https://github.com/Liber1917/skill-router) | Reads plain-English requests (or pasted URLs), discovers all 22 bundled skills plus local specialists, chooses workflow depth (`Alpha` vs `Beta/GA`), and outputs a grep-able `[skill-router]` audit trail. |
+| **Autonomous Router (1 skill)** | [`Liber1917/skill-router`](https://github.com/Liber1917/skill-router) | Reads plain-English requests (or pasted URLs), discovers all 23 bundled skills plus local specialists, chooses workflow depth (`Alpha` vs `Beta/GA`), and outputs a grep-able `[skill-router]` audit trail. |
 | **Structural Copy Rules (1 skill)** | [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) | Acts as Stage 1 during drafting: eliminates throat-clearing openers, em-dash crutches, passive inanimate agency, and binary contrasts with a 5-dimension `35/50` scorecard. |
 | **Voice-Preserving Edit (1 skill)** | [`petergyang/no-ai-slop`](https://github.com/petergyang/no-ai-slop) | Acts as Stage 2 before delivery: runs a minimum-effective editorial pass so headlines, UI microcopy, and docs keep crisp human voice instead of becoming bland corporate text. |
 | **AI Provenance Hygiene (1 skill)** | [`wiltodelta/remove-ai-watermarks`](https://github.com/wiltodelta/remove-ai-watermarks) | Audits and strips visible AI watermarks, C2PA/EXIF/XMP metadata, audio marks, and text provenance from **user-owned** AI media before shipping (never touching third-party stock assets). |
@@ -31,7 +32,7 @@ Each upstream project covers a distinct failure mode in full-stack web, visual, 
 
 ## How to Invoke It (Greenfield & Existing Websites)
 
-### 1. Automatic Invocation (Zero Syntax Required)
+### 1. Automatic invocation in Antigravity
 With the plugin active, both `rules/AGENTS.md` and `hooks/auto-summon.py` (`PreInvocation`) detect build/app intents automatically:
 - *"Build a SaaS analytics dashboard with billing webhooks and user roles."* Auto-selects **`Beta/GA`** depth (pairing `architect` + `senior-backend-dev` + `web-quality-audit`).
 - *"Create a fast landing page for an architectural studio."* Auto-selects **`Alpha`** depth (including `web-quality-audit` for SEO, WCAG 2.2 accessibility, and CWV).
@@ -60,6 +61,23 @@ When triggered on an existing URL, `skill-router` automatically sequences:
 ---
 
 ## Installation
+
+### Codex desktop
+
+From the Webcraft checkout, build the local Codex package, register its marketplace, and install it:
+
+```bash
+python3 scripts/build-codex-plugin.py
+codex plugin marketplace add "$PWD"
+codex plugin add webcraft-agent@webcraft-local
+```
+
+In a new local Codex chat, type `@webcraft-agent`, select the plugin, then enter your task.
+
+- `@webcraft-agent Map this repo for handoff. Show me the proposed layout first.` Webcraft uses ICM to inspect the project. It waits for approval before reorganizing existing files.
+- `@webcraft-agent Fix the mobile menu.` Webcraft uses its debugging workflow.
+
+After updating the checkout, rerun the build command and `codex plugin add webcraft-agent@webcraft-local` to refresh the installed copy. Start a new chat to load it.
 
 ### Quick Install (macOS / Linux)
 
@@ -104,7 +122,9 @@ Full architectural documentation also lives in [docs/architecture.md](docs/archi
 ```mermaid
 flowchart TB
     User["User Request (Build, Audit URL, Dashboard, Backend, 2.5D Parallax, Live2D)"]
-    Host["Antigravity / Claude Code Host Runtime"]
+    Host["Antigravity Host Runtime"]
+    Codex["Codex (explicit Webcraft invocation)"]
+    Claude["Claude Code agent adapter"]
 
     subgraph Plugin["webcraft-agent Plugin Bundle"]
         Manifest["plugin.json (Manifest + Metadata)"]
@@ -119,8 +139,9 @@ flowchart TB
         AuditLog["[skill-router] Grep-able Audit Trail"]
     end
 
-    subgraph Tier1["Tier 1: 22 Bundled Core Skills"]
+    subgraph Tier1["Tier 1: 23 Bundled Core Skills"]
         direction TB
+        ICM["icm-architect (workspace design and handoff maps)"]
         JSM["JS Mastery Lifecycle (9: scope, audit, architect, develop, check, test, document, sync, debug)"]
         WQ["Web Quality Suite (6: web-quality-audit, core-web-vitals, performance, accessibility, seo, best-practices)"]
         SBD["Backend Engineering (1: senior-backend-dev APIs, DB schemas, ADRs, reliability)"]
@@ -136,6 +157,10 @@ flowchart TB
     end
 
     User --> Host
+    User --> Codex
+    User --> Claude
+    Codex -->|"Codex entry skill"| Agent
+    Claude --> SR
     Host -->|"invocationNum == 0"| HookCfg
     HookCfg --> HookPy
     Host --> Rule
@@ -175,7 +200,7 @@ sequenceDiagram
     else Web / Dashboard / Backend / Visual / URL Intent Detected
         Hook-->>H: systemMessage ("[webcraft-agent] Auto-summon active")
         H->>W: Summon webcraft-agent (via rule + hook)
-        W->>R: Enter ENTRY GUARD -> SCAN (22 Tier-1 + Tier-2)
+        W->>R: Enter ENTRY GUARD -> SCAN (23 Tier-1 + Tier-2)
         R-->>W: [skill-router] Selected Depth + Pipeline Plan
 
         loop Feature / Backend / Visual / Upgrade Loop
@@ -214,7 +239,7 @@ stateDiagram-v2
     PassThrough --> [*]
 
     EntryGuard --> ScanSkills : Website, dashboard, 2.5D/Live2D, backend/API, URL audit, or bug detected
-    ScanSkills --> MatchAndScore : 22 Tier-1 bundled + N Tier-2 local skills indexed
+    ScanSkills --> MatchAndScore : 23 Tier-1 bundled + N Tier-2 local skills indexed
 
     MatchAndScore --> AutoLoadHigh : Confidence >= 0.85 or clear workflow phase
     MatchAndScore --> Disambiguate : Medium conflict or Low < 0.50
@@ -281,13 +306,14 @@ flowchart LR
 
 ---
 
-## Bundled Skills Matrix (22 Tier-1 Skills)
+## Bundled Skills Matrix (23 Tier-1 Skills)
 
 | Skill | Role | Upstream Source |
 | --- | --- | --- |
 | `scope` | Coarse living scope & workflow depth selector (`docs/scope/`) | `jsmastery-pro/skills` |
 | `audit` | Codebase discovery & `AGENTS.md` context bootstrapper | `jsmastery-pro/skills` |
 | `architect` | Load-bearing decisions & build specs (`docs/specs/`) | `jsmastery-pro/skills` |
+| `icm-architect` | Design an agent workspace, map a repository for handoff, or propose a folder reorganization | `RinDig/icm-architect` |
 | `develop` | Spec-gated implementation for UI & backend logic | `jsmastery-pro/skills` |
 | `check` | Runtime verification (`/check verify`) & fresh-model review (`/check review`) | `jsmastery-pro/skills` |
 | `test` | Test suite & regression test generation | `jsmastery-pro/skills` |
@@ -325,6 +351,8 @@ To pull future updates from upstream skills while preserving the adapted English
 ```bash
 ./scripts/sync-upstream.sh
 ```
+
+To restore only the ICM bundle at the revision recorded in `UPSTREAM_LOCK.json`, run `./scripts/sync-upstream.sh icm-architect`.
 
 ---
 

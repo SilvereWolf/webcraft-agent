@@ -71,6 +71,15 @@ DEBUG_SIGNAL_RE = re.compile(
     re.IGNORECASE,
 )
 
+WORKSPACE_REQUEST_RE = re.compile(
+    r"^(?:please\s+)?(?:(?:can|could)\s+you\s+)?"
+    r"(?:use\s+icm-architect|(?:build|create|design|plan|propose)\s+(?:(?:an?|the)\s+)?icm\s+workspace"
+    r"|(?:restructure|organize|convert)\s+(?:(?:this|the|our)\s+)?(?:repo(?:sitory)?|project|folder|vault)"
+    r"\s+(?:into|as)\s+(?:(?:an?|the)\s+)?icm\s+workspace"
+    r"|map\s+(?:(?:this|the|our)\s+)?(?:repo(?:sitory)?|project|workspace)\s+for\s+(?:a\s+)?handoff)\b",
+    re.IGNORECASE,
+)
+
 
 def classify_intent(prompt: str) -> tuple[bool, str, str]:
     """Return (should_summon, recommended_depth, category)."""
@@ -89,13 +98,15 @@ def classify_intent(prompt: str) -> tuple[bool, str, str]:
     has_action = bool(ACTION_VERB_RE.search(text_no_urls))
     has_target = bool(TARGET_NOUN_RE.search(text_no_urls))
 
-    if not explicit:
-        if QA_OPENER_RE.search(text_no_urls) and not has_url:
-            return False, "", ""
-        if not (has_action and (has_target or has_url)):
-            return False, "", ""
+    if not explicit and QA_OPENER_RE.search(text_no_urls) and not has_url:
+        return False, "", ""
+    request = re.sub(r"^\s*@webcraft(?:-agent)?\b[\s,:]*", "", text_no_urls, flags=re.IGNORECASE)
+    if WORKSPACE_REQUEST_RE.match(request):
+        return True, "Workspace", "icm-architect"
+    if not (explicit or (has_action and (has_target or has_url))):
+        return False, "", ""
 
-    if DEBUG_SIGNAL_RE.search(text_no_urls) and not re.search(
+    if DEBUG_SIGNAL_RE.search(request) and not re.search(
         r"\b(?:build|create|scaffold|redesign|audit)\b", text_no_urls, re.IGNORECASE
     ):
         depth = "Debug"
@@ -154,7 +165,7 @@ def build_directive(depth: str, category: str) -> dict[str, Any]:
     message = (
         f"[webcraft-agent] Auto-summon active (recommended depth: {depth}, trigger: {category}). "
         "Route this task through `webcraft-agent` using `[skill-router]` "
-        "(22 Tier 1 bundled skills: JS Mastery + Web Quality/Lighthouse + Senior Backend + 2.5D Parallax/Live2D + quality gates, "
+        "(Tier 1 bundled skills including ICM workspace design, JS Mastery, Web Quality/Lighthouse, Senior Backend, 2.5D Parallax/Live2D and quality gates, "
         "plus Tier 2 local specialists; include live `browser`/`web-perf` evidence capture when inspecting a URL). "
         "Mandatory exit gates: `stop-slop` -> `no-ai-slop` on all human-facing UI copy and docs, "
         "and `remove-ai-watermarks` on any generated or user-owned AI media/text assets. "

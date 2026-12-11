@@ -99,6 +99,28 @@ class TestAutoSummonHook(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assert_strict_directive(data, "recommended depth: Beta/GA")
 
+    def test_handoff_and_workspace_requests_load_icm(self) -> None:
+        for prompt in [
+            "@webcraft-agent map this repo for handoff",
+            "Design an ICM workspace",
+            "@webcraft-agent propose an ICM workspace for reviewing briefs",
+            "@webcraft-agent restructure this repository into an ICM workspace",
+        ]:
+            with self.subTest(prompt=prompt):
+                code, data = run_hook(self._payload(prompt, conversation_id=prompt))
+                self.assertEqual(code, 0)
+                self.assert_strict_directive(data, "recommended depth: Workspace, trigger: icm-architect")
+
+    def test_explicit_debug_request_keeps_debug_depth(self) -> None:
+        for prompt in [
+            "@webcraft-agent fix the mobile menu",
+            "@webcraft-agent fix the crashing Design an ICM Workspace button",
+        ]:
+            with self.subTest(prompt=prompt):
+                code, data = run_hook(self._payload(prompt, conversation_id=prompt))
+                self.assertEqual(code, 0)
+                self.assert_strict_directive(data, "recommended depth: Debug")
+
     def test_mid_turn_invocation_num_nonzero_is_noop(self) -> None:
         code, data = run_hook(
             self._payload("Build a SaaS dashboard", invocation_num=1)
@@ -140,6 +162,8 @@ class TestAutoSummonHook(unittest.TestCase):
             "hi",
             "What is a React dashboard?",
             "Explain how REST APIs work",
+            "Explain how to design an ICM workspace",
+            "Do not use icm-architect",
             "Write a quick bash script to rename *.jpg files",
             "Run ls -la in my home folder",
         ]:

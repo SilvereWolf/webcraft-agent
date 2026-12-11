@@ -15,6 +15,7 @@
 ## Key Adaptations for `webcraft-agent`
 1. **English-only specification** (replacing bilingual Chinese/English prompts and triggers).
 2. **Autonomous Load Guard**: High-confidence matches auto-load immediately without pausing for confirmation per step, pausing only on genuine ambiguity or `/architect` load-bearing decisions.
-3. **Two-Tier Priority**: Tier 1 prioritizes the 13 bundled `webcraft-agent` skills; Tier 2 pulls in local specialist skills (such as `cloudflare`, `web-perf`, `figma`, `modern-web-guidance`) on demand.
+3. **Two-Tier Priority**: Tier 1 prioritizes the 23 bundled `webcraft-agent` skills; Tier 2 pulls in local specialist skills (such as `cloudflare`, `web-perf`, `figma`, `modern-web-guidance`) on demand.
 4. **Dynamic Workflow Depth**: Selects JS Mastery `Alpha` for quick websites/landing pages vs `Beta`/`GA` for dashboards, SaaS apps, and live services.
-5. **Mandatory Exit Gates**: Binds `stop-slop -> no-ai-slop` (human-facing copy only) and `remove-ai-watermarks` (user-owned AI assets) into every routed build/audit pipeline, plus an explicit Existing-URL Audit/Record/Test/Upgrade path.
+5. **Workspace design**. Routes explicit ICM, agent-context, and file-based workflow design requests to `icm-architect`. Existing workspace migrations require approval of the migration map.
+6. **Mandatory Exit Gates**: Binds `stop-slop -> no-ai-slop` (human-facing copy only) and `remove-ai-watermarks` (user-owned AI assets) into every routed build/audit pipeline, plus an explicit Existing-URL Audit/Record/Test/Upgrade path.

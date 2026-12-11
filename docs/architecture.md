@@ -1,6 +1,6 @@
 # WebCraft Agent Architecture & UML Diagrams
 
-This document details how `webcraft-agent` integrates Antigravity's plugin layer, `PreInvocation` hook enforcement, `Liber1917/skill-router`, `jsmastery-pro/skills`, `addyosmani/web-quality-skills`, `codewithowais/senior-backend-dev`, `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`, `hardikpandya/stop-slop`, `petergyang/no-ai-slop`, and `wiltodelta/remove-ai-watermarks`.
+This document details how `webcraft-agent` integrates Antigravity's plugin layer, `PreInvocation` hook enforcement, `Liber1917/skill-router`, `RinDig/icm-architect`, `jsmastery-pro/skills`, `addyosmani/web-quality-skills`, `codewithowais/senior-backend-dev`, `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`, `hardikpandya/stop-slop`, `petergyang/no-ai-slop`, and `wiltodelta/remove-ai-watermarks`.
 
 ---
 
@@ -9,7 +9,9 @@ This document details how `webcraft-agent` integrates Antigravity's plugin layer
 ```mermaid
 flowchart TB
     User["User Request (Build, Audit URL, Dashboard, Backend, 2.5D Parallax, Live2D)"]
-    Host["Antigravity / Claude Code Host Runtime"]
+    Host["Antigravity Host Runtime"]
+    Codex["Codex (explicit Webcraft invocation)"]
+    Claude["Claude Code agent adapter"]
 
     subgraph Plugin["webcraft-agent Plugin Bundle"]
         Manifest["plugin.json (Manifest + Metadata)"]
@@ -24,8 +26,9 @@ flowchart TB
         AuditLog["[skill-router] Grep-able Audit Trail"]
     end
 
-    subgraph Tier1["Tier 1: 22 Bundled Core Skills"]
+    subgraph Tier1["Tier 1: 23 Bundled Core Skills"]
         direction TB
+        ICM["Workspace design (icm-architect)"]
         JSM["JS Mastery Lifecycle (9: scope, audit, architect, develop, check, test, document, sync, debug)"]
         WQ["Web Quality Suite (6: web-quality-audit, core-web-vitals, performance, accessibility, seo, best-practices)"]
         SBD["Backend Engineering (1: senior-backend-dev APIs, DB schemas, ADRs, reliability)"]
@@ -41,6 +44,10 @@ flowchart TB
     end
 
     User --> Host
+    User --> Codex
+    User --> Claude
+    Codex -->|"Codex entry skill"| Agent
+    Claude --> SR
     Host -->|"invocationNum == 0"| HookCfg
     HookCfg --> HookPy
     Host --> Rule
@@ -82,7 +89,7 @@ sequenceDiagram
     else Web / Dashboard / Backend / Visual / URL Intent Detected
         Hook-->>H: systemMessage ("[webcraft-agent] Auto-summon active")
         H->>W: Summon webcraft-agent (via rule + hook)
-        W->>R: Enter ENTRY GUARD -> SCAN (22 Tier-1 + Tier-2)
+        W->>R: Enter ENTRY GUARD -> SCAN (23 Tier-1 + Tier-2)
         R-->>W: [skill-router] Selected Depth + Pipeline Plan
 
         loop Feature / Backend / Visual / Upgrade Loop
@@ -123,7 +130,7 @@ stateDiagram-v2
     PassThrough --> [*]
 
     EntryGuard --> ScanSkills : Website, dashboard, 2.5D/Live2D, backend/API, URL audit, or bug detected
-    ScanSkills --> MatchAndScore : 22 Tier-1 bundled + N Tier-2 local skills indexed
+    ScanSkills --> MatchAndScore : 23 Tier-1 bundled + N Tier-2 local skills indexed
 
     MatchAndScore --> AutoLoadHigh : Confidence >= 0.85 or clear workflow phase
     MatchAndScore --> Disambiguate : Medium conflict or Low < 0.50
@@ -161,6 +168,7 @@ stateDiagram-v2
 flowchart LR
     Req["Incoming Request"] --> Type{"Classify Task Archetype"}
 
+    Type -->|"Agent workspace or file-based process"| ICM["icm-architect: choose form and design contracts"]
     Type -->|"Quick Website / Landing Page"| Alpha["Depth: Alpha"]
     Type -->|"Interactive 2.5D Parallax / Live2D Web"| Visuals["Depth: Alpha or Beta (Visuals)"]
     Type -->|"Dashboard / SaaS / Full-Stack App"| Beta["Depth: Beta or GA"]

@@ -1,0 +1,13 @@
+{
+  "name": "webcraft-agent",
+  "version": "1.3.0",
+  "description": "Plan, build, review, and test web projects with Webcraft, or map recurring work into stages, handoffs, and checks.",
+  "skills": ["./adapters/codex/skills/", "./skills/"],
+  "interface": {
+    "displayName": "webcraft-agent",
+    "shortDescription": "Build web projects and map workspace handoffs.",
+    "developerName": "SilvereWolf",
+    "category": "Coding",
+    "defaultPrompt": ["Plan the next change to this project."]
+  }
+}

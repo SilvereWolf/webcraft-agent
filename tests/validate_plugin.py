@@ -28,6 +28,7 @@ EXPECTED_SKILLS = [
     "scope",
     "audit",
     "architect",
+    "icm-architect",
     "develop",
     "check",
     "test",
@@ -51,6 +52,7 @@ EXPECTED_SKILLS = [
 
 EXPECTED_UPSTREAMS = {
     "jsmastery-skills",
+    "icm-architect",
     "no-ai-slop",
     "stop-slop",
     "remove-ai-watermarks",
@@ -172,7 +174,7 @@ def validate() -> list[str]:
         if fm.get("name") != "webcraft-agent":
             fail("adapters/claude-code/webcraft-agent.md name must be 'webcraft-agent'", errors)
 
-    # 5. All 20 skills
+    # 5. Bundled skills
     skills_dir = REPO_ROOT / "skills"
     for skill_name in EXPECTED_SKILLS:
         skill_md = skills_dir / skill_name / "SKILL.md"
@@ -207,6 +209,10 @@ def validate() -> list[str]:
         "README.md",
         "docs/architecture.md",
         "docs/skill-routing-guide.md",
+        "skills/icm-architect/LICENSE",
+        "skills/icm-architect/references/forms.md",
+        "skills/icm-architect/assets/templates/stage-CONTEXT.md",
+        "skills/icm-architect/scripts/links.py",
         "skills/nano-banana-parallax/NOTICE",
         "skills/nano-banana-parallax/scripts/backdrop_key.mjs",
         "skills/nano-banana-live2d/NOTICE",

@@ -18,8 +18,9 @@ Do **NOT** summon `webcraft-agent` when:
 
 When `webcraft-agent` is summoned, the active workflow MUST:
 
-1. **Route via `skill-router` (`skills/skill-router/SKILL.md`)** using `[skill-router]` audit prefixes across **Tier 1** (the 22 bundled core skills) and **Tier 2** (local domain specialists such as `web-perf`, `modern-web-guidance`, `cloudflare`, `figma`, `browser`).
+1. **Route via `skill-router` (`skills/skill-router/SKILL.md`)** using `[skill-router]` audit prefixes across **Tier 1** (the 23 bundled core skills) and **Tier 2** (local domain specialists such as `web-perf`, `modern-web-guidance`, `cloudflare`, `figma`, `browser`).
 2. **Follow Dynamic Engineering Depth & Specialist Pairing**:
+   - **Agent workspace design**. When the requested deliverable is an ICM workspace, context map, or repeatable file-based workflow, load `icm-architect`. Propose a migration map and wait for approval before reorganizing an existing workspace.
    - **Quick Website / Landing Page**: `Alpha` (`scope` -> `architect` if undecided -> `develop` -> `web-quality-audit` -> `check verify`).
    - **Interactive 2.5D Parallax / Live2D Web Visuals**: `Alpha` / `Beta` (`scope` -> `nano-banana-parallax` or `nano-banana-live2d` using Antigravity's built-in `image-generator` subagent by default with zero API key, or `EVOLINK_API_KEY` if set -> `web-quality-audit` -> `check verify`, with `remove-ai-watermarks` on generated image layers).
    - **Dashboard / SaaS / Full-Stack / Backend / Live Service / Existing URL Upgrade**: `Beta / GA` (`audit` + `scope` -> `architect` + `senior-backend-dev` for APIs/schemas/ADRs -> `develop` -> `web-quality-audit` / `core-web-vitals` / `performance` / `accessibility` / `seo` / `best-practices` -> `check verify` -> `test` -> `check review` -> `document` -> `sync`).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T10:18:00Z",
+  "generatedAt": "2026-12-11T15:37:33Z",
   "upstreams": [
     {
       "id": "jsmastery-skills",
@@ -118,6 +118,19 @@
       "bundledSkills": [
         "nano-banana-parallax",
         "nano-banana-live2d"
+      ]
+    },
+    {
+      "id": "icm-architect",
+      "repo": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect.git",
+      "branch": "main",
+      "commit": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+      "commitDate": "2026-10-23T22:19:43-04:00",
+      "license": "MIT",
+      "mode": "verbatim",
+      "bundledSkills": [
+        "icm-architect"
       ]
     }
   ]

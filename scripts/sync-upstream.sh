@@ -1,9 +1,52 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
+
+if [[ $# -gt 1 || ( $# -eq 1 && $1 != icm-architect ) ]]; then
+  echo "Usage: $0 [icm-architect]" >&2
+  exit 2
+fi
+
+# ICM is distributed at the reviewed revision, including when other skills refresh.
+icm_revision="$(python3 - "$REPO_ROOT/UPSTREAM_LOCK.json" <<'PYEOF'
+import json
+import re
+import sys
+from pathlib import Path
+
+entries = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["upstreams"]
+revision = next(entry["commit"] for entry in entries if entry["id"] == "icm-architect")
+if not re.fullmatch(r"[a-f0-9]{40}", revision):
+    sys.exit("icm-architect requires a full commit SHA in UPSTREAM_LOCK.json")
+print(revision)
+PYEOF
+)"
+icm_checkout="$TMP_DIR/icm-architect"
+icm_bundle="$TMP_DIR/icm-bundle"
+icm_target="$REPO_ROOT/skills/icm-architect"
+git init --quiet "$icm_checkout"
+git -C "$icm_checkout" fetch --quiet --depth 1 https://github.com/RinDig/icm-architect.git "$icm_revision"
+git -C "$icm_checkout" reset --soft "$icm_revision"
+
+mkdir "$icm_bundle"
+git -C "$icm_checkout" archive HEAD LICENSE README.md SKILL.md assets/templates references scripts |
+  tar -x -C "$icm_bundle"
+if [[ -e "$icm_target" ]]; then
+  mv "$icm_target" "$TMP_DIR/previous-icm"
+fi
+if ! mv "$icm_bundle" "$icm_target"; then
+  if [[ -d "$TMP_DIR/previous-icm" ]]; then
+    mv "$TMP_DIR/previous-icm" "$icm_target"
+  fi
+  exit 1
+fi
+echo "[sync-upstream] Restored icm-architect at $icm_revision."
+if [[ $# -eq 1 ]]; then
+  exit 0
+fi
 
 echo "[sync-upstream] Fetching latest upstream snapshots into $TMP_DIR..."
 
@@ -33,46 +76,46 @@ git -C "$TMP_DIR/nano-banana-3-skills" sparse-checkout set skills/nano-banana-pa
 
 # Refresh 9 JSMastery workflow skills
 for s in scope audit architect develop check test document sync debug; do
-  rm -rf "$SCRIPT_DIR/skills/$s"
-  cp -R "$TMP_DIR/jsmastery-skills/skills/$s" "$SCRIPT_DIR/skills/$s"
+  rm -rf "$REPO_ROOT/skills/$s"
+  cp -R "$TMP_DIR/jsmastery-skills/skills/$s" "$REPO_ROOT/skills/$s"
 done
 
 # Refresh no-ai-slop
-rm -rf "$SCRIPT_DIR/skills/no-ai-slop"
-cp -R "$TMP_DIR/no-ai-slop/skills/no-ai-slop" "$SCRIPT_DIR/skills/no-ai-slop"
+rm -rf "$REPO_ROOT/skills/no-ai-slop"
+cp -R "$TMP_DIR/no-ai-slop/skills/no-ai-slop" "$REPO_ROOT/skills/no-ai-slop"
 
 # Refresh stop-slop
-rm -rf "$SCRIPT_DIR/skills/stop-slop"
-mkdir -p "$SCRIPT_DIR/skills/stop-slop"
-cp "$TMP_DIR/stop-slop/SKILL.md" "$SCRIPT_DIR/skills/stop-slop/SKILL.md"
-cp -R "$TMP_DIR/stop-slop/references" "$SCRIPT_DIR/skills/stop-slop/references"
+rm -rf "$REPO_ROOT/skills/stop-slop"
+mkdir -p "$REPO_ROOT/skills/stop-slop"
+cp "$TMP_DIR/stop-slop/SKILL.md" "$REPO_ROOT/skills/stop-slop/SKILL.md"
+cp -R "$TMP_DIR/stop-slop/references" "$REPO_ROOT/skills/stop-slop/references"
 
 # Refresh remove-ai-watermarks skill
-rm -rf "$SCRIPT_DIR/skills/remove-ai-watermarks"
-cp -R "$TMP_DIR/remove-ai-watermarks/skills/remove-ai-watermarks" "$SCRIPT_DIR/skills/remove-ai-watermarks"
+rm -rf "$REPO_ROOT/skills/remove-ai-watermarks"
+cp -R "$TMP_DIR/remove-ai-watermarks/skills/remove-ai-watermarks" "$REPO_ROOT/skills/remove-ai-watermarks"
 
 # Refresh 6 web-quality-skills
 for s in accessibility best-practices core-web-vitals performance seo web-quality-audit; do
-  rm -rf "$SCRIPT_DIR/skills/$s"
-  cp -R "$TMP_DIR/web-quality-skills/skills/$s" "$SCRIPT_DIR/skills/$s"
+  rm -rf "$REPO_ROOT/skills/$s"
+  cp -R "$TMP_DIR/web-quality-skills/skills/$s" "$REPO_ROOT/skills/$s"
 done
-if [[ -f "$SCRIPT_DIR/skills/web-quality-audit/scripts/analyze.sh" ]]; then
-  chmod +x "$SCRIPT_DIR/skills/web-quality-audit/scripts/analyze.sh"
+if [[ -f "$REPO_ROOT/skills/web-quality-audit/scripts/analyze.sh" ]]; then
+  chmod +x "$REPO_ROOT/skills/web-quality-audit/scripts/analyze.sh"
 fi
 
 # Refresh senior-backend-dev
-rm -rf "$SCRIPT_DIR/skills/senior-backend-dev"
-mkdir -p "$SCRIPT_DIR/skills/senior-backend-dev"
-cp "$TMP_DIR/senior-backend-dev/SKILL.md" "$SCRIPT_DIR/skills/senior-backend-dev/SKILL.md"
-cp -R "$TMP_DIR/senior-backend-dev/references" "$SCRIPT_DIR/skills/senior-backend-dev/references"
-cp -R "$TMP_DIR/senior-backend-dev/templates" "$SCRIPT_DIR/skills/senior-backend-dev/templates"
+rm -rf "$REPO_ROOT/skills/senior-backend-dev"
+mkdir -p "$REPO_ROOT/skills/senior-backend-dev"
+cp "$TMP_DIR/senior-backend-dev/SKILL.md" "$REPO_ROOT/skills/senior-backend-dev/SKILL.md"
+cp -R "$TMP_DIR/senior-backend-dev/references" "$REPO_ROOT/skills/senior-backend-dev/references"
+cp -R "$TMP_DIR/senior-backend-dev/templates" "$REPO_ROOT/skills/senior-backend-dev/templates"
 
 # Note: skills/nano-banana-parallax and skills/nano-banana-live2d carry local
 # zero-key adaptations (backdrop_key.mjs, clean-rgba --key-bg, manifest/uncrop),
 # so like skill-router they are preserved rather than overwritten blindly.
 
 # Update UPSTREAM_LOCK.json and warn if Liber1917/skill-router moved
-python3 - "$SCRIPT_DIR" "$TMP_DIR" <<'PYEOF'
+python3 - "$REPO_ROOT" "$TMP_DIR" <<'PYEOF'
 import json
 import subprocess
 import sys

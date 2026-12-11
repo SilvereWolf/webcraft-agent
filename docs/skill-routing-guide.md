@@ -6,13 +6,14 @@ This guide explains how `webcraft-agent` uses `skill-router` to pick the right e
 
 When `webcraft-agent` starts a task, `skill-router` resolves skills with strict precedence:
 
-1. **Tier 1: Bundled Core Backbone (22 skills inside `webcraft-agent`)**
+1. **Tier 1: Bundled Core Backbone (23 skills inside `webcraft-agent`)**
    - Engineering lifecycle (`jsmastery-pro/skills`, 9): `scope`, `audit`, `architect`, `develop`, `check`, `test`, `document`, `sync`, `debug`
    - Web quality & Lighthouse 13+ (`addyosmani/web-quality-skills`, 6): `web-quality-audit`, `core-web-vitals`, `performance`, `accessibility`, `seo`, `best-practices`
    - Backend systems engineering (`codewithowais/senior-backend-dev`, 1): `senior-backend-dev`
    - Interactive visuals & 2.5D/Live2D (`EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`, 2): `nano-banana-parallax`, `nano-banana-live2d`
    - Human copy defense (2): `stop-slop`, `no-ai-slop`
    - Asset provenance (1): `remove-ai-watermarks`
+   - Workspace design (`RinDig/icm-architect`, 1): `icm-architect`
    - Meta-routing (1): `skill-router`
 2. **Tier 2: Local Domain Specialists (scanned on demand)**
    - Discovered from project-local (`.agents/skills/`, `.claude/skills/`, `.gemini/skills/`, `.cursor/skills/`) and global (`~/.agents/skills/`, `~/.claude/skills/`, `~/.gemini/config/skills/`, `~/.gemini/config/plugins/*/skills/`).
@@ -32,12 +33,15 @@ When `webcraft-agent` starts a task, `skill-router` resolves skills with strict 
 
 | Request Type | Selected Depth | Executed Phase Chain |
 | --- | --- | --- |
+| Design an ICM workspace, context map, or staged file-based workflow | **Workspace** | `icm-architect` inventories the inputs, identifies the form, and designs the folder contracts. |
 | Quick website, landing page, portfolio, marketing site | **Alpha** | `scope` (greenfield) -> `architect` (if open) -> `develop` -> `web-quality-audit` (`seo`, `accessibility`, `core-web-vitals`) -> `check verify` |
 | Interactive 2.5D parallax microsite or Live2D-style web avatar | **Alpha / Beta** | `scope` -> `nano-banana-parallax` or `nano-banana-live2d` -> `web-quality-audit` (`performance`, `accessibility`, `core-web-vitals`) -> `check verify` |
 | Dashboard, SaaS app, full-stack web app | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` -> `develop` -> `web-quality-audit` -> `check verify` -> `test` -> `check review` -> `document` -> `sync` |
 | Backend, live service, REST/GraphQL/gRPC API, DB schema | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` -> `develop` -> `check verify` -> `test` -> `check review` (+ `senior-backend-dev` review) -> `document` -> `sync` |
 | Existing live URL (`audit`, `test`, `record evidence`, `improve`) | **Beta / GA** | `audit` -> `web-quality-audit` (`core-web-vitals`, `performance`, `accessibility`, `seo`, `best-practices`) + live `browser`/`web-perf` recording -> `scope` -> `architect` (+ `senior-backend-dev`) -> `develop` -> `test` -> `check verify` -> `check review` -> `sync` |
 | Bug, crash, test regression | **Debug** | `debug` (+ `senior-backend-dev` or `performance`/`core-web-vitals`/`accessibility`) -> `test` -> `check verify` |
+
+For example, `@webcraft-agent propose an ICM workspace for reviewing client briefs` produces a proposed tree in chat. For an existing workspace, Webcraft inventories files and referrers and waits for approval of the migration map before changing files. A request to fix a broken client-brief form uses the usual debug route.
 
 ## Specialist Domain Notes
 

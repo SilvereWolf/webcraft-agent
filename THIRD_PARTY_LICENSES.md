@@ -1,6 +1,6 @@
 # Third-Party Licenses and Attribution
 
-`webcraft-agent` bundles and integrates skills from eight upstream open-source repositories. Original plugin orchestration, routing configuration, hooks, and documentation in this repository are licensed under the [MIT License](LICENSE). All upstream skills retain their original licenses and copyright notices below.
+`webcraft-agent` bundles and integrates skills from nine upstream open-source repositories. Original plugin orchestration, routing configuration, hooks, and documentation in this repository are licensed under the [MIT License](LICENSE). All upstream skills retain their original licenses and copyright notices below.
 
 ## Pinned Upstream Inventory
 
@@ -14,6 +14,7 @@
 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | MIT | `8da1f030185bdfe8471220585162991eaeb970e9` | `stop-slop` | Verbatim (`skills/stop-slop/`) |
 | [wiltodelta/remove-ai-watermarks](https://github.com/wiltodelta/remove-ai-watermarks) | Apache-2.0 | `4c82bfcadc904d2b90a86e257a03edfc44a18b37` | `remove-ai-watermarks` | Verbatim (`skills/remove-ai-watermarks/`) |
 | [Liber1917/skill-router](https://github.com/Liber1917/skill-router) | MIT (per README) | `e10e884d3c7b9652ab7029f6f384f7d1fe9d613c` | `skill-router` | Adapted English autonomous two-tier router (`skills/skill-router/`) |
+| [RinDig/icm-architect](https://github.com/RinDig/icm-architect) | MIT, © 2026 Jake Van Clief | `8bc2f5610d3843b3ffa31a142effe6b6337fef3c` | `icm-architect` | Verbatim, including the [original license](skills/icm-architect/LICENSE) |
 
 ---
 

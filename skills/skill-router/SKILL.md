@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: "Autonomous English two-tier meta-router for webcraft-agent. Scans 22 Tier 1 bundled skills (JS Mastery workflow, Web Quality & Lighthouse 13+ suite, Senior Backend Dev, Nano Banana 3 2.5D parallax & Live2D visuals, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
+description: "Autonomous English two-tier meta-router for webcraft-agent. Scans 23 Tier 1 bundled skills (ICM workspace design, JS Mastery workflow, Web Quality & Lighthouse 13+ suite, Senior Backend Dev, Nano Banana 3 2.5D parallax & Live2D visuals, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
 triggers:
   - route
   - which skill
@@ -12,6 +12,7 @@ triggers:
   - live service
   - audit website
   - backend architecture
+  - ICM workspace
   - core web vitals
   - lighthouse audit
   - parallax website
@@ -30,7 +31,7 @@ Adapted from `Liber1917/skill-router` for `webcraft-agent`:
 Every routing decision line **MUST** be prefixed with `[skill-router]` so routing behavior is grep-able across session logs (`grep '\[skill-router\]'`).
 
 ```text
-[skill-router] ENTRY GUARD -> SCAN (22 Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
+[skill-router] ENTRY GUARD -> SCAN (23 Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
 ```
 
 ---
@@ -43,6 +44,7 @@ Run this before scanning or loading any skill:
 - **Enter SCAN** when the user asks to:
   - build, scaffold, design, redesign, extend, or deploy a website, landing page, parallax scrollytelling microsite, Live2D-style web character, dashboard, web app, SaaS, API, backend, or live service;
   - audit, test, record evidence, optimize Core Web Vitals/accessibility/SEO/security, or improve an existing codebase or website URL;
+  - design a file-based agent workspace, context map, or repeatable process with staged inputs, outputs, and checks;
   - fix a bug, review code, write docs/PR copy, clean AI prose slop, or remove AI watermarks.
 - **Rule**: When building/editing websites, apps, dashboards, backends, or live services is even plausibly implied, route. False negatives miss critical quality gates.
 
@@ -52,9 +54,9 @@ Run this before scanning or loading any skill:
 
 Scan skills dynamically rather than guessing from memory. Deduplicate by `name` with **Tier 1 > Project > User Global** precedence:
 
-### Tier 1 — Bundled Core Backbone (Highest Priority, 22 Skills)
+### Tier 1 — Bundled Core Backbone (Highest Priority, 23 Skills)
 
-Always load and prioritize the 22 bundled `webcraft-agent` skills:
+Scan the 23 bundled `webcraft-agent` skills first. Load the skills selected for this task:
 
 1. **Engineering Lifecycle (`jsmastery-pro/skills`, 9)**:
    - `scope` — feature scope & workflow depth (`docs/scope/`)
@@ -83,7 +85,9 @@ Always load and prioritize the 22 bundled `webcraft-agent` skills:
    - `no-ai-slop` — final voice-preserving editorial audit & minimum-effective rewrite
 6. **Asset Provenance Gate (`remove-ai-watermarks`, 1)**:
    - `remove-ai-watermarks` — identify & strip visible AI marks, C2PA/EXIF/XMP metadata, audio marks, and text provenance on user-owned assets
-7. **Router (1)**:
+7. **Workspace design (`RinDig/icm-architect`, 1)**
+   - `icm-architect` — design a file-based agent workspace or map the stages, contracts, and references of an existing one.
+8. **Router (1)**:
    - `skill-router` — this routing protocol
 
 ### Tier 2 — Local Domain Specialists (Opportunistic)
@@ -96,7 +100,7 @@ Only pull in Tier 2 skills when the request explicitly requires their specialist
 
 Emit:
 ```text
-[skill-router] Scan: 22 Tier-1 core skills + {N} Tier-2 local skills discovered.
+[skill-router] Scan: 23 Tier-1 core skills + {N} Tier-2 local skills discovered.
 ```
 
 ---
@@ -107,6 +111,7 @@ Score the user's request against Tier 1 + Tier 2 `name`, `description`, and `tri
 
 | Archetype / Request Signal | JSMastery Depth | Primary Skill Chain | Tier 2 Specialists (If Relevant) |
 | --- | --- | --- | --- |
+| **ICM workspace, context map, or repeatable file-based process** | **Workspace** | `icm-architect` | — |
 | **Quick Website / Landing Page / Portfolio / Prototype** | **Alpha** | `scope` (greenfield) -> `architect` (if undecided) -> `develop` -> `web-quality-audit` (`seo`, `accessibility`, `core-web-vitals`) -> `check verify` | `modern-web-guidance`, `browser` |
 | **Interactive 2.5D Parallax / Live2D Web Experience** | **Alpha (or Beta in larger app)** | `scope` (scene/character plan) -> `nano-banana-parallax` OR `nano-banana-live2d` (built-in `image-generator` subagent by default with zero API key, or `EVOLINK_API_KEY` if set; `npm install` in skill `scripts/`) -> `web-quality-audit` (`performance`, `accessibility`, `core-web-vitals`) -> `check verify` | `image-generator`, `browser`, `web-perf`, `modern-web-guidance` |
 | **Dashboard / SaaS / Full-Stack Web App** | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` (APIs/DB/ADRs) -> `develop` -> `web-quality-audit` (`best-practices`, `performance`, `accessibility`) -> `check verify` -> `test` -> `check review` -> `document` -> `sync` | `cloudflare`, `durable-objects`, `web-perf`, `supabase` |
@@ -115,6 +120,12 @@ Score the user's request against Tier 1 + Tier 2 `name`, `description`, and `tri
 | **Bug / Regression / Failing Test** | **Targeted** | `debug` (+ `senior-backend-dev` for backend/DB/API issues or `performance`/`core-web-vitals`/`accessibility` for frontend quality defects) -> `test` -> `check verify` | `browser`, `web-perf` |
 | **Copy Audit / Rewrite Only** | **Gate-Only** | `stop-slop` -> `no-ai-slop` | — |
 | **Asset Watermark Audit / Clean Only** | **Gate-Only** | `remove-ai-watermarks` | — |
+
+### Workspace selection
+
+Select `icm-architect` when the user asks for ICM, a repository map for handoff, or a workspace whose files organize agent context or repeatable stages. Return proposals in chat. For a restructure, inventory existing files and references, present the target tree and path-by-path migration map, then wait for approval before changing files. For an explicitly requested new workspace, follow Build mode and run the walk test on the result.
+
+Use `architect` for application design, `audit` for codebase discovery, and `debug` for a broken flow or failing test. An app that implements a workflow still follows its normal engineering route.
 
 ### Confidence & Autonomous Load Guard
 
@@ -175,8 +186,8 @@ No website, dashboard, live service, or application build is complete until both
 ## 7. GREP-ABLE AUDIT LOG FORMAT
 
 ```text
-[skill-router] Entry: build/upgrade intent detected (target: <archetype>, depth: <Alpha|Beta/GA|Debug>)
-[skill-router] Scan: 22 Tier-1 core skills + <N> Tier-2 local skills
+[skill-router] Entry: build/upgrade intent detected (target: <archetype>, depth: <Alpha|Beta/GA|Debug|Workspace>)
+[skill-router] Scan: 23 Tier-1 core skills + <N> Tier-2 local skills
 [skill-router] Pipeline: <skill-1> -> <skill-2> -> ... -> [stop-slop + no-ai-slop] -> [remove-ai-watermarks]
 [skill-router] Load (auto): <skill-name> (<score>)
 [skill-router] Gate Copy: stop-slop + no-ai-slop PASS (<files/surfaces audited>)
