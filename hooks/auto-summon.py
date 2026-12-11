@@ -45,7 +45,8 @@ TARGET_NOUN_RE = re.compile(
     r"graphql|grpc|database\s+schema|full[- ]stack|frontend|front[- ]end|next\.?js|"
     r"react\s+app|sveltekit|astro|remix|nuxt|vue\s+app|web\s+application|"
     r"application|e-?commerce|storefront|checkout|booking\s+app|crm|cms|"
-    r"lighthouse|core\s+web\s+vitals|wcag|seo\s+audit)\b",
+    r"lighthouse|core\s+web\s+vitals|wcag|seo\s+audit|"
+    r"parallax|scrollytelling|2\.5d|live2d|web\s+avatar|vtuber|nano\s+banana)\b",
     re.IGNORECASE,
 )
 
@@ -153,7 +154,7 @@ def build_directive(depth: str, category: str) -> dict[str, Any]:
     message = (
         f"[webcraft-agent] Auto-summon active (recommended depth: {depth}, trigger: {category}). "
         "Route this task through `webcraft-agent` using `[skill-router]` "
-        "(20 Tier 1 bundled skills: JS Mastery + Web Quality/Lighthouse + Senior Backend + quality gates, "
+        "(22 Tier 1 bundled skills: JS Mastery + Web Quality/Lighthouse + Senior Backend + 2.5D Parallax/Live2D + quality gates, "
         "plus Tier 2 local specialists; include live `browser`/`web-perf` evidence capture when inspecting a URL). "
         "Mandatory exit gates: `stop-slop` -> `no-ai-slop` on all human-facing UI copy and docs, "
         "and `remove-ai-watermarks` on any generated or user-owned AI media/text assets. "

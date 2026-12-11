@@ -1,6 +1,6 @@
 # Third-Party Licenses and Attribution
 
-`webcraft-agent` bundles and integrates skills from seven upstream open-source repositories. Original plugin orchestration, routing configuration, hooks, and documentation in this repository are licensed under the [MIT License](LICENSE). All upstream skills retain their original licenses and copyright notices below.
+`webcraft-agent` bundles and integrates skills from eight upstream open-source repositories. Original plugin orchestration, routing configuration, hooks, and documentation in this repository are licensed under the [MIT License](LICENSE). All upstream skills retain their original licenses and copyright notices below.
 
 ## Pinned Upstream Inventory
 
@@ -9,6 +9,7 @@
 | [jsmastery-pro/skills](https://github.com/jsmastery-pro/skills) | MIT | `43b69e44c9ca905fe3a3418ccdf4102255e20d40` | `scope`, `audit`, `architect`, `develop`, `check`, `test`, `document`, `sync`, `debug` | Verbatim (`skills/<name>/`) |
 | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | MIT | `afa8da942115f2961fdbfa80807ea0b232ff6c00` | `accessibility`, `best-practices`, `core-web-vitals`, `performance`, `seo`, `web-quality-audit` | Verbatim (`skills/<name>/`) |
 | [codewithowais/senior-backend-dev](https://github.com/codewithowais/senior-backend-dev) | MIT | `f6c882d7c4dfeac7edd71d0bd285b3eec039da06` | `senior-backend-dev` | Verbatim (`skills/senior-backend-dev/`) |
+| [EvoLinkAI/Awesome-Nano-Banana-3-usecases-library](https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library) | Apache-2.0 | `4546ab2d057b3808912f140805301973844bd5a5` | `nano-banana-parallax`, `nano-banana-live2d` | Verbatim (`skills/nano-banana-*/`) |
 | [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) | MIT | `000650b156983f5159695b441477f4e63b25dc85` | `no-ai-slop` | Verbatim (`skills/no-ai-slop/`) |
 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | MIT | `8da1f030185bdfe8471220585162991eaeb970e9` | `stop-slop` | Verbatim (`skills/stop-slop/`) |
 | [wiltodelta/remove-ai-watermarks](https://github.com/wiltodelta/remove-ai-watermarks) | Apache-2.0 | `4c82bfcadc904d2b90a86e257a03edfc44a18b37` | `remove-ai-watermarks` | Verbatim (`skills/remove-ai-watermarks/`) |
@@ -44,6 +45,16 @@ SOFTWARE.
 
 ---
 
+## 8. `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library` — Apache License 2.0 & Third-Party Notices
+
+Source repository: <https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library> (Apache License, Version 2.0, <https://www.apache.org/licenses/LICENSE-2.0>).
+
+Required attribution & notices preserved:
+- **`skills/nano-banana-parallax`**: Copyright 2026 Google LLC (original `nano-banana-parallax` skill from `https://github.com/google-gemini/demolab` commit `482f4ef`, Apache-2.0), adapted by EvoLink (`EVOLINK_API_KEY` / EvoLink MCP). Not an official Google product. See `skills/nano-banana-parallax/LICENSE` and `skills/nano-banana-parallax/NOTICE`.
+- **`skills/nano-banana-live2d`**: Author `cheercheung`, Apache License 2.0 (`gemini-nano-banana-3` via EvoLink). Produces Live2D-style zero-dependency WebGL HTML avatars and is not affiliated with Live2D Inc.
+
+---
+
 ## 2. `petergyang/no-ai-slop` — MIT License
 
 ```text
@@ -72,6 +83,16 @@ SOFTWARE.
 
 ---
 
+## 8. `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library` — Apache License 2.0 & Third-Party Notices
+
+Source repository: <https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library> (Apache License, Version 2.0, <https://www.apache.org/licenses/LICENSE-2.0>).
+
+Required attribution & notices preserved:
+- **`skills/nano-banana-parallax`**: Copyright 2026 Google LLC (original `nano-banana-parallax` skill from `https://github.com/google-gemini/demolab` commit `482f4ef`, Apache-2.0), adapted by EvoLink (`EVOLINK_API_KEY` / EvoLink MCP). Not an official Google product. See `skills/nano-banana-parallax/LICENSE` and `skills/nano-banana-parallax/NOTICE`.
+- **`skills/nano-banana-live2d`**: Author `cheercheung`, Apache License 2.0 (`gemini-nano-banana-3` via EvoLink). Produces Live2D-style zero-dependency WebGL HTML avatars and is not affiliated with Live2D Inc.
+
+---
+
 ## 3. `hardikpandya/stop-slop` — MIT License
 
 ```text
@@ -97,6 +118,16 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+## 8. `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library` — Apache License 2.0 & Third-Party Notices
+
+Source repository: <https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library> (Apache License, Version 2.0, <https://www.apache.org/licenses/LICENSE-2.0>).
+
+Required attribution & notices preserved:
+- **`skills/nano-banana-parallax`**: Copyright 2026 Google LLC (original `nano-banana-parallax` skill from `https://github.com/google-gemini/demolab` commit `482f4ef`, Apache-2.0), adapted by EvoLink (`EVOLINK_API_KEY` / EvoLink MCP). Not an official Google product. See `skills/nano-banana-parallax/LICENSE` and `skills/nano-banana-parallax/NOTICE`.
+- **`skills/nano-banana-live2d`**: Author `cheercheung`, Apache License 2.0 (`gemini-nano-banana-3` via EvoLink). Produces Live2D-style zero-dependency WebGL HTML avatars and is not affiliated with Live2D Inc.
 
 ---
 
@@ -152,6 +183,16 @@ SOFTWARE.
 
 ---
 
+## 8. `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library` — Apache License 2.0 & Third-Party Notices
+
+Source repository: <https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library> (Apache License, Version 2.0, <https://www.apache.org/licenses/LICENSE-2.0>).
+
+Required attribution & notices preserved:
+- **`skills/nano-banana-parallax`**: Copyright 2026 Google LLC (original `nano-banana-parallax` skill from `https://github.com/google-gemini/demolab` commit `482f4ef`, Apache-2.0), adapted by EvoLink (`EVOLINK_API_KEY` / EvoLink MCP). Not an official Google product. See `skills/nano-banana-parallax/LICENSE` and `skills/nano-banana-parallax/NOTICE`.
+- **`skills/nano-banana-live2d`**: Author `cheercheung`, Apache License 2.0 (`gemini-nano-banana-3` via EvoLink). Produces Live2D-style zero-dependency WebGL HTML avatars and is not affiliated with Live2D Inc.
+
+---
+
 ## 7. `codewithowais/senior-backend-dev` — MIT License
 
 ```text
@@ -177,3 +218,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+## 8. `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library` — Apache License 2.0 & Third-Party Notices
+
+Source repository: <https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library> (Apache License, Version 2.0, <https://www.apache.org/licenses/LICENSE-2.0>).
+
+Required attribution & notices preserved:
+- **`skills/nano-banana-parallax`**: Copyright 2026 Google LLC (original `nano-banana-parallax` skill from `https://github.com/google-gemini/demolab` commit `482f4ef`, Apache-2.0), adapted by EvoLink (`EVOLINK_API_KEY` / EvoLink MCP). Not an official Google product. See `skills/nano-banana-parallax/LICENSE` and `skills/nano-banana-parallax/NOTICE`.
+- **`skills/nano-banana-live2d`**: Author `cheercheung`, Apache License 2.0 (`gemini-nano-banana-3` via EvoLink). Produces Live2D-style zero-dependency WebGL HTML avatars and is not affiliated with Live2D Inc.

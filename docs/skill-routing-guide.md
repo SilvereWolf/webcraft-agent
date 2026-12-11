@@ -1,15 +1,16 @@
 # Skill Routing & Quality Gate Guide
 
-This guide explains how `webcraft-agent` uses `skill-router` to pick the right engineering phases, audit Lighthouse 13+ web quality, design production backends, keep copy human, and strip AI watermarks.
+This guide explains how `webcraft-agent` uses `skill-router` to pick the right engineering phases, audit Lighthouse 13+ web quality, design production backends, craft interactive 4K 2.5D/Live2D web visuals, keep copy human, and strip AI watermarks.
 
 ## Two-Tier Skill Discovery
 
 When `webcraft-agent` starts a task, `skill-router` resolves skills with strict precedence:
 
-1. **Tier 1: Bundled Core Backbone (20 skills inside `webcraft-agent`)**
+1. **Tier 1: Bundled Core Backbone (22 skills inside `webcraft-agent`)**
    - Engineering lifecycle (`jsmastery-pro/skills`, 9): `scope`, `audit`, `architect`, `develop`, `check`, `test`, `document`, `sync`, `debug`
    - Web quality & Lighthouse 13+ (`addyosmani/web-quality-skills`, 6): `web-quality-audit`, `core-web-vitals`, `performance`, `accessibility`, `seo`, `best-practices`
    - Backend systems engineering (`codewithowais/senior-backend-dev`, 1): `senior-backend-dev`
+   - Interactive visuals & 2.5D/Live2D (`EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`, 2): `nano-banana-parallax`, `nano-banana-live2d`
    - Human copy defense (2): `stop-slop`, `no-ai-slop`
    - Asset provenance (1): `remove-ai-watermarks`
    - Meta-routing (1): `skill-router`
@@ -32,21 +33,26 @@ When `webcraft-agent` starts a task, `skill-router` resolves skills with strict 
 | Request Type | Selected Depth | Executed Phase Chain |
 | --- | --- | --- |
 | Quick website, landing page, portfolio, marketing site | **Alpha** | `scope` (greenfield) -> `architect` (if open) -> `develop` -> `web-quality-audit` (`seo`, `accessibility`, `core-web-vitals`) -> `check verify` |
+| Interactive 2.5D parallax microsite or Live2D-style web avatar | **Alpha / Beta** | `scope` -> `nano-banana-parallax` or `nano-banana-live2d` -> `web-quality-audit` (`performance`, `accessibility`, `core-web-vitals`) -> `check verify` |
 | Dashboard, SaaS app, full-stack web app | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` -> `develop` -> `web-quality-audit` -> `check verify` -> `test` -> `check review` -> `document` -> `sync` |
 | Backend, live service, REST/GraphQL/gRPC API, DB schema | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` -> `develop` -> `check verify` -> `test` -> `check review` (+ `senior-backend-dev` review) -> `document` -> `sync` |
 | Existing live URL (`audit`, `test`, `record evidence`, `improve`) | **Beta / GA** | `audit` -> `web-quality-audit` (`core-web-vitals`, `performance`, `accessibility`, `seo`, `best-practices`) + live `browser`/`web-perf` recording -> `scope` -> `architect` (+ `senior-backend-dev`) -> `develop` -> `test` -> `check verify` -> `check review` -> `sync` |
 | Bug, crash, test regression | **Debug** | `debug` (+ `senior-backend-dev` or `performance`/`core-web-vitals`/`accessibility`) -> `test` -> `check verify` |
 
-## Web Quality & Backend Pairing
+## Specialist Domain Notes
 
-- **Frontend / Live Site Quality (`addyosmani/web-quality-skills`)**: Replaces generic "optimize the site" advice with evidence-led checks mapped to Lighthouse 13+ Performance Insights (`LCP`, `INP`, `CLS`), WCAG 2.2 accessibility, technical SEO/structured data, and security best practices (`best-practices`).
+- **Frontend / Live Site Quality (`addyosmani/web-quality-skills`)**: Replaces generic optimization guesses with evidence-led checks mapped to Lighthouse 13+ Performance Insights (`LCP`, `INP`, `CLS`), WCAG 2.2 accessibility, technical SEO/structured data, and security best practices (`best-practices`).
 - **Backend / Data / API Reliability (`codewithowais/senior-backend-dev`)**: Grounds `/architect`, `/develop`, and `/check review` in production backend standards (failure modes, schema & migration design, REST/GraphQL/gRPC contracts, ADRs, and multi-stack guidance across Node.js/TypeScript, Python, Java, Go, and Rust).
+- **2.5D Parallax & Live2D Visuals (`EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`)**:
+  - `nano-banana-parallax` builds 4K multi-plane scroll-driven storytelling sites (`sharp` RGBA compositing + Playwright pixel-contrast QA).
+  - `nano-banana-live2d` turns a character prompt or image into a zero-dependency interactive WebGL avatar (`dist/index.html`) with mouse tracking, blinking, lip movement, hair physics, and 7 expressions.
+  - **First-use setup**: Set `EVOLINK_API_KEY` (or connect EvoLink MCP) and run `npm install` inside the skill's `scripts/` folder (`sharp` + `playwright`). Any generated AI image layers pass through `remove-ai-watermarks` before final packaging.
 
 ## Why `stop-slop` and `no-ai-slop` Work Best Together
 
 Running two generic prose rewriters blindly creates churn. `webcraft-agent` splits their jobs sequentially:
 
-1. **Drafting Guardrails (`stop-slop`)**: Enforced while writing headlines, product copy, empty states, error strings, tooltips, and docs. Blocks filler openers, binary contrasts (`not X, it's Y`), em-dash crutches, passive agency, and enforces the 5-dimension scorecard (`>= 35/50`).
+1. **Drafting Guardrails (`stop-slop`)**: Enforced while writing headlines, storytelling copy, empty states, error strings, tooltips, and docs. Blocks filler openers, binary contrasts (`not X, it's Y`), em-dash crutches, passive agency, and enforces the 5-dimension scorecard (`>= 35/50`).
 2. **Voice-Preserving Final Audit (`no-ai-slop`)**: Runs after the copy draft is complete, making minimum-effective edits so sharp human voice and specific numbers survive without generic smoothing.
 
 **Boundary**: Neither skill touches code identifiers, API schemas, JSON keys, CSS variables, or syntax.

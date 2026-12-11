@@ -20,11 +20,16 @@ clone_full "skill-router" "https://github.com/Liber1917/skill-router.git"
 clone_full "web-quality-skills" "https://github.com/addyosmani/web-quality-skills.git"
 clone_full "senior-backend-dev" "https://github.com/codewithowais/senior-backend-dev.git"
 
-# Sparse checkout avoids multi-MB binary calibration datasets in remove-ai-watermarks.
+# Sparse checkout avoids multi-MB binary calibration datasets and promo videos.
 git clone --depth 1 --filter=blob:none --sparse --quiet \
   "https://github.com/wiltodelta/remove-ai-watermarks.git" \
   "$TMP_DIR/remove-ai-watermarks"
 git -C "$TMP_DIR/remove-ai-watermarks" sparse-checkout set skills/remove-ai-watermarks
+
+git clone --depth 1 --filter=blob:none --sparse --quiet \
+  "https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library.git" \
+  "$TMP_DIR/nano-banana-3-skills"
+git -C "$TMP_DIR/nano-banana-3-skills" sparse-checkout set skills/nano-banana-parallax skills/nano-banana-live2d
 
 # Refresh 9 JSMastery workflow skills
 for s in scope audit architect develop check test document sync debug; do
@@ -61,6 +66,12 @@ mkdir -p "$SCRIPT_DIR/skills/senior-backend-dev"
 cp "$TMP_DIR/senior-backend-dev/SKILL.md" "$SCRIPT_DIR/skills/senior-backend-dev/SKILL.md"
 cp -R "$TMP_DIR/senior-backend-dev/references" "$SCRIPT_DIR/skills/senior-backend-dev/references"
 cp -R "$TMP_DIR/senior-backend-dev/templates" "$SCRIPT_DIR/skills/senior-backend-dev/templates"
+
+# Refresh 2 Nano Banana 3 skills
+for s in nano-banana-parallax nano-banana-live2d; do
+  rm -rf "$SCRIPT_DIR/skills/$s"
+  cp -R "$TMP_DIR/nano-banana-3-skills/skills/$s" "$SCRIPT_DIR/skills/$s"
+done
 
 # Update UPSTREAM_LOCK.json and warn if Liber1917/skill-router moved
 python3 - "$SCRIPT_DIR" "$TMP_DIR" <<'PYEOF'

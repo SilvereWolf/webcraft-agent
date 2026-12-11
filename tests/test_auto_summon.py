@@ -183,6 +183,36 @@ class TestAutoSummonHook(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assert_strict_directive(data, "recommended depth: Beta/GA")
 
+    def test_nb3_repo_url_does_not_false_trigger(self) -> None:
+        code, data = run_hook(
+            self._payload(
+                "add this too https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library.git.",
+                conversation_id="nb3-repo-noop",
+            )
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(data, {})
+
+    def test_parallax_scrollytelling_triggers_alpha(self) -> None:
+        code, data = run_hook(
+            self._payload(
+                "Build a 2.5D parallax scrollytelling site for a mountain tea house",
+                conversation_id="nb3-parallax",
+            )
+        )
+        self.assertEqual(code, 0)
+        self.assert_strict_directive(data, "recommended depth: Alpha")
+
+    def test_live2d_web_avatar_triggers_alpha(self) -> None:
+        code, data = run_hook(
+            self._payload(
+                "Create a Live2D interactive web avatar from this portrait",
+                conversation_id="nb3-live2d",
+            )
+        )
+        self.assertEqual(code, 0)
+        self.assert_strict_directive(data, "recommended depth: Alpha")
+
 
 if __name__ == "__main__":
     unittest.main()

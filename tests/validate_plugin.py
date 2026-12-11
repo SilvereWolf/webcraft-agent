@@ -41,6 +41,8 @@ EXPECTED_SKILLS = [
     "performance",
     "seo",
     "senior-backend-dev",
+    "nano-banana-parallax",
+    "nano-banana-live2d",
     "no-ai-slop",
     "stop-slop",
     "remove-ai-watermarks",
@@ -55,6 +57,7 @@ EXPECTED_UPSTREAMS = {
     "skill-router",
     "web-quality-skills",
     "senior-backend-dev",
+    "nano-banana-3-skills",
 }
 
 SUPPORTED_MERMAID_HEADERS = (

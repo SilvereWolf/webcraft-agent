@@ -105,6 +105,20 @@
       "bundledSkills": [
         "senior-backend-dev"
       ]
+    },
+    {
+      "id": "nano-banana-3-skills",
+      "repo": "EvoLinkAI/Awesome-Nano-Banana-3-usecases-library",
+      "url": "https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library.git",
+      "branch": "main",
+      "commit": "4546ab2d057b3808912f140805301973844bd5a5",
+      "commitDate": "2026-12-11T17:34:26+08:00",
+      "license": "Apache-2.0",
+      "mode": "verbatim",
+      "bundledSkills": [
+        "nano-banana-parallax",
+        "nano-banana-live2d"
+      ]
     }
   ]
 }

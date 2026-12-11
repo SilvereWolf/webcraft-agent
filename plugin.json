@@ -1,8 +1,8 @@
 {
   "name": "webcraft-agent",
   "displayName": "WebCraft Agent",
-  "description": "Auto-summoned full-stack web, dashboard, live-service, and application engineering agent with autonomous two-tier skill routing across JS Mastery workflow phases, Web Quality / Lighthouse 13+ audits, Senior Backend engineering, anti-slop copy gates, and AI watermark removal.",
-  "version": "1.1.0",
+  "description": "Auto-summoned full-stack web, dashboard, live-service, and application engineering agent with autonomous two-tier skill routing across JS Mastery workflow phases, Web Quality / Lighthouse 13+ audits, Senior Backend engineering, 4K 2.5D parallax & Live2D web visuals, anti-slop copy gates, and AI watermark removal.",
+  "version": "1.2.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "SilvereWolf",

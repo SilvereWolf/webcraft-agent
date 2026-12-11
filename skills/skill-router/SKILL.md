@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: "Autonomous English two-tier meta-router for webcraft-agent. Scans 20 Tier 1 bundled skills (JS Mastery workflow, Web Quality & Lighthouse 13+ suite, Senior Backend Dev, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
+description: "Autonomous English two-tier meta-router for webcraft-agent. Scans 22 Tier 1 bundled skills (JS Mastery workflow, Web Quality & Lighthouse 13+ suite, Senior Backend Dev, Nano Banana 3 2.5D parallax & Live2D visuals, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
 triggers:
   - route
   - which skill
@@ -14,6 +14,8 @@ triggers:
   - backend architecture
   - core web vitals
   - lighthouse audit
+  - parallax website
+  - live2d avatar
 ---
 
 # Skill Router — Autonomous Execution Lifecycle
@@ -28,7 +30,7 @@ Adapted from `Liber1917/skill-router` for `webcraft-agent`:
 Every routing decision line **MUST** be prefixed with `[skill-router]` so routing behavior is grep-able across session logs (`grep '\[skill-router\]'`).
 
 ```text
-[skill-router] ENTRY GUARD -> SCAN (20 Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
+[skill-router] ENTRY GUARD -> SCAN (22 Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
 ```
 
 ---
@@ -39,7 +41,7 @@ Run this before scanning or loading any skill:
 
 - **Pass through without routing** (do not emit `[skill-router]` prefixes) when the user explicitly opts out (`skip webcraft`, `no webcraft`, `without webcraft`), is purely chatting/greeting, or asks a pure factual question unrelated to building, editing, auditing, testing, or upgrading software or web assets.
 - **Enter SCAN** when the user asks to:
-  - build, scaffold, design, redesign, extend, or deploy a website, landing page, dashboard, web app, SaaS, API, backend, or live service;
+  - build, scaffold, design, redesign, extend, or deploy a website, landing page, parallax scrollytelling microsite, Live2D-style web character, dashboard, web app, SaaS, API, backend, or live service;
   - audit, test, record evidence, optimize Core Web Vitals/accessibility/SEO/security, or improve an existing codebase or website URL;
   - fix a bug, review code, write docs/PR copy, clean AI prose slop, or remove AI watermarks.
 - **Rule**: When building/editing websites, apps, dashboards, backends, or live services is even plausibly implied, route. False negatives miss critical quality gates.
@@ -50,9 +52,9 @@ Run this before scanning or loading any skill:
 
 Scan skills dynamically rather than guessing from memory. Deduplicate by `name` with **Tier 1 > Project > User Global** precedence:
 
-### Tier 1 — Bundled Core Backbone (Highest Priority, 20 Skills)
+### Tier 1 — Bundled Core Backbone (Highest Priority, 22 Skills)
 
-Always load and prioritize the 20 bundled `webcraft-agent` skills:
+Always load and prioritize the 22 bundled `webcraft-agent` skills:
 
 1. **Engineering Lifecycle (`jsmastery-pro/skills`, 9)**:
    - `scope` — feature scope & workflow depth (`docs/scope/`)
@@ -73,12 +75,15 @@ Always load and prioritize the 20 bundled `webcraft-agent` skills:
    - `best-practices` — security headers, modern browser compatibility, code quality checks
 3. **Backend Systems Engineering (`codewithowais/senior-backend-dev`, 1)**:
    - `senior-backend-dev` — production REST/GraphQL/gRPC APIs, DB schemas & migrations, ADRs, reliability/failure-mode design across Node.js/TypeScript, Python, Java/Spring Boot, Go, and Rust
-4. **Human Copy Quality Gates (`stop-slop` + `no-ai-slop`, 2)**:
+4. **Interactive Visuals & 2.5D / Live2D (`EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`, 2)**:
+   - `nano-banana-parallax` — scroll-driven 4K multi-plane 2.5D parallax storytelling websites with Node.js + `sharp` RGBA pipeline and Playwright pixel-contrast QA (uses `EVOLINK_API_KEY` or EvoLink MCP)
+   - `nano-banana-live2d` — Live2D-style interactive zero-dependency WebGL web characters (mouse follow, blinking, lip movement, hair physics, 7 expressions) packaged as a self-contained HTML file
+5. **Human Copy Quality Gates (`stop-slop` + `no-ai-slop`, 2)**:
    - `stop-slop` — drafting constraints, banned phrases/structures, 35/50 prose scorecard
    - `no-ai-slop` — final voice-preserving editorial audit & minimum-effective rewrite
-5. **Asset Provenance Gate (`remove-ai-watermarks`, 1)**:
+6. **Asset Provenance Gate (`remove-ai-watermarks`, 1)**:
    - `remove-ai-watermarks` — identify & strip visible AI marks, C2PA/EXIF/XMP metadata, audio marks, and text provenance on user-owned assets
-6. **Router (1)**:
+7. **Router (1)**:
    - `skill-router` — this routing protocol
 
 ### Tier 2 — Local Domain Specialists (Opportunistic)
@@ -91,7 +96,7 @@ Only pull in Tier 2 skills when the request explicitly requires their specialist
 
 Emit:
 ```text
-[skill-router] Scan: 20 Tier-1 core skills + {N} Tier-2 local skills discovered.
+[skill-router] Scan: 22 Tier-1 core skills + {N} Tier-2 local skills discovered.
 ```
 
 ---
@@ -103,6 +108,7 @@ Score the user's request against Tier 1 + Tier 2 `name`, `description`, and `tri
 | Archetype / Request Signal | JSMastery Depth | Primary Skill Chain | Tier 2 Specialists (If Relevant) |
 | --- | --- | --- | --- |
 | **Quick Website / Landing Page / Portfolio / Prototype** | **Alpha** | `scope` (greenfield) -> `architect` (if undecided) -> `develop` -> `web-quality-audit` (`seo`, `accessibility`, `core-web-vitals`) -> `check verify` | `modern-web-guidance`, `browser` |
+| **Interactive 2.5D Parallax / Live2D Web Experience** | **Alpha (or Beta in larger app)** | `scope` (scene/character plan) -> `nano-banana-parallax` OR `nano-banana-live2d` (requires `EVOLINK_API_KEY` or EvoLink MCP + `npm install` in skill `scripts/`) -> `web-quality-audit` (`performance`, `accessibility`, `core-web-vitals`) -> `check verify` | `browser`, `web-perf`, `modern-web-guidance` |
 | **Dashboard / SaaS / Full-Stack Web App** | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` (APIs/DB/ADRs) -> `develop` -> `web-quality-audit` (`best-practices`, `performance`, `accessibility`) -> `check verify` -> `test` -> `check review` -> `document` -> `sync` | `cloudflare`, `durable-objects`, `web-perf`, `supabase` |
 | **Backend / Live Service / API / DB Engineering** | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` -> `develop` -> `check verify` -> `test` -> `check review` (+ `senior-backend-dev` review) -> `document` -> `sync` | `cloudflare`, `durable-objects`, `supabase` |
 | **Existing Website URL Audit, Testing, Evidence & Upgrade** | **Beta / GA** | `audit` -> `web-quality-audit` (`core-web-vitals`, `performance`, `accessibility`, `seo`, `best-practices`) + live `browser`/`web-perf` recording -> `scope` -> `architect` (+ `senior-backend-dev` for backend/API fixes) -> `develop` -> `test` -> `check verify` -> `check review` -> `sync` | `browser` subagent (screenshots + live interaction), `web-perf` (CWV traces) |
@@ -170,7 +176,7 @@ No website, dashboard, live service, or application build is complete until both
 
 ```text
 [skill-router] Entry: build/upgrade intent detected (target: <archetype>, depth: <Alpha|Beta/GA|Debug>)
-[skill-router] Scan: 20 Tier-1 core skills + <N> Tier-2 local skills
+[skill-router] Scan: 22 Tier-1 core skills + <N> Tier-2 local skills
 [skill-router] Pipeline: <skill-1> -> <skill-2> -> ... -> [stop-slop + no-ai-slop] -> [remove-ai-watermarks]
 [skill-router] Load (auto): <skill-name> (<score>)
 [skill-router] Gate Copy: stop-slop + no-ai-slop PASS (<files/surfaces audited>)

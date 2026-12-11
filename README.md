@@ -4,22 +4,23 @@
   <img src="assets/logo.svg" alt="WebCraft Agent logo" width="128" height="128" />
 </p>
 
-**`webcraft-agent`** is an auto-summoned engineering agent and Antigravity plugin (with a Claude Code adapter) for building, auditing, testing, and shipping **websites, dashboards, backend APIs, live services, and full-stack applications**.
+**`webcraft-agent`** is an auto-summoned engineering agent and Antigravity plugin (with a Claude Code adapter) for building, auditing, testing, and shipping **websites, 2.5D parallax & Live2D web experiences, dashboards, backend APIs, live services, and full-stack applications**.
 
-Instead of relying on one-shot prompts that produce unarchitected code, weak backends, slow Core Web Vitals, generic AI prose, and watermarked assets, `webcraft-agent` unites seven specialized open-source skill projects behind an autonomous two-tier router and a `PreInvocation` auto-summon hook.
+Instead of relying on one-shot prompts that produce unarchitected code, weak backends, slow Core Web Vitals, generic AI prose, and watermarked assets, `webcraft-agent` unites eight specialized open-source skill projects behind an autonomous two-tier router and a `PreInvocation` auto-summon hook.
 
 ---
 
-## Why These Seven Projects Were Combined
+## Why These Eight Projects Were Combined
 
-Each upstream project covers a distinct failure mode in full-stack web and service delivery:
+Each upstream project covers a distinct failure mode in full-stack web, visual, and service delivery:
 
 | Component | Upstream Repo | Problem It Solves Together With the Rest |
 | --- | --- | --- |
 | **Engineering Lifecycle (9 skills)** | [`jsmastery-pro/skills`](https://github.com/jsmastery-pro/skills) | Prevents ad-hoc code generation by sequencing `scope -> audit -> architect -> develop -> check verify -> test -> check review -> document -> sync` (and `debug`), keeping durable state in `AGENTS.md`, `docs/scope/`, and `docs/specs/`. |
 | **Web Quality & Lighthouse 13+ (6 skills)** | [`addyosmani/web-quality-skills`](https://github.com/addyosmani/web-quality-skills) | Adds evidence-led audits for Core Web Vitals (`LCP`, `INP`, `CLS`), runtime performance, WCAG 2.2 accessibility, technical SEO, and security best practices instead of guessing optimizations. |
 | **Backend Systems Engineering (1 skill)** | [`codewithowais/senior-backend-dev`](https://github.com/codewithowais/senior-backend-dev) | Grounds APIs (REST, GraphQL, gRPC), database schemas/migrations, ADRs, and failure-mode design across Node.js/TypeScript, Python, Java, Go, and Rust. |
-| **Autonomous Router (1 skill)** | [`Liber1917/skill-router`](https://github.com/Liber1917/skill-router) | Reads plain-English requests (or pasted URLs), discovers all 20 bundled skills plus local specialists, chooses workflow depth (`Alpha` vs `Beta/GA`), and outputs a grep-able `[skill-router]` audit trail. |
+| **2.5D Parallax & Live2D Visuals (2 skills)** | [`EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`](https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library) | Adds scroll-driven 4K 2.5D multi-plane parallax websites (`nano-banana-parallax`) and zero-dependency WebGL interactive avatars (`nano-banana-live2d`), with generated assets routed straight through `remove-ai-watermarks` before shipping. |
+| **Autonomous Router (1 skill)** | [`Liber1917/skill-router`](https://github.com/Liber1917/skill-router) | Reads plain-English requests (or pasted URLs), discovers all 22 bundled skills plus local specialists, chooses workflow depth (`Alpha` vs `Beta/GA`), and outputs a grep-able `[skill-router]` audit trail. |
 | **Structural Copy Rules (1 skill)** | [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) | Acts as Stage 1 during drafting: eliminates throat-clearing openers, em-dash crutches, passive inanimate agency, and binary contrasts with a 5-dimension `35/50` scorecard. |
 | **Voice-Preserving Edit (1 skill)** | [`petergyang/no-ai-slop`](https://github.com/petergyang/no-ai-slop) | Acts as Stage 2 before delivery: runs a minimum-effective editorial pass so headlines, UI microcopy, and docs keep crisp human voice instead of becoming bland corporate text. |
 | **AI Provenance Hygiene (1 skill)** | [`wiltodelta/remove-ai-watermarks`](https://github.com/wiltodelta/remove-ai-watermarks) | Audits and strips visible AI watermarks, C2PA/EXIF/XMP metadata, audio marks, and text provenance from **user-owned** AI media before shipping (never touching third-party stock assets). |
@@ -34,6 +35,7 @@ Each upstream project covers a distinct failure mode in full-stack web and servi
 With the plugin active, both `rules/AGENTS.md` and `hooks/auto-summon.py` (`PreInvocation`) detect build/app intents automatically:
 - *"Build a SaaS analytics dashboard with billing webhooks and user roles."* Auto-selects **`Beta/GA`** depth (pairing `architect` + `senior-backend-dev` + `web-quality-audit`).
 - *"Create a fast landing page for an architectural studio."* Auto-selects **`Alpha`** depth (including `web-quality-audit` for SEO, WCAG 2.2 accessibility, and CWV).
+- *"Build a 2.5D parallax scrollytelling site for a mountain tea house."* Routes to **`nano-banana-parallax`** -> `web-quality-audit` -> `stop-slop`/`no-ai-slop` -> `remove-ai-watermarks`.
 - **Opt out anytime** by adding `"skip webcraft"` or `"no webcraft"` to your message.
 
 ### 2. Existing Website URL: Audit, Test, Record Evidence & Improve
@@ -77,6 +79,11 @@ Useful installer flags:
 - `--uninstall`: cleanly remove installed symlinks/copies
 - `--dry-run`: preview all changes first
 
+### Optional Setup for Nano Banana 3 Skills
+When using `nano-banana-parallax` or `nano-banana-live2d`:
+- Set `EVOLINK_API_KEY` (or connect an EvoLink MCP server).
+- On first use, install Node dependencies inside that skill's `scripts/` directory (`npm install` for `sharp` + `playwright`, plus `npx playwright install chromium` for browser QA).
+
 ### Hardware Notes for `remove-ai-watermarks`
 - **Included with `--install-cli` (`[visible]`)**: Visible image watermarks (`visible`, `erase`), image `identify`, C2PA/EXIF/XMP metadata (`metadata`), and text C2PA/Unicode steganography (`text identify`, `text metadata`) run locally on CPU (including Apple Silicon macOS).
 - **Optional heavy extras (install manually only if needed)**:
@@ -95,7 +102,7 @@ Full architectural documentation also lives in [docs/architecture.md](docs/archi
 
 ```mermaid
 flowchart TB
-    User["User Request (Build, Audit URL, Dashboard, Backend, Live Service)"]
+    User["User Request (Build, Audit URL, Dashboard, Backend, 2.5D Parallax, Live2D)"]
     Host["Antigravity / Claude Code Host Runtime"]
 
     subgraph Plugin["webcraft-agent Plugin Bundle"]
@@ -111,17 +118,18 @@ flowchart TB
         AuditLog["[skill-router] Grep-able Audit Trail"]
     end
 
-    subgraph Tier1["Tier 1: 20 Bundled Core Skills"]
+    subgraph Tier1["Tier 1: 22 Bundled Core Skills"]
         direction TB
         JSM["JS Mastery Lifecycle (9: scope, audit, architect, develop, check, test, document, sync, debug)"]
         WQ["Web Quality Suite (6: web-quality-audit, core-web-vitals, performance, accessibility, seo, best-practices)"]
         SBD["Backend Engineering (1: senior-backend-dev APIs, DB schemas, ADRs, reliability)"]
+        NB3["Interactive Visuals (2: nano-banana-parallax 4K 2.5D, nano-banana-live2d WebGL avatar)"]
         Gates["Mandatory Exit Gates (stop-slop, no-ai-slop, remove-ai-watermarks)"]
     end
 
     subgraph Tier2["Tier 2: Local Specialists and Runtime Tools"]
         LocalSkills["~/.agents/skills & ~/.claude/skills (cloudflare, web-perf, figma, modern-web-guidance)"]
-        Browser["Live Browser Subagent / Chrome DevTools MCP (Screenshots & Traces)"]
+        Browser["Live Browser Subagent / Chrome DevTools MCP / Playwright QA"]
         CLI["remove-ai-watermarks CLI (uv tool: visible, metadata, text, erase)"]
     end
 
@@ -136,6 +144,8 @@ flowchart TB
     SR --> Tier1
     SR -.->|"Opportunistic domain match"| Tier2
     Gates --> CLI
+    NB3 -.->|"Clean generated RGBA layers"| CLI
+    NB3 -.->|"Playwright pixel and avatar QA"| Browser
     WQ -.->|"Evidence-led browser & trace checks"| Browser
     JSM -.->|"check verify / live URL proof"| Browser
 ```
@@ -150,22 +160,27 @@ sequenceDiagram
     participant W as webcraft-agent
     participant R as skill-router
     participant J as JS Mastery + senior-backend-dev
+    participant V as Nano Banana 3 Visuals
     participant Q as Web Quality Suite + Browser
     participant C as Copy Gate (stop-slop + no-ai-slop)
     participant M as remove-ai-watermarks CLI
 
-    U->>H: Prompt (build site/dashboard/backend OR inspect URL)
+    U->>H: Prompt (build site/dashboard/backend/2.5D/Live2D OR inspect URL)
     H->>Hook: PreInvocation JSON (invocationNum = 0)
     alt Opt-out ("skip webcraft") or pure Q&A / bare Git link
         Hook-->>H: {} (fail open, silent pass-through)
-    else Web / Dashboard / Backend / Service / URL Intent Detected
+    else Web / Dashboard / Backend / Visual / URL Intent Detected
         Hook-->>H: systemMessage ("[webcraft-agent] Auto-summon active")
         H->>W: Summon webcraft-agent (via rule + hook)
-        W->>R: Enter ENTRY GUARD -> SCAN (20 Tier-1 + Tier-2)
+        W->>R: Enter ENTRY GUARD -> SCAN (22 Tier-1 + Tier-2)
         R-->>W: [skill-router] Selected Depth + Pipeline Plan
 
-        loop Feature / Backend / Upgrade Loop
+        loop Feature / Backend / Visual / Upgrade Loop
             W->>J: Execute phase (audit / scope / architect + senior-backend-dev / develop)
+            opt 2.5D Parallax Storytelling or Live2D Avatar
+                W->>V: Generate 4K RGBA layers or WebGL character via EvoLink
+                V-->>W: Self-contained HTML/assets + Playwright contrast/landmark QA
+            end
             opt Frontend Surface or Existing Live URL
                 J->>Q: Run web-quality-audit (CWV, WCAG 2.2, SEO, Security) + live browser capture
                 Q-->>J: Runtime evidence ledger (screenshots, traces, audit findings)
@@ -173,10 +188,10 @@ sequenceDiagram
             J->>J: Run tests (/test) and fresh-model review (/check review)
         end
 
-        W->>C: Stage 1 (stop-slop) + Stage 2 (no-ai-slop) on UI copy & docs
+        W->>C: Stage 1 (stop-slop) + Stage 2 (no-ai-slop) on UI/story copy & docs
         C-->>W: Clean, specific human copy (source code untouched)
 
-        opt User-Owned AI Media or Generated Text Assets
+        opt User-Owned AI Media (including Nano Banana 3 assets) or Generated Text
             W->>M: probe.py -> identify -> strip visible/metadata/text marks (-o)
             M-->>W: Verified clean asset paths
         end
@@ -195,8 +210,8 @@ stateDiagram-v2
     EntryGuard --> PassThrough : Opt-out, casual chat, pure Q&A, or bare repo URL
     PassThrough --> [*]
 
-    EntryGuard --> ScanSkills : Website, dashboard, backend/API, URL audit, or bug detected
-    ScanSkills --> MatchAndScore : 20 Tier-1 bundled + N Tier-2 local skills indexed
+    EntryGuard --> ScanSkills : Website, dashboard, 2.5D/Live2D, backend/API, URL audit, or bug detected
+    ScanSkills --> MatchAndScore : 22 Tier-1 bundled + N Tier-2 local skills indexed
 
     MatchAndScore --> AutoLoadHigh : Confidence >= 0.85 or clear workflow phase
     MatchAndScore --> Disambiguate : Medium conflict or Low < 0.50
@@ -206,6 +221,8 @@ stateDiagram-v2
     NetworkFallback --> AutoLoadHigh : User approves npx skills install
 
     AutoLoadHigh --> ExecuteWorkflow : Emit skill-router Load (auto) and run JS Mastery phase
+    ExecuteWorkflow --> InteractiveVisuals : 2.5D parallax or Live2D web avatar requested
+    InteractiveVisuals --> ExecuteWorkflow : nano-banana-parallax / nano-banana-live2d built
     ExecuteWorkflow --> BackendEngineering : API, DB schema, ADR, or service reliability needed
     BackendEngineering --> ExecuteWorkflow : senior-backend-dev patterns applied
     ExecuteWorkflow --> WebQualityAudit : Website UI or live URL verification needed
@@ -213,7 +230,7 @@ stateDiagram-v2
     ExecuteWorkflow --> LoadBearingGate : Architect finds unmade tech/design choice
     LoadBearingGate --> ExecuteWorkflow : Decision ratified in docs/specs/
 
-    ExecuteWorkflow --> MandatoryCopyGate : Code & tests ready
+    ExecuteWorkflow --> MandatoryCopyGate : Code & visuals ready
     MandatoryCopyGate --> MandatoryAssetGate : stop-slop + no-ai-slop PASS
     MandatoryAssetGate --> VerifyOutcome : remove-ai-watermarks PASS or SKIPPED
 
@@ -231,18 +248,21 @@ flowchart LR
     Req["Incoming Request"] --> Type{"Classify Task Archetype"}
 
     Type -->|"Quick Website / Landing Page"| Alpha["Depth: Alpha"]
+    Type -->|"Interactive 2.5D Parallax / Live2D Web"| Visuals["Depth: Alpha or Beta (Visuals)"]
     Type -->|"Dashboard / SaaS / Full-Stack App"| Beta["Depth: Beta or GA"]
     Type -->|"Backend / Live Service / API / DB"| Backend["Depth: Beta or GA (Backend)"]
     Type -->|"Existing URL (Audit, Test, Record, Improve)"| UrlFlow["Depth: Beta or GA (URL Mode)"]
     Type -->|"Bug / Regression / Failing Test"| BugFlow["Depth: Targeted Debug"]
 
     Alpha --> A_Chain["scope -> architect -> develop -> web-quality-audit -> check verify"]
+    Visuals --> V_Chain["scope -> nano-banana-parallax or nano-banana-live2d -> web-quality-audit -> check verify"]
     Beta --> B_Chain["scope + audit -> architect + senior-backend-dev -> develop -> web-quality-audit -> check verify -> test -> check review -> document -> sync"]
     Backend --> S_Chain["scope + audit -> architect + senior-backend-dev -> develop -> check verify -> test -> check review -> document -> sync"]
     UrlFlow --> U_Chain["audit -> web-quality-audit (CWV/a11y/SEO/security) + browser recording -> scope -> architect + senior-backend-dev -> develop -> test -> check verify -> check review -> sync"]
     BugFlow --> D_Chain["debug (+ senior-backend-dev or web-quality-skills) -> test -> check verify"]
 
     A_Chain --> Tier2{"Needs Tier-2 Specialist?"}
+    V_Chain --> Tier2
     B_Chain --> Tier2
     S_Chain --> Tier2
     U_Chain --> Tier2
@@ -258,7 +278,7 @@ flowchart LR
 
 ---
 
-## Bundled Skills Matrix (20 Tier-1 Skills)
+## Bundled Skills Matrix (22 Tier-1 Skills)
 
 | Skill | Role | Upstream Source |
 | --- | --- | --- |
@@ -278,6 +298,8 @@ flowchart LR
 | `seo` | Technical SEO, metadata, crawlability, and structured data | `addyosmani/web-quality-skills` |
 | `best-practices` | Web security hardening, modern compatibility, and code quality | `addyosmani/web-quality-skills` |
 | `senior-backend-dev` | Production REST/GraphQL/gRPC APIs, DB schemas, ADRs, reliability | `codewithowais/senior-backend-dev` |
+| `nano-banana-parallax` | Scroll-driven 4K multi-plane 2.5D parallax storytelling websites | `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library` |
+| `nano-banana-live2d` | Live2D-style zero-dependency WebGL interactive web character | `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library` |
 | `stop-slop` | Stage 1 AI-slop drafting guardrails + `35/50` scorecard | `hardikpandya/stop-slop` |
 | `no-ai-slop` | Stage 2 voice-preserving editorial copy audit | `petergyang/no-ai-slop` |
 | `remove-ai-watermarks` | Visible mark, metadata, audio & text AI provenance cleaner | `wiltodelta/remove-ai-watermarks` |
