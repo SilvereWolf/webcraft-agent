@@ -9,7 +9,9 @@
  *   generate   one EvoLink Nano Banana 3 image (master / normalize pass)
  *   prepare    pad + resize any input image onto the 3:4 master canvas
  *   plan       write plan.json (layer prompts) from profile.json + tier
- *   layers     generate every missing layer in plan.json (parallel, budget-capped)
+ *   manifest   extract face-crop-ref.png & print JSON manifest for local agent image-generator (zero API key)
+ *   uncrop     paste externally generated layers/raw_crop/*.png back onto layers/raw/*.png
+ *   layers     generate every missing layer in plan.json via EvoLink API (parallel, budget-capped)
  *   clean      verify true RGBA, fall back to background keying, drop specks
  *   lock       clip layers to the cutout silhouette, measure drift and holes (optional colour lock)
  *   calibrate  derive landmarks from layer alphas -> rig.json
@@ -17,6 +19,9 @@
  *   sheet      layer breakdown + rest composite vs master images (for QA and promo)
  *   build      crop, WebP-encode and inline everything into one index.html
  *   cost       sum the EvoLink ledger(s)
+ *
+ * Modified 2026-12 by SilvereWolf (webcraft-agent): added non-breaking `manifest`
+ * and `uncrop` subcommands for built-in Antigravity image-generator workflows.
  */
 
 import fs from 'node:fs';
@@ -546,6 +551,64 @@ async function uncrop(rawCrop, crop, out) {
   await fsp.mkdir(path.dirname(path.resolve(out)), { recursive: true });
   await sharp({ create: { width: MASTER_W, height: MASTER_H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([{ input: piece, left: crop.x, top: crop.y }]).png().toFile(out);
+}
+
+// ---------------------------------------------------------------------------
+// manifest & uncrop: zero-key local bridge for built-in agent image generators
+// ---------------------------------------------------------------------------
+async function cmdManifest(v) {
+  const plan = readJSON(v.plan);
+  const base = path.dirname(path.resolve(v.plan));
+  const master = path.resolve(base, v.master || plan.master);
+  const dir = path.resolve(base, v.dir || 'layers/raw');
+  const only = v.only ? new Set(v.only.split(',')) : null;
+  const force = Boolean(v.force);
+  const cropRef = path.join(base, 'layers', 'face-crop-ref.png');
+
+  if (plan.faceCrop && fs.existsSync(master)) {
+    await ensureCropRef(master, plan.faceCrop, cropRef);
+  }
+
+  const items = plan.layers
+    .filter((l) => (!only || only.has(l.id)) && (force || !fs.existsSync(path.join(dir, `${l.id}.png`))))
+    .map((l) => {
+      const cropped = Boolean(l.crop);
+      return {
+        id: l.id,
+        role: l.role,
+        strategy: l.strategy || 'part',
+        cropped,
+        ratio: plan.ratio,
+        refPath: cropped ? cropRef : master,
+        outPath: cropped ? path.join(base, 'layers', 'raw_crop', `${l.id}.png`) : path.join(dir, `${l.id}.png`),
+        finalRawPath: path.join(dir, `${l.id}.png`),
+        background: l.background || 'transparent',
+        prompt: l.prompt,
+      };
+    });
+
+  console.log(JSON.stringify({ master, faceCropRef: plan.faceCrop ? cropRef : null, count: items.length, layers: items }, null, 2));
+}
+
+async function cmdUncropAll(v) {
+  const plan = readJSON(v.plan);
+  const base = path.dirname(path.resolve(v.plan));
+  const dir = path.resolve(base, v.dir || 'layers/raw');
+  const only = v.only ? new Set(v.only.split(',')) : null;
+  const force = Boolean(v.force);
+  let count = 0;
+
+  for (const l of plan.layers) {
+    if (!l.crop || (only && !only.has(l.id))) continue;
+    const rawCrop = path.join(base, 'layers', 'raw_crop', `${l.id}.png`);
+    const dst = path.join(dir, `${l.id}.png`);
+    if (!fs.existsSync(rawCrop)) continue;
+    if (!force && fs.existsSync(dst)) continue;
+    await uncrop(rawCrop, l.crop, dst);
+    count++;
+    console.log(`  uncropped ${l.id}: ${rawCrop} -> ${dst}`);
+  }
+  console.log(`uncrop: pasted ${count} cropped face layer(s) onto ${MASTER_W}x${MASTER_H} master canvas.`);
 }
 
 // ---------------------------------------------------------------------------
@@ -1122,6 +1185,8 @@ const HELP = `live2d_pipeline.mjs <command> [flags]
             [--ratio 3:4] [--size 2K] [--thinking medium] [--ledger <jsonl>]
   prepare   --input <img> --out <master.png>
   plan      --out <plan.json> [--profile profile.json] [--tier standard|lite] [--master master.png]
+  manifest  --plan <plan.json> [--only id,id] [--force] (zero-key local manifest + face-crop-ref.png)
+  uncrop    --plan <plan.json> [--only id,id] [--force] (paste raw_crop/*.png -> layers/raw/*.png)
   layers    --plan <plan.json> [--concurrency 4] [--budget 1.5] [--only id,id] [--force]
   clean     --plan <plan.json>
   lock      --plan <plan.json> [--color-lock] [--tolerance 48] [--no-clip] [--clip-radius 2]
@@ -1160,6 +1225,8 @@ async function main() {
       break;
     case 'prepare': need('input', 'out'); await cmdPrepare(v); break;
     case 'plan': need('out'); await cmdPlan(v); break;
+    case 'manifest': need('plan'); await cmdManifest(v); break;
+    case 'uncrop': need('plan'); await cmdUncropAll(v); break;
     case 'layers': need('plan'); await cmdLayers(v); break;
     case 'clean': need('plan'); await cmdClean(v); break;
     case 'lock': need('plan'); await cmdLock(v); break;

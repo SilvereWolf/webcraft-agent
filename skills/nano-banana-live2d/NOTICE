@@ -1,0 +1,13 @@
+nano-banana-live2d
+Original author: cheercheung (via EvoLinkAI/Awesome-Nano-Banana-3-usecases-library, Apache License 2.0)
+
+Changes made by SilvereWolf / webcraft-agent (2026-12):
+- scripts/live2d_pipeline.mjs: added non-breaking `manifest` and `uncrop` CLI
+  subcommands so Antigravity's built-in `image-generator` subagent can generate
+  cropped face layers and full-canvas part layers locally without requiring
+  `EVOLINK_API_KEY`, while preserving `generate` and `layers` when
+  `EVOLINK_API_KEY` is configured.
+- SKILL.md: documented Antigravity's built-in `image-generator` subagent as the
+  default zero-key workflow alongside optional `EVOLINK_API_KEY`.
+
+Not affiliated with Live2D Inc.

@@ -24,7 +24,7 @@ Select workflow depth from task scope and route through the bundled skills:
 - **Quick Website / Landing Page / Portfolio (`Alpha`)**:
   `scope` (if greenfield) -> `architect` (if undecided) -> `develop` -> `web-quality-audit` (`seo`, `accessibility`, `core-web-vitals`) -> `check verify`
 - **Interactive 2.5D Parallax / Live2D Web Experience (`Alpha` or `Beta`)**:
-  `scope` (scene/character plan) -> `nano-banana-parallax` OR `nano-banana-live2d` (requires `EVOLINK_API_KEY` or EvoLink MCP + one-time `npm install` in the skill's `scripts/` folder) -> `web-quality-audit` (`performance`, `accessibility`, `core-web-vitals`) -> `check verify` (plus mandatory `stop-slop`/`no-ai-slop` for storytelling text and `remove-ai-watermarks` on generated layer assets)
+  `scope` (scene/character plan) -> `nano-banana-parallax` OR `nano-banana-live2d` (uses built-in agent image generation + local `clean-rgba --key-bg auto` / `manifest` + `uncrop` by default with zero API key, or `EVOLINK_API_KEY` / EvoLink MCP if explicitly set; run one-time `npm install` in the skill's `scripts/` folder) -> `web-quality-audit` (`performance`, `accessibility`, `core-web-vitals`) -> `check verify` (plus mandatory `stop-slop`/`no-ai-slop` for storytelling text and `remove-ai-watermarks` on generated layer assets)
 - **Dashboard / SaaS / Full-Stack App (`Beta / GA`)**:
   `scope` + `audit` -> `architect` + `senior-backend-dev` (APIs/schemas/ADRs) -> `develop` -> `web-quality-audit` (`best-practices`, `performance`, `accessibility`) -> `check verify` -> `test` -> `check review` -> `document` -> `sync`
 - **Backend / Live Service / API / DB Engineering (`Beta / GA`)**:

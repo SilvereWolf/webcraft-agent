@@ -5,6 +5,9 @@
 // Modified 2026-12 by EvoLink: the `generate` subcommand now calls the EvoLink
 // image API (POST /v1/images/generations, async task) instead of @google/genai,
 // so the pipeline runs on an EVOLINK_API_KEY. All other subcommands are unchanged.
+// Modified 2026-12 by SilvereWolf (webcraft-agent): added optional --key-bg
+// <auto|#RRGGBB|none> backdrop keying in clean-rgba via ./backdrop_key.mjs so
+// built-in agent image generators work without EVOLINK_API_KEY.
 /**
  * 4K multi-plane RGBA asset pipeline and WCAG pixel-contrast auditor for 2.5D
  * scroll storytelling websites.
@@ -21,6 +24,7 @@ import { parseArgs } from 'node:util';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
+import { keyFlatBackdropRgba } from './backdrop_key.mjs';
 
 const DEFAULT_MODEL = 'gemini-nano-banana-3';
 const EVOLINK_API_BASE = process.env.EVOLINK_API_BASE || 'https://api.evolink.ai';
@@ -326,6 +330,7 @@ export async function cleanRgbaLayer(
     pngOutPath = null,
     splitFlanksOut = null,
     quality = 88,
+    keyBg = 'auto',
   } = {}
 ) {
   const [targetW, targetH] = canvasSize;
@@ -340,6 +345,11 @@ export async function cleanRgbaLayer(
   const { width, height } = info;
   const total = width * height;
   const buf = Buffer.from(data);
+
+  const keyRes = keyFlatBackdropRgba(buf, width, height, { keyBg });
+  const keyedTag = keyRes.keyed
+    ? `, keyed_bg=#${keyRes.bgColor.map((c) => c.toString(16).padStart(2, '0')).join('')}`
+    : '';
 
   const mask = new Uint8Array(total);
   for (let i = 0; i < total; i++) mask[i] = buf[i * 4 + 3] > 10 ? 1 : 0;
@@ -392,7 +402,7 @@ export async function cleanRgbaLayer(
   const upperPct = ((100 * upperZeroCount) / upperPixels).toFixed(1);
   console.log(
     `Cleaned RGBA layer -> ${outWebpPath} ` +
-      `(transparent=${transPct}%, upper_half_open=${upperPct}%${flipX ? ', flipped_x=true' : ''})`
+      `(transparent=${transPct}%, upper_half_open=${upperPct}%${flipX ? ', flipped_x=true' : ''}${keyedTag})`
   );
   return outWebpPath;
 }
@@ -677,6 +687,7 @@ const ALL_CLI_OPTS = {
   background: { type: 'string' },
   src: { type: 'string' },
   bleed: { type: 'string' },
+  'key-bg': { type: 'string' },
   'flip-x': { type: 'boolean' },
   'png-out': { type: 'string' },
   'split-left': { type: 'string' },
@@ -692,7 +703,7 @@ const ALL_CLI_OPTS = {
 const CMD_FLAGS = {
   generate: ['help', 'prompt', 'out', 'ref', 'model', 'size', 'ratio', 'thinking', 'background'],
   'export-base': ['help', 'src', 'out'],
-  'clean-rgba': ['help', 'src', 'out', 'bleed', 'flip-x', 'png-out', 'split-left', 'split-right'],
+  'clean-rgba': ['help', 'src', 'out', 'bleed', 'key-bg', 'flip-x', 'png-out', 'split-left', 'split-right'],
   'inspect-alpha': ['help', 'src'],
   'check-contrast': ['help', 'image', 'boxes', 'region', 'min-ratio', 'max-luma-std', 'allow-busy-bg'],
 };
@@ -709,8 +720,8 @@ Subcommands:
   export-base     Export opaque 4K scene WebP
                   --src <path> --out <path>
 
-  clean-rgba      Despeckle, bleed-protect, and optionally mirror/split RGBA WebP
-                  --src <path> --out <path> [--bleed R,G,B] [--flip-x]
+  clean-rgba      Despeckle, bleed-protect, and optionally chroma-key/mirror/split RGBA WebP
+                  --src <path> --out <path> [--bleed R,G,B] [--key-bg auto|#RRGGBB|none] [--flip-x]
                   [--png-out <path>] [--split-left <path> --split-right <path>]
 
   inspect-alpha   Measure opaque/visible percentage bounds and anchored borders
@@ -756,6 +767,7 @@ async function main() {
     if (hasL !== hasR) throw new Error('Both --split-left and --split-right must be provided together.');
     await cleanRgbaLayer(requireVal(values, 'src'), requireVal(values, 'out'), {
       bleedRgb,
+      keyBg: values['key-bg'] || 'auto',
       flipX: Boolean(values['flip-x']),
       pngOutPath: values['png-out'] || null,
       splitFlanksOut: hasL ? [requireVal(values, 'split-left'), requireVal(values, 'split-right')] : null,

@@ -35,6 +35,7 @@ flowchart TB
 
     subgraph Tier2["Tier 2: Local Specialists and Runtime Tools"]
         LocalSkills["~/.agents/skills & ~/.claude/skills (cloudflare, web-perf, figma, modern-web-guidance)"]
+        ImgGen["Built-in image-generator Subagent (Zero-Key Default) / Optional EvoLink"]
         Browser["Live Browser Subagent / Chrome DevTools MCP / Playwright QA"]
         CLI["remove-ai-watermarks CLI (uv tool: visible, metadata, text, erase)"]
     end
@@ -50,6 +51,7 @@ flowchart TB
     SR --> Tier1
     SR -.->|"Opportunistic domain match"| Tier2
     Gates --> CLI
+    NB3 -->|"Default zero-key layer generation"| ImgGen
     NB3 -.->|"Clean generated RGBA layers"| CLI
     NB3 -.->|"Playwright pixel and avatar QA"| Browser
     WQ -.->|"Evidence-led browser & trace checks"| Browser
@@ -86,8 +88,8 @@ sequenceDiagram
         loop Feature / Backend / Visual / Upgrade Loop
             W->>J: Execute phase (audit / scope / architect + senior-backend-dev / develop)
             opt 2.5D Parallax Storytelling or Live2D Avatar
-                W->>V: Generate 4K RGBA layers or WebGL character via EvoLink
-                V-->>W: Self-contained HTML/assets + Playwright contrast/landmark QA
+                W->>V: Generate layers via built-in image-generator (zero-key default) or optional EvoLink
+                V-->>W: Auto chroma-key / uncrop -> self-contained HTML + Playwright QA
             end
             opt Frontend Surface or Existing Live URL
                 J->>Q: Run web-quality-audit (CWV, WCAG 2.2, SEO, Security) + live browser capture

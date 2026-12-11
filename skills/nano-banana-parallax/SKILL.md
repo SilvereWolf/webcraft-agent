@@ -2,10 +2,11 @@
 name: nano-banana-parallax
 description: >-
   Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites with
-  Nano Banana 3's native transparency, a Node.js + sharp RGBA pipeline, and
-  Playwright pixel-contrast QA. Images are generated through EvoLink (API key or
-  EvoLink MCP). Use when creating a parallax website, scrollytelling microsite,
-  immersive 2.5D landing page, or layered visual story.
+  a Node.js + sharp RGBA pipeline and Playwright pixel-contrast QA. Uses
+  Antigravity's built-in image-generator subagent by default (zero API key), or
+  EvoLink (EVOLINK_API_KEY / EvoLink MCP) when configured. Use when creating a
+  parallax website, scrollytelling microsite, immersive 2.5D landing page, or
+  layered visual story.
 homepage: https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-prompt-library
 license: Apache-2.0
 metadata:
@@ -17,9 +18,10 @@ metadata:
 # Nano Banana Parallax
 
 Adapted from Google's `nano-banana-parallax` skill (Apache-2.0, see `LICENSE`
-and `NOTICE`). Images are generated through EvoLink: set `EVOLINK_API_KEY` (see
-`.env.example`) or connect the EvoLink MCP server. Every CLI flag, prompt
-recipe, and QA step below matches the original. Acceptance scenarios live in
+and `NOTICE`). By default in Antigravity, generate raw layer PNGs via the
+built-in **`image-generator` subagent** (zero external API key required); if
+`EVOLINK_API_KEY` is set or the EvoLink MCP server is connected, you can use
+`layer_pipeline.mjs generate` directly. Acceptance scenarios live in
 [evals](references/evals.md).
 
 Follow this five-stage workflow to plan, generate, engineer, and verify a
@@ -192,41 +194,39 @@ sequential `4K` generation calls (or at most `2` concurrent, falling back to
 sequential on rate-limit or HTTP errors) to stay within API rate limits and
 avoid 4K request timeouts.
 
-### API Key & Environment Setup
+### Image Source Selection (Built-In Default vs. Optional EvoLink)
 
-`layer_pipeline.mjs` calls the EvoLink image API
-(`POST https://api.evolink.ai/v1/images/generations`, an async task it polls
-until done) and reads credentials strictly from the user's environment at
-asset-generation time (the shipped static site makes zero runtime API calls and
-contains no keys):
+Choose the image generation backend automatically (the shipped static site makes
+zero runtime API calls and contains no keys):
 
--   **Environment variable:** Export `EVOLINK_API_KEY` (create one at
-    `https://evolink.ai`; template in `{skill_dir}/.env.example`), with optional `EVOLINK_IMAGE_MODEL` (defaults to
-    `gemini-nano-banana-3`). If you store your key in a local `.env` file outside
-    the repository, pass
-    `node --env-file=.env {skill_dir}/scripts/layer_pipeline.mjs ...`. Keep keys
-    out of source code, CLI flags, repositories, and `dist/`. If no key is set,
-    ask the user to export one or to connect the EvoLink MCP server before
-    generating. `curl` must be on `PATH` (used to upload `--ref` images).
--   **EvoLink MCP instead of a key:** If no key is set but the EvoLink MCP
-    server (`https://mcp.evolink.ai/mcp`, browser OAuth) is connected, generate
-    each image with its tools instead of `layer_pipeline.mjs generate`: read the
-    `gemini-nano-banana-3` inputs with `get_model`, upload each local reference
-    with `upload_file`, call `estimate_cost` and get the user's approval, then
-    `generate_image` with the same `size`, `quality`, `background`, prompt, and
-    reference URLs, poll `get_task`, and download the result to the planned
-    `work/sN_*_raw.png` path. Every later step (`export-base`, `clean-rgba`,
-    `inspect-alpha`, QA) runs locally and needs no key.
--   **Flag mapping:** `--ratio` -> `size`, `--size` -> `quality` (`1K`, `2K`,
-    `4K`, `8K`), `--background` -> `background`, `--thinking minimal|medium|high`
-    -> `model_params.thinking_level` `min|medium|high`. Each local `--ref` is
-    uploaded to EvoLink file storage first and sent as `image_urls`.
--   **Cost & trace:** Every call appends `{task_id, seconds, usage, prompt}` to
-    `evolink-tasks.jsonl` beside the output file. At list price a `4K` image is
-    about `$0.10` and each `--ref` input image is billed as one input image, so
-    a 6-scene, 3-plane site is roughly `18` images (about `$2`) before re-rolls.
-    Draft compositions at `--size 1K` (about `$0.03`) and re-run only the
-    approved prompts at `4K`.
+-   **Mode A — Built-In Antigravity `image-generator` Subagent (Default when
+    `EVOLINK_API_KEY` is unset; zero API key required):**
+    -   For opaque `z-scene` base plates: invoke `image-generator` (`16:9`
+        widescreen full-bleed opaque composition) and save/copy to
+        `work/sN_scene_raw.png`.
+    -   For foreground `z-mid`, `z-near`, and `z-wipe` cutouts: invoke
+        `image-generator` referencing `work/sN_scene_raw.png` for camera angle,
+        scale, and lighting, requesting either a transparent background or an
+        isolated subject on a **uniform flat solid high-contrast chroma backdrop**
+        (`#FF00FF` magenta or `#00FF00` green — pick whichever color is absent
+        from the subject, with zero shadows/gradients on the backdrop), saved to
+        `work/sN_mid_raw.png` / `work/sN_near_raw.png`.
+    -   Run `remove-ai-watermarks` (`visible` / `metadata` if detected) on raw
+        generated PNGs, then run `layer_pipeline.mjs export-base` (on `z-scene`)
+        and `layer_pipeline.mjs clean-rgba --key-bg auto` (or explicit
+        `--key-bg #FF00FF` / `#00FF00`) on foreground layers. `clean-rgba`
+        automatically preserves native 4-channel RGBA when present, or keys out
+        the flat chroma backdrop + enclosed gaps and suppresses fringe spill!
+-   **Mode B — Optional EvoLink API (`EVOLINK_API_KEY` set) or EvoLink MCP:**
+    -   `layer_pipeline.mjs generate` calls
+        `POST https://api.evolink.ai/v1/images/generations` using
+        `EVOLINK_API_KEY` (and optional `EVOLINK_IMAGE_MODEL`, default
+        `gemini-nano-banana-3`), returning native `4K` 4-channel RGBA PNGs with
+        `--background transparent`. Pass `node --env-file=.env ...` if stored in
+        a local `.env` outside the repo, or use a connected EvoLink MCP server
+        (`https://mcp.evolink.ai/mcp`) to download `work/sN_*_raw.png`. Every
+        later step (`export-base`, `clean-rgba`, `inspect-alpha`, QA) runs
+        locally and needs no key.
 
 1.  **Step A - Generate `z-scene` with all spatial zones explicit:** State where
     the focal landmark sits, where the tall uncluttered copy pocket sits, and

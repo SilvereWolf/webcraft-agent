@@ -67,11 +67,9 @@ cp "$TMP_DIR/senior-backend-dev/SKILL.md" "$SCRIPT_DIR/skills/senior-backend-dev
 cp -R "$TMP_DIR/senior-backend-dev/references" "$SCRIPT_DIR/skills/senior-backend-dev/references"
 cp -R "$TMP_DIR/senior-backend-dev/templates" "$SCRIPT_DIR/skills/senior-backend-dev/templates"
 
-# Refresh 2 Nano Banana 3 skills
-for s in nano-banana-parallax nano-banana-live2d; do
-  rm -rf "$SCRIPT_DIR/skills/$s"
-  cp -R "$TMP_DIR/nano-banana-3-skills/skills/$s" "$SCRIPT_DIR/skills/$s"
-done
+# Note: skills/nano-banana-parallax and skills/nano-banana-live2d carry local
+# zero-key adaptations (backdrop_key.mjs, clean-rgba --key-bg, manifest/uncrop),
+# so like skill-router they are preserved rather than overwritten blindly.
 
 # Update UPSTREAM_LOCK.json and warn if Liber1917/skill-router moved
 python3 - "$SCRIPT_DIR" "$TMP_DIR" <<'PYEOF'
@@ -95,11 +93,11 @@ for entry in lock_data["upstreams"]:
         ["git", "-C", str(clone_dir), "show", "-s", "--format=%cI", "HEAD"], text=True
     ).strip()
     old_sha = entry["commit"]
-    if entry["id"] == "skill-router" and new_sha != old_sha:
+    if entry["id"] in ("skill-router", "nano-banana-3-skills") and new_sha != old_sha:
         print(
-            f"[sync-upstream] NOTICE: Liber1917/skill-router changed "
+            f"[sync-upstream] NOTICE: {entry['repo']} changed "
             f"({old_sha[:12]} -> {new_sha[:12]}). "
-            "Adapted skills/skill-router/SKILL.md was preserved; review upstream changes manually."
+            f"Adapted skills ({', '.join(entry['bundledSkills'])}) were preserved; review upstream changes manually."
         )
     elif new_sha != old_sha:
         print(f"[sync-upstream] Updated {entry['repo']}: {old_sha[:12]} -> {new_sha[:12]}")

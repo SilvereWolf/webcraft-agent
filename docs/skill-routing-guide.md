@@ -46,7 +46,7 @@ When `webcraft-agent` starts a task, `skill-router` resolves skills with strict 
 - **2.5D Parallax & Live2D Visuals (`EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`)**:
   - `nano-banana-parallax` builds 4K multi-plane scroll-driven storytelling sites (`sharp` RGBA compositing + Playwright pixel-contrast QA).
   - `nano-banana-live2d` turns a character prompt or image into a zero-dependency interactive WebGL avatar (`dist/index.html`) with mouse tracking, blinking, lip movement, hair physics, and 7 expressions.
-  - **First-use setup**: Set `EVOLINK_API_KEY` (or connect EvoLink MCP) and run `npm install` inside the skill's `scripts/` folder (`sharp` + `playwright`). Any generated AI image layers pass through `remove-ai-watermarks` before final packaging.
+  - **Zero-key default & first-use setup**: By default in Antigravity, `webcraft-agent` uses the built-in `image-generator` subagent (zero external API key needed) paired with automatic flat-backdrop chroma keying (`clean-rgba --key-bg auto`) and Live2D layer manifest/uncrop helpers (`manifest` / `uncrop`). If `EVOLINK_API_KEY` (or EvoLink MCP) is explicitly configured, the scripts can also call EvoLink directly. On first use, run `npm install` inside the skill's `scripts/` folder (`sharp` + `playwright`). Any generated AI image layers pass through `remove-ai-watermarks` before final packaging.
 
 ## Why `stop-slop` and `no-ai-slop` Work Best Together
 

@@ -207,6 +207,9 @@ def validate() -> list[str]:
         "README.md",
         "docs/architecture.md",
         "docs/skill-routing-guide.md",
+        "skills/nano-banana-parallax/NOTICE",
+        "skills/nano-banana-parallax/scripts/backdrop_key.mjs",
+        "skills/nano-banana-live2d/NOTICE",
     ]:
         if not (REPO_ROOT / required_doc).is_file():
             fail(f"Missing required doc: {required_doc}", errors)

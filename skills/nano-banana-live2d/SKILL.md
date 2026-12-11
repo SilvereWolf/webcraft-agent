@@ -2,15 +2,16 @@
 name: nano-banana-live2d
 description: >-
   Turns one character image or a one-line idea into a Live2D-style interactive
-  web character: Nano Banana 3 (through EvoLink) splits the character into
-  pixel-registered transparent part layers, scripts calibrate and audit them,
-  and everything ships as one self-contained HTML file (zero-dependency WebGL,
-  mouse follow, blinking, lip movement, hair physics, 7 expressions, layer
-  breakdown and mesh views, Chinese / English / Japanese UI). Use when the user
-  asks to make a Live2D model, animate a character illustration, turn a picture
-  into Live2D, build a VTuber-style web avatar, or "nano banana live2d". Not for
-  official Cubism .moc3 projects, and not for parallax websites (use
-  nano-banana-parallax).
+  web character: splits the character into pixel-registered transparent part
+  layers (using Antigravity's built-in image-generator subagent by default with
+  zero API key, or EvoLink when EVOLINK_API_KEY is set), scripts calibrate and
+  audit them, and everything ships as one self-contained HTML file
+  (zero-dependency WebGL, mouse follow, blinking, lip movement, hair physics, 7
+  expressions, layer breakdown and mesh views, Chinese / English / Japanese UI).
+  Use when the user asks to make a Live2D model, animate a character
+  illustration, turn a picture into Live2D, build a VTuber-style web avatar, or
+  "nano banana live2d". Not for official Cubism .moc3 projects, and not for
+  parallax websites (use nano-banana-parallax).
 homepage: https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-prompt-library
 license: Apache-2.0
 metadata:
@@ -38,7 +39,7 @@ cd <skill-root>/scripts && npm install          # sharp + playwright
 npx playwright install chromium                  # browser QA, once
 ```
 
-- EvoLink key: `EVOLINK_API_KEY`, passed with `node --env-file=<.env> ...`; see `.env.example`
+- **Image backend**: Uses Antigravity's built-in **`image-generator` subagent** by default when `EVOLINK_API_KEY` is unset (zero API key required). If `EVOLINK_API_KEY` is set, `generate` and `layers` can call EvoLink directly (`node --env-file=<.env> ...`; see `.env.example`).
 - `ffmpeg` is needed only for the demo video
 - Below, `P=<skill-root>/scripts/live2d_pipeline.mjs` and `Q=<skill-root>/scripts/qa_capture.mjs`. Use one
   working folder per character and run the commands inside it.
@@ -63,12 +64,10 @@ the ledger `evolink-tasks.jsonl` before re-generating anything.
   to the profile (step 2)
 
 ### 1. Get `master.png` (1752x2336)
-- **From an idea**: write an English master prompt from the user's idea (any language) using the master
-  template in [references/layer-prompts.md](references/layer-prompts.md), then
-  `node --env-file=.env $P generate --out master.png --background opaque --prompt "..."`
+- **From an idea (Default — Built-In `image-generator`, zero API key)**: write an English master prompt from the user's idea using the master template in [references/layer-prompts.md](references/layer-prompts.md) (front-facing, solid flat studio background), generate `raw_master.png` via `image-generator` (`3:4` portrait), clean any visible mark via `remove-ai-watermarks`, and run `node $P prepare --input raw_master.png --out master.png`. *(If `EVOLINK_API_KEY` is set, you may instead run `node --env-file=.env $P generate --out master.png --background opaque --prompt "..."`.)*
 - **From an image**: `node $P prepare --input <image> --out input/prepared.png`. If it reports
   `flatBackground: false`, or the character is not front-facing, a hand covers the face, or it holds
-  something, run the normalize template: `generate --ref input/prepared.png --out master.png ...`.
+  something, run the normalize template via `image-generator` (referencing `input/prepared.png`) -> `prepare --out master.png` (or `generate --ref input/prepared.png --out master.png` if `EVOLINK_API_KEY` is set).
   A front-facing image on a flat background can be used as the master directly.
 - **Look at the master before going on**: front-facing, both eyes open and not covered by bangs, no hands
   near the face, flat background. If not, generate it again; do not split a flawed master.
@@ -85,10 +84,20 @@ Fill it in after looking at the master; fields are documented in
 - `baseline`: skin and jawline notes that keep the face layer from drifting in colour
 
 ### 3. Plan and generate the layers
-```bash
-node $P plan --profile profile.json --out plan.json           # writes reports/face-crop-preview.jpg: check the red box covers the head
-node --env-file=.env $P layers --plan plan.json --concurrency 4 --budget 1.2
-```
+- **Mode A — Default (Built-In `image-generator`, zero API key)**:
+  ```bash
+  node $P plan --profile profile.json --out plan.json           # writes reports/face-crop-preview.jpg: check the red box covers the head
+  node $P manifest --plan plan.json                             # extracts layers/face-crop-ref.png & prints JSON {refPath, outPath, prompt, background}
+  ```
+  For each entry in `manifest`, invoke `image-generator` using `refPath` as the exact visual reference and `prompt` (requesting a uniform solid flat contrasting studio backdrop for `background: "transparent"` part layers if native alpha isn't emitted, since `clean` automatically chroma-keys flat border backdrops), saving to `outPath` (and run `remove-ai-watermarks` if needed). Then paste cropped face layers back onto the `1752x2336` master canvas:
+  ```bash
+  node $P uncrop --plan plan.json
+  ```
+- **Mode B — Optional EvoLink API (`EVOLINK_API_KEY` set)**:
+  ```bash
+  node $P plan --profile profile.json --out plan.json
+  node --env-file=.env $P layers --plan plan.json --concurrency 4 --budget 1.2
+  ```
 
 ### 4. Post-process, audit, contact sheets
 ```bash
