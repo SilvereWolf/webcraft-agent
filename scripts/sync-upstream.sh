@@ -17,6 +17,8 @@ clone_full "jsmastery-skills" "https://github.com/jsmastery-pro/skills.git"
 clone_full "no-ai-slop" "https://github.com/petergyang/no-ai-slop.git"
 clone_full "stop-slop" "https://github.com/hardikpandya/stop-slop.git"
 clone_full "skill-router" "https://github.com/Liber1917/skill-router.git"
+clone_full "web-quality-skills" "https://github.com/addyosmani/web-quality-skills.git"
+clone_full "senior-backend-dev" "https://github.com/codewithowais/senior-backend-dev.git"
 
 # Sparse checkout avoids multi-MB binary calibration datasets in remove-ai-watermarks.
 git clone --depth 1 --filter=blob:none --sparse --quiet \
@@ -43,6 +45,22 @@ cp -R "$TMP_DIR/stop-slop/references" "$SCRIPT_DIR/skills/stop-slop/references"
 # Refresh remove-ai-watermarks skill
 rm -rf "$SCRIPT_DIR/skills/remove-ai-watermarks"
 cp -R "$TMP_DIR/remove-ai-watermarks/skills/remove-ai-watermarks" "$SCRIPT_DIR/skills/remove-ai-watermarks"
+
+# Refresh 6 web-quality-skills
+for s in accessibility best-practices core-web-vitals performance seo web-quality-audit; do
+  rm -rf "$SCRIPT_DIR/skills/$s"
+  cp -R "$TMP_DIR/web-quality-skills/skills/$s" "$SCRIPT_DIR/skills/$s"
+done
+if [[ -f "$SCRIPT_DIR/skills/web-quality-audit/scripts/analyze.sh" ]]; then
+  chmod +x "$SCRIPT_DIR/skills/web-quality-audit/scripts/analyze.sh"
+fi
+
+# Refresh senior-backend-dev
+rm -rf "$SCRIPT_DIR/skills/senior-backend-dev"
+mkdir -p "$SCRIPT_DIR/skills/senior-backend-dev"
+cp "$TMP_DIR/senior-backend-dev/SKILL.md" "$SCRIPT_DIR/skills/senior-backend-dev/SKILL.md"
+cp -R "$TMP_DIR/senior-backend-dev/references" "$SCRIPT_DIR/skills/senior-backend-dev/references"
+cp -R "$TMP_DIR/senior-backend-dev/templates" "$SCRIPT_DIR/skills/senior-backend-dev/templates"
 
 # Update UPSTREAM_LOCK.json and warn if Liber1917/skill-router moved
 python3 - "$SCRIPT_DIR" "$TMP_DIR" <<'PYEOF'

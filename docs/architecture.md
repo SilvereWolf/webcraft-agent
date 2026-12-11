@@ -1,6 +1,6 @@
 # WebCraft Agent Architecture & UML Diagrams
 
-This document details how `webcraft-agent` integrates Antigravity's plugin layer, `PreInvocation` hook enforcement, `Liber1917/skill-router`, `jsmastery-pro/skills`, `hardikpandya/stop-slop`, `petergyang/no-ai-slop`, and `wiltodelta/remove-ai-watermarks`.
+This document details how `webcraft-agent` integrates Antigravity's plugin layer, `PreInvocation` hook enforcement, `Liber1917/skill-router`, `jsmastery-pro/skills`, `addyosmani/web-quality-skills`, `codewithowais/senior-backend-dev`, `hardikpandya/stop-slop`, `petergyang/no-ai-slop`, and `wiltodelta/remove-ai-watermarks`.
 
 ---
 
@@ -8,7 +8,7 @@ This document details how `webcraft-agent` integrates Antigravity's plugin layer
 
 ```mermaid
 flowchart TB
-    User["User Request (Build, Audit URL, Dashboard, Live Service)"]
+    User["User Request (Build, Audit URL, Dashboard, Backend, Live Service)"]
     Host["Antigravity / Claude Code Host Runtime"]
 
     subgraph Plugin["webcraft-agent Plugin Bundle"]
@@ -24,12 +24,12 @@ flowchart TB
         AuditLog["[skill-router] Grep-able Audit Trail"]
     end
 
-    subgraph Tier1["Tier 1: 13 Bundled Core Skills"]
+    subgraph Tier1["Tier 1: 20 Bundled Core Skills"]
         direction TB
-        JSM["JS Mastery Lifecycle (scope, audit, architect, develop, check, test, document, sync, debug)"]
-        Slop1["stop-slop (Stage 1: Drafting Guardrails + 35/50 Score)"]
-        Slop2["no-ai-slop (Stage 2: Voice-Preserving Editorial Pass)"]
-        RAIW["remove-ai-watermarks Skill + scripts/probe.py"]
+        JSM["JS Mastery Lifecycle (9: scope, audit, architect, develop, check, test, document, sync, debug)"]
+        WQ["Web Quality Suite (6: web-quality-audit, core-web-vitals, performance, accessibility, seo, best-practices)"]
+        SBD["Backend Engineering (1: senior-backend-dev APIs, DB schemas, ADRs, reliability)"]
+        Gates["Mandatory Exit Gates (stop-slop, no-ai-slop, remove-ai-watermarks)"]
     end
 
     subgraph Tier2["Tier 2: Local Specialists and Runtime Tools"]
@@ -48,7 +48,8 @@ flowchart TB
     SR --> AuditLog
     SR --> Tier1
     SR -.->|"Opportunistic domain match"| Tier2
-    RAIW --> CLI
+    Gates --> CLI
+    WQ -.->|"Evidence-led browser & trace checks"| Browser
     JSM -.->|"check verify / live URL proof"| Browser
 ```
 
@@ -63,26 +64,26 @@ sequenceDiagram
     participant Hook as hooks/auto-summon.py
     participant W as webcraft-agent
     participant R as skill-router
-    participant J as JS Mastery Chain
-    participant B as Browser / Check Verify
+    participant J as JS Mastery + senior-backend-dev
+    participant Q as Web Quality Suite + Browser
     participant C as Copy Gate (stop-slop + no-ai-slop)
     participant M as remove-ai-watermarks CLI
 
-    U->>H: Prompt (build site/dashboard/service OR inspect URL)
+    U->>H: Prompt (build site/dashboard/backend OR inspect URL)
     H->>Hook: PreInvocation JSON (invocationNum = 0)
-    alt Opt-out ("skip webcraft") or pure Q&A
+    alt Opt-out ("skip webcraft") or pure Q&A / bare Git link
         Hook-->>H: {} (fail open, silent pass-through)
-    else Web / Dashboard / Service / URL Intent Detected
+    else Web / Dashboard / Backend / Service / URL Intent Detected
         Hook-->>H: systemMessage ("[webcraft-agent] Auto-summon active")
         H->>W: Summon webcraft-agent (via rule + hook)
-        W->>R: Enter ENTRY GUARD -> SCAN (Tier 1 + Tier 2)
+        W->>R: Enter ENTRY GUARD -> SCAN (20 Tier-1 + Tier-2)
         R-->>W: [skill-router] Selected Depth + Pipeline Plan
 
-        loop Feature / Upgrade Loop
-            W->>J: Execute phase (audit / scope / architect / develop)
-            opt Existing Live URL or UI Verification
-                J->>B: Navigate, interact, capture screenshots & traces
-                B-->>J: Runtime evidence ledger (pass / fail / metrics)
+        loop Feature / Backend / Upgrade Loop
+            W->>J: Execute phase (audit / scope / architect + senior-backend-dev / develop)
+            opt Frontend Surface or Existing Live URL
+                J->>Q: Run web-quality-audit (CWV, WCAG 2.2, SEO, Security) + live browser capture
+                Q-->>J: Runtime evidence ledger (screenshots, traces, audit findings)
             end
             J->>J: Run tests (/test) and fresh-model review (/check review)
         end
@@ -108,11 +109,11 @@ sequenceDiagram
 stateDiagram-v2
     [*] --> EntryGuard
 
-    EntryGuard --> PassThrough : Opt-out or casual chat / pure Q&A
+    EntryGuard --> PassThrough : Opt-out, casual chat, pure Q&A, or bare repo URL
     PassThrough --> [*]
 
-    EntryGuard --> ScanSkills : Website, dashboard, service, URL audit, or bug detected
-    ScanSkills --> MatchAndScore : 13 Tier-1 bundled + N Tier-2 local skills indexed
+    EntryGuard --> ScanSkills : Website, dashboard, backend/API, URL audit, or bug detected
+    ScanSkills --> MatchAndScore : 20 Tier-1 bundled + N Tier-2 local skills indexed
 
     MatchAndScore --> AutoLoadHigh : Confidence >= 0.85 or clear workflow phase
     MatchAndScore --> Disambiguate : Medium conflict or Low < 0.50
@@ -121,7 +122,11 @@ stateDiagram-v2
     Disambiguate --> AutoLoadHigh : User picks direction
     NetworkFallback --> AutoLoadHigh : User approves npx skills install
 
-    AutoLoadHigh --> ExecuteWorkflow : Emit skill-router Load (auto) and run phase
+    AutoLoadHigh --> ExecuteWorkflow : Emit skill-router Load (auto) and run JS Mastery phase
+    ExecuteWorkflow --> BackendEngineering : API, DB schema, ADR, or service reliability needed
+    BackendEngineering --> ExecuteWorkflow : senior-backend-dev patterns applied
+    ExecuteWorkflow --> WebQualityAudit : Website UI or live URL verification needed
+    WebQualityAudit --> ExecuteWorkflow : CWV, WCAG 2.2, SEO, and security evidence recorded
     ExecuteWorkflow --> LoadBearingGate : Architect finds unmade tech/design choice
     LoadBearingGate --> ExecuteWorkflow : Decision ratified in docs/specs/
 
@@ -145,24 +150,27 @@ flowchart LR
     Req["Incoming Request"] --> Type{"Classify Task Archetype"}
 
     Type -->|"Quick Website / Landing Page"| Alpha["Depth: Alpha"]
-    Type -->|"Dashboard / SaaS / Live Service / API"| Beta["Depth: Beta or GA"]
+    Type -->|"Dashboard / SaaS / Full-Stack App"| Beta["Depth: Beta or GA"]
+    Type -->|"Backend / Live Service / API / DB"| Backend["Depth: Beta or GA (Backend)"]
     Type -->|"Existing URL (Audit, Test, Record, Improve)"| UrlFlow["Depth: Beta or GA (URL Mode)"]
     Type -->|"Bug / Regression / Failing Test"| BugFlow["Depth: Targeted Debug"]
 
-    Alpha --> A_Chain["scope -> architect (if open) -> develop -> check verify"]
-    Beta --> B_Chain["scope + audit -> architect -> develop -> check verify -> test -> check review -> document -> sync"]
-    UrlFlow --> U_Chain["audit -> browser/web-perf recording -> scope -> architect -> develop -> test -> check verify -> check review -> sync"]
-    BugFlow --> D_Chain["debug -> test -> check verify"]
+    Alpha --> A_Chain["scope -> architect -> develop -> web-quality-audit -> check verify"]
+    Beta --> B_Chain["scope + audit -> architect + senior-backend-dev -> develop -> web-quality-audit -> check verify -> test -> check review -> document -> sync"]
+    Backend --> S_Chain["scope + audit -> architect + senior-backend-dev -> develop -> check verify -> test -> check review -> document -> sync"]
+    UrlFlow --> U_Chain["audit -> web-quality-audit (CWV/a11y/SEO/security) + browser recording -> scope -> architect + senior-backend-dev -> develop -> test -> check verify -> check review -> sync"]
+    BugFlow --> D_Chain["debug (+ senior-backend-dev or web-quality-skills) -> test -> check verify"]
 
-    A_Chain --> Tier2{"Needs Specialist?"}
+    A_Chain --> Tier2{"Needs Tier-2 Specialist?"}
     B_Chain --> Tier2
+    S_Chain --> Tier2
     U_Chain --> Tier2
     D_Chain --> Tier2
 
-    Tier2 -->|"Cloudflare / Figma / CWV / Video"| SpecSkills["Pull Tier-2 Skills (cloudflare, figma, web-perf, hyperframes)"]
+    Tier2 -->|"Cloudflare / Figma / CWV Trace / Video"| SpecSkills["Pull Tier-2 Skills (cloudflare, figma, web-perf, hyperframes)"]
     Tier2 -->|"Standard Stack"| CopyGate
 
-    SpecSkills --> CopyGate["Mandatory Gate A: stop-slop -> no-ai-slop (Human Copy Only)"]
+    SpecSkills --> CopyGate["Mandatory Gate A: stop-slop + no-ai-slop (Human Copy Only)"]
     CopyGate --> AssetGate["Mandatory Gate B: remove-ai-watermarks (User-Owned AI Assets Only)"]
     AssetGate --> Ship["Verified Output + Evidence Ledger"]
 ```

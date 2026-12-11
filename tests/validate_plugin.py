@@ -34,6 +34,13 @@ EXPECTED_SKILLS = [
     "document",
     "sync",
     "debug",
+    "web-quality-audit",
+    "accessibility",
+    "best-practices",
+    "core-web-vitals",
+    "performance",
+    "seo",
+    "senior-backend-dev",
     "no-ai-slop",
     "stop-slop",
     "remove-ai-watermarks",
@@ -46,6 +53,8 @@ EXPECTED_UPSTREAMS = {
     "stop-slop",
     "remove-ai-watermarks",
     "skill-router",
+    "web-quality-skills",
+    "senior-backend-dev",
 }
 
 SUPPORTED_MERMAID_HEADERS = (
@@ -61,14 +70,30 @@ SUPPORTED_MERMAID_HEADERS = (
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
+    """Parse top-level YAML frontmatter scalars, including > and | block scalars."""
     match = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.DOTALL)
     if not match:
         return {}
     fields: dict[str, str] = {}
-    for line in match.group(1).splitlines():
+    lines = match.group(1).splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
         if ":" in line and not line.startswith(" ") and not line.startswith("-"):
             key, val = line.split(":", 1)
-            fields[key.strip()] = val.strip().strip('"').strip("'")
+            key = key.strip()
+            val = val.strip()
+            if val in (">", "|", ">-", "|-"):
+                block_lines: list[str] = []
+                i += 1
+                while i < len(lines) and (lines[i].startswith(" ") or lines[i].strip() == ""):
+                    if lines[i].strip():
+                        block_lines.append(lines[i].strip())
+                    i += 1
+                fields[key] = " ".join(block_lines)
+                continue
+            fields[key] = val.strip('"').strip("'")
+        i += 1
     return fields
 
 
@@ -144,7 +169,7 @@ def validate() -> list[str]:
         if fm.get("name") != "webcraft-agent":
             fail("adapters/claude-code/webcraft-agent.md name must be 'webcraft-agent'", errors)
 
-    # 5. All 13 skills
+    # 5. All 20 skills
     skills_dir = REPO_ROOT / "skills"
     for skill_name in EXPECTED_SKILLS:
         skill_md = skills_dir / skill_name / "SKILL.md"

@@ -1,12 +1,14 @@
 # Third-Party Licenses and Attribution
 
-`webcraft-agent` bundles and integrates skills from five upstream open-source repositories. Original plugin orchestration, routing configuration, hooks, and documentation in this repository are licensed under the [MIT License](LICENSE). All upstream skills retain their original licenses and copyright notices below.
+`webcraft-agent` bundles and integrates skills from seven upstream open-source repositories. Original plugin orchestration, routing configuration, hooks, and documentation in this repository are licensed under the [MIT License](LICENSE). All upstream skills retain their original licenses and copyright notices below.
 
 ## Pinned Upstream Inventory
 
 | Upstream Repository | License | Pinned Commit | Bundled Skills | Integration Mode |
 | --- | --- | --- | --- | --- |
 | [jsmastery-pro/skills](https://github.com/jsmastery-pro/skills) | MIT | `43b69e44c9ca905fe3a3418ccdf4102255e20d40` | `scope`, `audit`, `architect`, `develop`, `check`, `test`, `document`, `sync`, `debug` | Verbatim (`skills/<name>/`) |
+| [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | MIT | `afa8da942115f2961fdbfa80807ea0b232ff6c00` | `accessibility`, `best-practices`, `core-web-vitals`, `performance`, `seo`, `web-quality-audit` | Verbatim (`skills/<name>/`) |
+| [codewithowais/senior-backend-dev](https://github.com/codewithowais/senior-backend-dev) | MIT | `f6c882d7c4dfeac7edd71d0bd285b3eec039da06` | `senior-backend-dev` | Verbatim (`skills/senior-backend-dev/`) |
 | [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) | MIT | `000650b156983f5159695b441477f4e63b25dc85` | `no-ai-slop` | Verbatim (`skills/no-ai-slop/`) |
 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | MIT | `8da1f030185bdfe8471220585162991eaeb970e9` | `stop-slop` | Verbatim (`skills/stop-slop/`) |
 | [wiltodelta/remove-ai-watermarks](https://github.com/wiltodelta/remove-ai-watermarks) | Apache-2.0 | `4c82bfcadc904d2b90a86e257a03edfc44a18b37` | `remove-ai-watermarks` | Verbatim (`skills/remove-ai-watermarks/`) |
@@ -119,3 +121,59 @@ Adaptations made in `skills/skill-router/SKILL.md` (documented in `skills/skill-
 - Changed Load Guard from ask-before-every-skill confirmation to autonomous loading on high-confidence matches (`>= 0.85` or direct build-phase match), pausing only on genuine ambiguity or load-bearing `/architect` decisions.
 - Integrated dynamic JSMastery depth routing (`Alpha` vs `Beta`/`GA` vs `Debug` vs `Existing-URL Audit/Upgrade`) and mandatory `stop-slop` -> `no-ai-slop` + `remove-ai-watermarks` exit gates.
 - Preserved the core `ENTRY GUARD -> SCAN -> MATCH -> LOAD GUARD -> EXECUTE -> VERIFY -> CONTROL BOUNDARY GUARD` architecture and the `[skill-router]` grep-able audit prefix contract.
+
+---
+
+## 6. `addyosmani/web-quality-skills` — MIT License
+
+```text
+MIT License
+
+Copyright (c) 2026 Addy Osmani
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 7. `codewithowais/senior-backend-dev` — MIT License
+
+```text
+MIT License
+
+Copyright (c) 2026 senior-backend-dev contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

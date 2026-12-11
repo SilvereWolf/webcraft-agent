@@ -4,23 +4,25 @@
   <img src="assets/logo.svg" alt="WebCraft Agent logo" width="128" height="128" />
 </p>
 
-**`webcraft-agent`** is an auto-summoned engineering agent and Antigravity plugin (with a Claude Code adapter) for building, auditing, testing, and shipping **websites, dashboards, live services, and full-stack applications**.
+**`webcraft-agent`** is an auto-summoned engineering agent and Antigravity plugin (with a Claude Code adapter) for building, auditing, testing, and shipping **websites, dashboards, backend APIs, live services, and full-stack applications**.
 
-Instead of relying on one-shot prompts that produce unarchitected code, generic AI prose, and watermarked assets, `webcraft-agent` combines five specialized open-source skill projects behind an autonomous router and a `PreInvocation` auto-summon hook.
+Instead of relying on one-shot prompts that produce unarchitected code, weak backends, slow Core Web Vitals, generic AI prose, and watermarked assets, `webcraft-agent` unites seven specialized open-source skill projects behind an autonomous two-tier router and a `PreInvocation` auto-summon hook.
 
 ---
 
-## Why These Five Projects Were Combined
+## Why These Seven Projects Were Combined
 
-Each upstream project covers a distinct failure mode in AI-assisted web and product development:
+Each upstream project covers a distinct failure mode in full-stack web and service delivery:
 
 | Component | Upstream Repo | Problem It Solves Together With the Rest |
 | --- | --- | --- |
-| **Engineering Lifecycle** | [`jsmastery-pro/skills`](https://github.com/jsmastery-pro/skills) | Prevents ad-hoc code generation by sequencing `scope -> audit -> architect -> develop -> check verify -> test -> check review -> document -> sync` (and `debug`), keeping durable state in `AGENTS.md`, `docs/scope/`, and `docs/specs/`. |
-| **Autonomous Router** | [`Liber1917/skill-router`](https://github.com/Liber1917/skill-router) | Reads plain-English requests (or pasted URLs), discovers all 13 bundled skills plus local specialists, chooses workflow depth (`Alpha` vs `Beta/GA`), and outputs a grep-able `[skill-router]` audit trail. |
-| **Structural Copy Rules** | [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) | Acts as Stage 1 during drafting: eliminates throat-clearing openers, em-dash crutches, passive inanimate agency, and binary contrasts with a 5-dimension `35/50` scorecard. |
-| **Voice-Preserving Edit** | [`petergyang/no-ai-slop`](https://github.com/petergyang/no-ai-slop) | Acts as Stage 2 before delivery: runs a minimum-effective editorial pass so headlines, UI microcopy, and docs keep crisp human voice instead of becoming bland corporate text. |
-| **AI Provenance Hygiene** | [`wiltodelta/remove-ai-watermarks`](https://github.com/wiltodelta/remove-ai-watermarks) | Audits and strips visible AI watermarks, C2PA/EXIF/XMP metadata, audio marks, and text provenance from **user-owned** AI media before shipping (never touching third-party stock assets). |
+| **Engineering Lifecycle (9 skills)** | [`jsmastery-pro/skills`](https://github.com/jsmastery-pro/skills) | Prevents ad-hoc code generation by sequencing `scope -> audit -> architect -> develop -> check verify -> test -> check review -> document -> sync` (and `debug`), keeping durable state in `AGENTS.md`, `docs/scope/`, and `docs/specs/`. |
+| **Web Quality & Lighthouse 13+ (6 skills)** | [`addyosmani/web-quality-skills`](https://github.com/addyosmani/web-quality-skills) | Adds evidence-led audits for Core Web Vitals (`LCP`, `INP`, `CLS`), runtime performance, WCAG 2.2 accessibility, technical SEO, and security best practices instead of guessing optimizations. |
+| **Backend Systems Engineering (1 skill)** | [`codewithowais/senior-backend-dev`](https://github.com/codewithowais/senior-backend-dev) | Grounds APIs (REST, GraphQL, gRPC), database schemas/migrations, ADRs, and failure-mode design across Node.js/TypeScript, Python, Java, Go, and Rust. |
+| **Autonomous Router (1 skill)** | [`Liber1917/skill-router`](https://github.com/Liber1917/skill-router) | Reads plain-English requests (or pasted URLs), discovers all 20 bundled skills plus local specialists, chooses workflow depth (`Alpha` vs `Beta/GA`), and outputs a grep-able `[skill-router]` audit trail. |
+| **Structural Copy Rules (1 skill)** | [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) | Acts as Stage 1 during drafting: eliminates throat-clearing openers, em-dash crutches, passive inanimate agency, and binary contrasts with a 5-dimension `35/50` scorecard. |
+| **Voice-Preserving Edit (1 skill)** | [`petergyang/no-ai-slop`](https://github.com/petergyang/no-ai-slop) | Acts as Stage 2 before delivery: runs a minimum-effective editorial pass so headlines, UI microcopy, and docs keep crisp human voice instead of becoming bland corporate text. |
+| **AI Provenance Hygiene (1 skill)** | [`wiltodelta/remove-ai-watermarks`](https://github.com/wiltodelta/remove-ai-watermarks) | Audits and strips visible AI watermarks, C2PA/EXIF/XMP metadata, audio marks, and text provenance from **user-owned** AI media before shipping (never touching third-party stock assets). |
 
 **Why `stop-slop` + `no-ai-slop` work best together:** running two copy rewriters arbitrarily creates over-edited prose. Here, `stop-slop` supplies the drafting constraints and checklist while copy is written, and `no-ai-slop` performs the final targeted polish on finished UI copy, empty states, error messages, and docs, while leaving source code untouched.
 
@@ -30,8 +32,8 @@ Each upstream project covers a distinct failure mode in AI-assisted web and prod
 
 ### 1. Automatic Invocation (Zero Syntax Required)
 With the plugin active, both `rules/AGENTS.md` and `hooks/auto-summon.py` (`PreInvocation`) detect build/app intents automatically:
-- *"Build a SaaS analytics dashboard with billing webhooks and user roles."* Auto-selects **`Beta/GA`** depth.
-- *"Create a fast landing page for an architectural studio."* Auto-selects **`Alpha`** depth.
+- *"Build a SaaS analytics dashboard with billing webhooks and user roles."* Auto-selects **`Beta/GA`** depth (pairing `architect` + `senior-backend-dev` + `web-quality-audit`).
+- *"Create a fast landing page for an architectural studio."* Auto-selects **`Alpha`** depth (including `web-quality-audit` for SEO, WCAG 2.2 accessibility, and CWV).
 - **Opt out anytime** by adding `"skip webcraft"` or `"no webcraft"` to your message.
 
 ### 2. Existing Website URL: Audit, Test, Record Evidence & Improve
@@ -47,8 +49,8 @@ Or using explicit invocation syntax:
 
 When triggered on an existing URL, `skill-router` automatically sequences:
 1. **`audit`** (scans local codebase if present, or establishes baseline context)
-2. **Live Inspection & Recording** (drives the `browser` subagent / `web-perf` to exercise flows, capture console/network logs, Core Web Vitals, and screenshot evidence)
-3. **`scope` + `architect`** (records concrete improvement slices and architectural fixes)
+2. **`web-quality-audit` + Live Recording** (evaluates Core Web Vitals, performance, WCAG 2.2 accessibility, SEO, and security best practices alongside the `browser` subagent / `web-perf` to exercise flows, capture console/network logs, and save screenshots)
+3. **`scope` + `architect` (+ `senior-backend-dev`)** (records prioritized fixes, frontend upgrades, and backend/API improvements)
 4. **`develop` -> `test` -> `check verify` -> `check review`** (implements improvements, writes tests, captures after-change runtime proof, and runs a fresh-model diff review)
 5. **`stop-slop` -> `no-ai-slop` -> `remove-ai-watermarks`** (polishes all UI copy/docs and checks user-owned AI assets)
 6. **`document` + `sync`** (updates `AGENTS.md`, specs, and scope)
@@ -69,7 +71,7 @@ cd ~/Developer/webcraft-agent
 
 Useful installer flags:
 - `--target <all|antigravity|claude|agents>`: choose specific agent runtimes (default: `all`)
-- `--mode <symlink|copy>`: symlink for live repo development, or `--mode copy` for a self-contained plugin install (recommended for Antigravity)
+- `--mode <symlink|copy>`: symlink for live repo development, or `--mode copy` for a self-contained plugin install
 - `--install-cli`: runs `uv tool install --force "remove-ai-watermarks[visible]"` (lightweight non-ML stack for visible marks, C2PA/EXIF/XMP metadata, and text provenance on CPU)
 - `--force`: overwrite existing links/skills cleanly
 - `--uninstall`: cleanly remove installed symlinks/copies
@@ -93,7 +95,7 @@ Full architectural documentation also lives in [docs/architecture.md](docs/archi
 
 ```mermaid
 flowchart TB
-    User["User Request (Build, Audit URL, Dashboard, Live Service)"]
+    User["User Request (Build, Audit URL, Dashboard, Backend, Live Service)"]
     Host["Antigravity / Claude Code Host Runtime"]
 
     subgraph Plugin["webcraft-agent Plugin Bundle"]
@@ -109,12 +111,12 @@ flowchart TB
         AuditLog["[skill-router] Grep-able Audit Trail"]
     end
 
-    subgraph Tier1["Tier 1: 13 Bundled Core Skills"]
+    subgraph Tier1["Tier 1: 20 Bundled Core Skills"]
         direction TB
-        JSM["JS Mastery Lifecycle (scope, audit, architect, develop, check, test, document, sync, debug)"]
-        Slop1["stop-slop (Stage 1: Drafting Guardrails + 35/50 Score)"]
-        Slop2["no-ai-slop (Stage 2: Voice-Preserving Editorial Pass)"]
-        RAIW["remove-ai-watermarks Skill + scripts/probe.py"]
+        JSM["JS Mastery Lifecycle (9: scope, audit, architect, develop, check, test, document, sync, debug)"]
+        WQ["Web Quality Suite (6: web-quality-audit, core-web-vitals, performance, accessibility, seo, best-practices)"]
+        SBD["Backend Engineering (1: senior-backend-dev APIs, DB schemas, ADRs, reliability)"]
+        Gates["Mandatory Exit Gates (stop-slop, no-ai-slop, remove-ai-watermarks)"]
     end
 
     subgraph Tier2["Tier 2: Local Specialists and Runtime Tools"]
@@ -133,7 +135,8 @@ flowchart TB
     SR --> AuditLog
     SR --> Tier1
     SR -.->|"Opportunistic domain match"| Tier2
-    RAIW --> CLI
+    Gates --> CLI
+    WQ -.->|"Evidence-led browser & trace checks"| Browser
     JSM -.->|"check verify / live URL proof"| Browser
 ```
 
@@ -146,26 +149,26 @@ sequenceDiagram
     participant Hook as hooks/auto-summon.py
     participant W as webcraft-agent
     participant R as skill-router
-    participant J as JS Mastery Chain
-    participant B as Browser / Check Verify
+    participant J as JS Mastery + senior-backend-dev
+    participant Q as Web Quality Suite + Browser
     participant C as Copy Gate (stop-slop + no-ai-slop)
     participant M as remove-ai-watermarks CLI
 
-    U->>H: Prompt (build site/dashboard/service OR inspect URL)
+    U->>H: Prompt (build site/dashboard/backend OR inspect URL)
     H->>Hook: PreInvocation JSON (invocationNum = 0)
-    alt Opt-out ("skip webcraft") or pure Q&A
+    alt Opt-out ("skip webcraft") or pure Q&A / bare Git link
         Hook-->>H: {} (fail open, silent pass-through)
-    else Web / Dashboard / Service / URL Intent Detected
+    else Web / Dashboard / Backend / Service / URL Intent Detected
         Hook-->>H: systemMessage ("[webcraft-agent] Auto-summon active")
         H->>W: Summon webcraft-agent (via rule + hook)
-        W->>R: Enter ENTRY GUARD -> SCAN (Tier 1 + Tier 2)
+        W->>R: Enter ENTRY GUARD -> SCAN (20 Tier-1 + Tier-2)
         R-->>W: [skill-router] Selected Depth + Pipeline Plan
 
-        loop Feature / Upgrade Loop
-            W->>J: Execute phase (audit / scope / architect / develop)
-            opt Existing Live URL or UI Verification
-                J->>B: Navigate, interact, capture screenshots & traces
-                B-->>J: Runtime evidence ledger (pass / fail / metrics)
+        loop Feature / Backend / Upgrade Loop
+            W->>J: Execute phase (audit / scope / architect + senior-backend-dev / develop)
+            opt Frontend Surface or Existing Live URL
+                J->>Q: Run web-quality-audit (CWV, WCAG 2.2, SEO, Security) + live browser capture
+                Q-->>J: Runtime evidence ledger (screenshots, traces, audit findings)
             end
             J->>J: Run tests (/test) and fresh-model review (/check review)
         end
@@ -189,11 +192,11 @@ sequenceDiagram
 stateDiagram-v2
     [*] --> EntryGuard
 
-    EntryGuard --> PassThrough : Opt-out or casual chat / pure Q&A
+    EntryGuard --> PassThrough : Opt-out, casual chat, pure Q&A, or bare repo URL
     PassThrough --> [*]
 
-    EntryGuard --> ScanSkills : Website, dashboard, service, URL audit, or bug detected
-    ScanSkills --> MatchAndScore : 13 Tier-1 bundled + N Tier-2 local skills indexed
+    EntryGuard --> ScanSkills : Website, dashboard, backend/API, URL audit, or bug detected
+    ScanSkills --> MatchAndScore : 20 Tier-1 bundled + N Tier-2 local skills indexed
 
     MatchAndScore --> AutoLoadHigh : Confidence >= 0.85 or clear workflow phase
     MatchAndScore --> Disambiguate : Medium conflict or Low < 0.50
@@ -202,7 +205,11 @@ stateDiagram-v2
     Disambiguate --> AutoLoadHigh : User picks direction
     NetworkFallback --> AutoLoadHigh : User approves npx skills install
 
-    AutoLoadHigh --> ExecuteWorkflow : Emit skill-router Load (auto) and run phase
+    AutoLoadHigh --> ExecuteWorkflow : Emit skill-router Load (auto) and run JS Mastery phase
+    ExecuteWorkflow --> BackendEngineering : API, DB schema, ADR, or service reliability needed
+    BackendEngineering --> ExecuteWorkflow : senior-backend-dev patterns applied
+    ExecuteWorkflow --> WebQualityAudit : Website UI or live URL verification needed
+    WebQualityAudit --> ExecuteWorkflow : CWV, WCAG 2.2, SEO, and security evidence recorded
     ExecuteWorkflow --> LoadBearingGate : Architect finds unmade tech/design choice
     LoadBearingGate --> ExecuteWorkflow : Decision ratified in docs/specs/
 
@@ -224,31 +231,34 @@ flowchart LR
     Req["Incoming Request"] --> Type{"Classify Task Archetype"}
 
     Type -->|"Quick Website / Landing Page"| Alpha["Depth: Alpha"]
-    Type -->|"Dashboard / SaaS / Live Service / API"| Beta["Depth: Beta or GA"]
+    Type -->|"Dashboard / SaaS / Full-Stack App"| Beta["Depth: Beta or GA"]
+    Type -->|"Backend / Live Service / API / DB"| Backend["Depth: Beta or GA (Backend)"]
     Type -->|"Existing URL (Audit, Test, Record, Improve)"| UrlFlow["Depth: Beta or GA (URL Mode)"]
     Type -->|"Bug / Regression / Failing Test"| BugFlow["Depth: Targeted Debug"]
 
-    Alpha --> A_Chain["scope -> architect (if open) -> develop -> check verify"]
-    Beta --> B_Chain["scope + audit -> architect -> develop -> check verify -> test -> check review -> document -> sync"]
-    UrlFlow --> U_Chain["audit -> browser/web-perf recording -> scope -> architect -> develop -> test -> check verify -> check review -> sync"]
-    BugFlow --> D_Chain["debug -> test -> check verify"]
+    Alpha --> A_Chain["scope -> architect -> develop -> web-quality-audit -> check verify"]
+    Beta --> B_Chain["scope + audit -> architect + senior-backend-dev -> develop -> web-quality-audit -> check verify -> test -> check review -> document -> sync"]
+    Backend --> S_Chain["scope + audit -> architect + senior-backend-dev -> develop -> check verify -> test -> check review -> document -> sync"]
+    UrlFlow --> U_Chain["audit -> web-quality-audit (CWV/a11y/SEO/security) + browser recording -> scope -> architect + senior-backend-dev -> develop -> test -> check verify -> check review -> sync"]
+    BugFlow --> D_Chain["debug (+ senior-backend-dev or web-quality-skills) -> test -> check verify"]
 
-    A_Chain --> Tier2{"Needs Specialist?"}
+    A_Chain --> Tier2{"Needs Tier-2 Specialist?"}
     B_Chain --> Tier2
+    S_Chain --> Tier2
     U_Chain --> Tier2
     D_Chain --> Tier2
 
-    Tier2 -->|"Cloudflare / Figma / CWV / Video"| SpecSkills["Pull Tier-2 Skills (cloudflare, figma, web-perf, hyperframes)"]
+    Tier2 -->|"Cloudflare / Figma / CWV Trace / Video"| SpecSkills["Pull Tier-2 Skills (cloudflare, figma, web-perf, hyperframes)"]
     Tier2 -->|"Standard Stack"| CopyGate
 
-    SpecSkills --> CopyGate["Mandatory Gate A: stop-slop -> no-ai-slop (Human Copy Only)"]
+    SpecSkills --> CopyGate["Mandatory Gate A: stop-slop + no-ai-slop (Human Copy Only)"]
     CopyGate --> AssetGate["Mandatory Gate B: remove-ai-watermarks (User-Owned AI Assets Only)"]
     AssetGate --> Ship["Verified Output + Evidence Ledger"]
 ```
 
 ---
 
-## Bundled Skills Matrix (13 Tier-1 Skills)
+## Bundled Skills Matrix (20 Tier-1 Skills)
 
 | Skill | Role | Upstream Source |
 | --- | --- | --- |
@@ -261,6 +271,13 @@ flowchart LR
 | `document` | PR text, changelog, release notes, postmortem | `jsmastery-pro/skills` |
 | `sync` | Final reconciliation of `AGENTS.md`, scope, and specs | `jsmastery-pro/skills` |
 | `debug` | Reproduce, localize, fix root cause, hand off regression test | `jsmastery-pro/skills` |
+| `web-quality-audit` | Umbrella Lighthouse 13+ audit across CWV, a11y, SEO, best practices | `addyosmani/web-quality-skills` |
+| `core-web-vitals` | Targeted LCP, INP, and CLS optimization from lab/field traces | `addyosmani/web-quality-skills` |
+| `performance` | Loading speed, runtime responsiveness, and asset delivery | `addyosmani/web-quality-skills` |
+| `accessibility` | WCAG 2.2 patterns, keyboard navigation, ARIA, screen reader support | `addyosmani/web-quality-skills` |
+| `seo` | Technical SEO, metadata, crawlability, and structured data | `addyosmani/web-quality-skills` |
+| `best-practices` | Web security hardening, modern compatibility, and code quality | `addyosmani/web-quality-skills` |
+| `senior-backend-dev` | Production REST/GraphQL/gRPC APIs, DB schemas, ADRs, reliability | `codewithowais/senior-backend-dev` |
 | `stop-slop` | Stage 1 AI-slop drafting guardrails + `35/50` scorecard | `hardikpandya/stop-slop` |
 | `no-ai-slop` | Stage 2 voice-preserving editorial copy audit | `petergyang/no-ai-slop` |
 | `remove-ai-watermarks` | Visible mark, metadata, audio & text AI provenance cleaner | `wiltodelta/remove-ai-watermarks` |

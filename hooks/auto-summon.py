@@ -41,20 +41,27 @@ ACTION_VERB_RE = re.compile(
 TARGET_NOUN_RE = re.compile(
     r"\b(?:website|web\s+site|web\s+app|webapp|landing\s+page|homepage|home\s+page|"
     r"portfolio|dashboard|admin\s+panel|portal|saas|live\s+service|web\s+service|"
-    r"microservice|backend\s+service|api\s+server|api\s+service|rest\s+api|graphql|"
-    r"full[- ]stack|frontend|front[- ]end|next\.?js|react\s+app|sveltekit|astro|"
-    r"remix|nuxt|vue\s+app|web\s+application|application|e-?commerce|storefront|"
-    r"checkout|booking\s+app|crm|cms)\b",
+    r"microservice|backend(?:\s+service)?|api\s+server|api\s+service|rest\s+api|"
+    r"graphql|grpc|database\s+schema|full[- ]stack|frontend|front[- ]end|next\.?js|"
+    r"react\s+app|sveltekit|astro|remix|nuxt|vue\s+app|web\s+application|"
+    r"application|e-?commerce|storefront|checkout|booking\s+app|crm|cms|"
+    r"lighthouse|core\s+web\s+vitals|wcag|seo\s+audit)\b",
     re.IGNORECASE,
 )
 
 URL_RE = re.compile(r"(?:https?://\S+|localhost:\d{2,5})", re.IGNORECASE)
 
+GIT_HOST_URL_RE = re.compile(
+    r"^https?://(?:www\.)?(?:github\.com|gitlab\.com|bitbucket\.org|codeberg\.org)/\S+",
+    re.IGNORECASE,
+)
+
 BETA_GA_SIGNAL_RE = re.compile(
     r"\b(?:dashboard|admin\s+panel|portal|saas|live\s+service|web\s+service|"
-    r"microservice|backend\s+service|api\s+server|api\s+service|rest\s+api|graphql|"
-    r"full[- ]stack|e-?commerce|storefront|checkout|booking\s+app|crm|cms|"
-    r"web\s+app|webapp|web\s+application|application|audit|record|test)\b",
+    r"microservice|backend(?:\s+service)?|api\s+server|api\s+service|rest\s+api|"
+    r"graphql|grpc|database\s+schema|full[- ]stack|e-?commerce|storefront|"
+    r"checkout|booking\s+app|crm|cms|web\s+app|webapp|web\s+application|"
+    r"application|audit|record|test|lighthouse|core\s+web\s+vitals|wcag)\b",
     re.IGNORECASE,
 )
 
@@ -74,29 +81,32 @@ def classify_intent(prompt: str) -> tuple[bool, str, str]:
         return False, "", ""
 
     explicit = bool(EXPLICIT_TRIGGER_RE.search(text))
-    has_action = bool(ACTION_VERB_RE.search(text))
-    has_target = bool(TARGET_NOUN_RE.search(text))
-    has_url = bool(URL_RE.search(text))
+    raw_urls = URL_RE.findall(text)
+    has_url = any(not GIT_HOST_URL_RE.match(u) for u in raw_urls)
+    text_no_urls = URL_RE.sub(" ", text)
+
+    has_action = bool(ACTION_VERB_RE.search(text_no_urls))
+    has_target = bool(TARGET_NOUN_RE.search(text_no_urls))
 
     if not explicit:
-        if QA_OPENER_RE.search(text) and not has_url:
+        if QA_OPENER_RE.search(text_no_urls) and not has_url:
             return False, "", ""
         if not (has_action and (has_target or has_url)):
             return False, "", ""
 
-    if DEBUG_SIGNAL_RE.search(text) and not re.search(
-        r"\b(?:build|create|scaffold|redesign|audit)\b", text, re.IGNORECASE
+    if DEBUG_SIGNAL_RE.search(text_no_urls) and not re.search(
+        r"\b(?:build|create|scaffold|redesign|audit)\b", text_no_urls, re.IGNORECASE
     ):
         depth = "Debug"
         category = "web-app-debug"
     elif has_url and re.search(
         r"\b(?:audit|check|test|record|inspect|improve|upgrade|verify)\b",
-        text,
+        text_no_urls,
         re.IGNORECASE,
     ):
         depth = "Beta/GA"
         category = "existing-url-audit-upgrade"
-    elif BETA_GA_SIGNAL_RE.search(text):
+    elif BETA_GA_SIGNAL_RE.search(text_no_urls):
         depth = "Beta/GA"
         category = "dashboard-service-app"
     else:
@@ -143,8 +153,8 @@ def build_directive(depth: str, category: str) -> dict[str, Any]:
     message = (
         f"[webcraft-agent] Auto-summon active (recommended depth: {depth}, trigger: {category}). "
         "Route this task through `webcraft-agent` using `[skill-router]` "
-        "(Tier 1 bundled JS Mastery + quality gates, Tier 2 local domain specialists; "
-        "include live `browser`/`web-perf` evidence capture when inspecting a URL). "
+        "(20 Tier 1 bundled skills: JS Mastery + Web Quality/Lighthouse + Senior Backend + quality gates, "
+        "plus Tier 2 local specialists; include live `browser`/`web-perf` evidence capture when inspecting a URL). "
         "Mandatory exit gates: `stop-slop` -> `no-ai-slop` on all human-facing UI copy and docs, "
         "and `remove-ai-watermarks` on any generated or user-owned AI media/text assets. "
         "(Opt out anytime with 'skip webcraft'.)"

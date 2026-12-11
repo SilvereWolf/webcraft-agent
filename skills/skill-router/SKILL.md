@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: "Autonomous English two-tier meta-router for webcraft-agent. Scans Tier 1 bundled skills (JS Mastery workflow, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
+description: "Autonomous English two-tier meta-router for webcraft-agent. Scans 20 Tier 1 bundled skills (JS Mastery workflow, Web Quality & Lighthouse 13+ suite, Senior Backend Dev, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
 triggers:
   - route
   - which skill
@@ -11,6 +11,9 @@ triggers:
   - build web app
   - live service
   - audit website
+  - backend architecture
+  - core web vitals
+  - lighthouse audit
 ---
 
 # Skill Router — Autonomous Execution Lifecycle
@@ -25,7 +28,7 @@ Adapted from `Liber1917/skill-router` for `webcraft-agent`:
 Every routing decision line **MUST** be prefixed with `[skill-router]` so routing behavior is grep-able across session logs (`grep '\[skill-router\]'`).
 
 ```text
-[skill-router] ENTRY GUARD -> SCAN (Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
+[skill-router] ENTRY GUARD -> SCAN (20 Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
 ```
 
 ---
@@ -36,10 +39,10 @@ Run this before scanning or loading any skill:
 
 - **Pass through without routing** (do not emit `[skill-router]` prefixes) when the user explicitly opts out (`skip webcraft`, `no webcraft`, `without webcraft`), is purely chatting/greeting, or asks a pure factual question unrelated to building, editing, auditing, testing, or upgrading software or web assets.
 - **Enter SCAN** when the user asks to:
-  - build, scaffold, design, redesign, extend, or deploy a website, landing page, dashboard, web app, SaaS, API, or live service;
-  - audit, test, record evidence, optimize, or improve an existing codebase or website URL;
+  - build, scaffold, design, redesign, extend, or deploy a website, landing page, dashboard, web app, SaaS, API, backend, or live service;
+  - audit, test, record evidence, optimize Core Web Vitals/accessibility/SEO/security, or improve an existing codebase or website URL;
   - fix a bug, review code, write docs/PR copy, clean AI prose slop, or remove AI watermarks.
-- **Rule**: When building/editing websites, apps, dashboards, or live services is even plausibly implied, route. False negatives miss critical quality gates.
+- **Rule**: When building/editing websites, apps, dashboards, backends, or live services is even plausibly implied, route. False negatives miss critical quality gates.
 
 ---
 
@@ -47,11 +50,11 @@ Run this before scanning or loading any skill:
 
 Scan skills dynamically rather than guessing from memory. Deduplicate by `name` with **Tier 1 > Project > User Global** precedence:
 
-### Tier 1 — Bundled Core Backbone (Highest Priority)
+### Tier 1 — Bundled Core Backbone (Highest Priority, 20 Skills)
 
-Always load and prioritize the 13 bundled `webcraft-agent` skills:
+Always load and prioritize the 20 bundled `webcraft-agent` skills:
 
-1. **Lifecycle & Engineering (`jsmastery-pro/skills`)**:
+1. **Engineering Lifecycle (`jsmastery-pro/skills`, 9)**:
    - `scope` — feature scope & workflow depth (`docs/scope/`)
    - `audit` — codebase discovery & `AGENTS.md` context bootstrap
    - `architect` — load-bearing technical/design decisions & build specs (`docs/specs/`)
@@ -61,12 +64,21 @@ Always load and prioritize the 13 bundled `webcraft-agent` skills:
    - `document` — PR body, changelog, release notes, postmortem
    - `sync` — final reconciliation of `AGENTS.md`, scope, and spec statuses
    - `debug` — reproduce/localize/fix root cause + regression test handoff
-2. **Human Copy Quality Gates**:
+2. **Web Quality & Lighthouse 13+ Suite (`addyosmani/web-quality-skills`, 6)**:
+   - `web-quality-audit` — umbrella evidence-led review across performance, a11y, SEO, best practices, and agentic browsing
+   - `core-web-vitals` — targeted LCP, INP, and CLS optimization using field and trace evidence
+   - `performance` — asset delivery, critical rendering path, runtime responsiveness, RUM/lab measurement
+   - `accessibility` — WCAG 2.2 compliance, keyboard navigation, ARIA, focus, screen reader patterns
+   - `seo` — technical SEO, crawlability, metadata, structured data
+   - `best-practices` — security headers, modern browser compatibility, code quality checks
+3. **Backend Systems Engineering (`codewithowais/senior-backend-dev`, 1)**:
+   - `senior-backend-dev` — production REST/GraphQL/gRPC APIs, DB schemas & migrations, ADRs, reliability/failure-mode design across Node.js/TypeScript, Python, Java/Spring Boot, Go, and Rust
+4. **Human Copy Quality Gates (`stop-slop` + `no-ai-slop`, 2)**:
    - `stop-slop` — drafting constraints, banned phrases/structures, 35/50 prose scorecard
    - `no-ai-slop` — final voice-preserving editorial audit & minimum-effective rewrite
-3. **Asset Provenance Gate**:
+5. **Asset Provenance Gate (`remove-ai-watermarks`, 1)**:
    - `remove-ai-watermarks` — identify & strip visible AI marks, C2PA/EXIF/XMP metadata, audio marks, and text provenance on user-owned assets
-4. **Router**:
+6. **Router (1)**:
    - `skill-router` — this routing protocol
 
 ### Tier 2 — Local Domain Specialists (Opportunistic)
@@ -75,11 +87,11 @@ Scan these directories when present (skip missing dirs silently; skip `.git/`, `
 - Project-local: `.agents/skills/*/SKILL.md`, `.claude/skills/*/SKILL.md`, `.gemini/skills/*/SKILL.md`, `.cursor/skills/*/SKILL.md`
 - User-global: `~/.agents/skills/*/SKILL.md`, `~/.claude/skills/*/SKILL.md`, `~/.gemini/config/skills/*/SKILL.md`, `~/.gemini/config/plugins/*/skills/*/SKILL.md`
 
-Only pull in Tier 2 skills when the request explicitly requires their specialist domain (examples: `cloudflare` / `wrangler` / `durable-objects` for Cloudflare hosting, `web-perf` for Chrome DevTools performance tracing, `modern-web-guidance` for modern browser APIs, `figma` for Figma frames, `remotion-motion-design` or `hyperframes` for motion media, `browser` subagent for live URL visual inspection and screenshot/DOM evidence).
+Only pull in Tier 2 skills when the request explicitly requires their specialist domain (examples: `cloudflare` / `wrangler` / `durable-objects` for Cloudflare hosting, `web-perf` for Chrome DevTools trace MCP alongside `core-web-vitals`, `modern-web-guidance` for modern browser APIs, `figma` for Figma frames, `remotion-motion-design` or `hyperframes` for motion media, `browser` subagent for live URL visual inspection and screenshot/DOM evidence).
 
 Emit:
 ```text
-[skill-router] Scan: 13 Tier-1 core skills + {N} Tier-2 local skills discovered.
+[skill-router] Scan: 20 Tier-1 core skills + {N} Tier-2 local skills discovered.
 ```
 
 ---
@@ -90,10 +102,11 @@ Score the user's request against Tier 1 + Tier 2 `name`, `description`, and `tri
 
 | Archetype / Request Signal | JSMastery Depth | Primary Skill Chain | Tier 2 Specialists (If Relevant) |
 | --- | --- | --- | --- |
-| **Quick Website / Landing Page / Portfolio / Prototype** | **Alpha** | `scope` (greenfield) -> `architect` (if stack/design undecided) -> `develop` -> `check verify` | `modern-web-guidance`, `web-perf`, `browser` |
-| **Dashboard / SaaS / Full-Stack Web App / Live Service / API** | **Beta / GA** | `scope` + `audit` -> `architect` -> `develop` -> `check verify` -> `test` -> `check review` -> `document` -> `sync` | `cloudflare`, `durable-objects`, `web-perf`, `supabase` |
-| **Existing Website URL Audit, Testing, Evidence & Upgrade** | **Beta / GA** | `audit` -> live inspection & recording -> `scope` -> `architect` (for structural fixes) -> `develop` -> `test` -> `check verify` -> `check review` -> `sync` | `browser` subagent (screenshots + live interaction), `web-perf` (CWV traces) |
-| **Bug / Regression / Failing Test** | **Targeted** | `debug` -> `test` -> `check verify` | `browser`, `web-perf` |
+| **Quick Website / Landing Page / Portfolio / Prototype** | **Alpha** | `scope` (greenfield) -> `architect` (if undecided) -> `develop` -> `web-quality-audit` (`seo`, `accessibility`, `core-web-vitals`) -> `check verify` | `modern-web-guidance`, `browser` |
+| **Dashboard / SaaS / Full-Stack Web App** | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` (APIs/DB/ADRs) -> `develop` -> `web-quality-audit` (`best-practices`, `performance`, `accessibility`) -> `check verify` -> `test` -> `check review` -> `document` -> `sync` | `cloudflare`, `durable-objects`, `web-perf`, `supabase` |
+| **Backend / Live Service / API / DB Engineering** | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` -> `develop` -> `check verify` -> `test` -> `check review` (+ `senior-backend-dev` review) -> `document` -> `sync` | `cloudflare`, `durable-objects`, `supabase` |
+| **Existing Website URL Audit, Testing, Evidence & Upgrade** | **Beta / GA** | `audit` -> `web-quality-audit` (`core-web-vitals`, `performance`, `accessibility`, `seo`, `best-practices`) + live `browser`/`web-perf` recording -> `scope` -> `architect` (+ `senior-backend-dev` for backend/API fixes) -> `develop` -> `test` -> `check verify` -> `check review` -> `sync` | `browser` subagent (screenshots + live interaction), `web-perf` (CWV traces) |
+| **Bug / Regression / Failing Test** | **Targeted** | `debug` (+ `senior-backend-dev` for backend/DB/API issues or `performance`/`core-web-vitals`/`accessibility` for frontend quality defects) -> `test` -> `check verify` | `browser`, `web-perf` |
 | **Copy Audit / Rewrite Only** | **Gate-Only** | `stop-slop` -> `no-ai-slop` | — |
 | **Asset Watermark Audit / Clean Only** | **Gate-Only** | `remove-ai-watermarks` | — |
 
@@ -103,7 +116,7 @@ Score the user's request against Tier 1 + Tier 2 `name`, `description`, and `tri
 | --- | --- | --- |
 | **High (`>= 0.85`)** | Unambiguous build/audit/fix archetype or direct trigger match | **Auto-load and execute immediately.** Log `[skill-router] Load (auto): ...`. Do not interrupt user. |
 | **Medium (`0.50–0.84`)** | Two plausible directions (e.g., greenfield rebuild vs targeted patch) | Choose the strongest recommended pipeline if intent is clear; ask once only if the paths are mutually exclusive. |
-| **Low (`< 0.50`)** | Underspecified request with missing target or conflicting goals | Ask 1 concise clarifying block before writing code. |
+| **Low (`< 0.50`)** | Underspecified request with missing target or conflicting goals | Ask 1 concise clarifying question block before writing code. |
 | **None** | Need falls outside Tier 1 and Tier 2 | Check `npx skills find "<5-10 word need>"` only after telling the user and getting confirmation before any external install. |
 
 ---
@@ -113,12 +126,12 @@ Score the user's request against Tier 1 + Tier 2 `name`, `description`, and `tri
 When the user supplies an existing live URL or deployed site alongside requests to inspect, test, record evidence, and improve it (e.g., `"use webcraft on https://example.com"`):
 
 1. **Locate local source (if available)** via `audit` (`AGENTS.md`, `package.json`, git repo) vs remote-only URL.
-2. **Live Capture & Recording**:
-   - Use the `browser` subagent (or `web-perf` / Chrome DevTools MCP if available) to load the live URL, exercise core user flows (navigation, forms, responsive viewports), inspect console/network errors, and save screenshot/trace evidence paths.
+2. **Live Capture & Web Quality Audit**:
+   - Drive `web-quality-audit` (and target `core-web-vitals`, `performance`, `accessibility`, `seo`, `best-practices` as needed) alongside the `browser` subagent (or `web-perf` / Chrome DevTools MCP) to load the live URL, exercise core user flows, inspect console/network errors, run `skills/web-quality-audit/scripts/analyze.sh` when applicable, and save screenshot/trace evidence paths.
 3. **Structured Findings & Scope**:
-   - Feed observed defects, accessibility/UX gaps, copy slop, watermarked media, and Core Web Vitals issues into `scope` + `architect` (for load-bearing fixes).
+   - Feed observed defects, WCAG 2.2 accessibility gaps, LCP/INP/CLS culprits, SEO issues, backend/API bottlenecks (`senior-backend-dev`), copy slop, and watermarked media into `scope` + `architect`.
 4. **Implement & Re-Verify**:
-   - If local source is present: run `develop` -> `test` -> `check verify` (re-capturing after-screenshots/logs as runtime proof) -> `check review` -> `sync`.
+   - If local source is present: run `develop` -> `test` -> `check verify` (re-capturing after-screenshots/logs/vitals as runtime proof) -> `check review` -> `sync`.
    - If only a remote URL was given (no local repo): deliver the verified inspection ledger with screenshots/traces, prioritized fix specs, rewritten human copy (`stop-slop` + `no-ai-slop`), and watermark audit findings; offer to scaffold or apply fixes once given repo access.
 
 ---
@@ -146,7 +159,7 @@ No website, dashboard, live service, or application build is complete until both
 
 ## 6. VERIFY & CONTROL BOUNDARY GUARD
 
-1. **Internal Verification**: Every routed skill must finish cleanly with concrete verification evidence (`check verify` / test output / gate status) before reporting `VERIFIED` to the user. Do not fabricate passes.
+1. **Internal Verification**: Every routed skill must finish cleanly with concrete verification evidence (`check verify` / test output / `web-quality-audit` telemetry / gate status) before reporting `VERIFIED` to the user. Do not fabricate passes.
 2. **Control Boundary Guard (Persistent Thread Behavior)**:
    - On follow-up user messages in the **same thread/domain** (`>= 0.85` match to active task), stay silent about routing and continue smoothly.
    - If the user asks explicitly to route (`which skill`, `route`, `use webcraft`) or switches to a completely new domain (e.g., from landing page copy to live backend bug), emit a concise `[skill-router]` transition line and re-enter `SCAN -> MATCH`.
@@ -157,7 +170,7 @@ No website, dashboard, live service, or application build is complete until both
 
 ```text
 [skill-router] Entry: build/upgrade intent detected (target: <archetype>, depth: <Alpha|Beta/GA|Debug>)
-[skill-router] Scan: 13 Tier-1 core skills + <N> Tier-2 local skills
+[skill-router] Scan: 20 Tier-1 core skills + <N> Tier-2 local skills
 [skill-router] Pipeline: <skill-1> -> <skill-2> -> ... -> [stop-slop + no-ai-slop] -> [remove-ai-watermarks]
 [skill-router] Load (auto): <skill-name> (<score>)
 [skill-router] Gate Copy: stop-slop + no-ai-slop PASS (<files/surfaces audited>)

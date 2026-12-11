@@ -153,6 +153,36 @@ class TestAutoSummonHook(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(data, {})
 
+    def test_bare_git_repo_urls_do_not_false_trigger(self) -> None:
+        code, data = run_hook(
+            self._payload(
+                "add this https://github.com/addyosmani/web-quality-skills.git and https://github.com/codewithowais/senior-backend-dev.git",
+                conversation_id="git-repo-noop",
+            )
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(data, {})
+
+    def test_web_quality_url_audit_triggers_beta_ga(self) -> None:
+        code, data = run_hook(
+            self._payload(
+                "Audit Core Web Vitals and accessibility on https://example.com",
+                conversation_id="cwv-audit",
+            )
+        )
+        self.assertEqual(code, 0)
+        self.assert_strict_directive(data, "recommended depth: Beta/GA")
+
+    def test_backend_grpc_schema_triggers_beta_ga(self) -> None:
+        code, data = run_hook(
+            self._payload(
+                "Design a production gRPC backend service and database schema",
+                conversation_id="grpc-backend",
+            )
+        )
+        self.assertEqual(code, 0)
+        self.assert_strict_directive(data, "recommended depth: Beta/GA")
+
 
 if __name__ == "__main__":
     unittest.main()

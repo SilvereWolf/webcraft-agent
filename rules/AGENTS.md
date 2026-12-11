@@ -4,8 +4,8 @@
 
 Automatically summon `webcraft-agent` (via `invoke_subagent` with `TypeName: "webcraft-agent"`, or execute the full `webcraft-agent` + `skill-router` workflow inline when the task requires interactive browser/user steps or direct main-thread edits) whenever the user asks to:
 
-1. **Build, scaffold, design, redesign, extend, deploy, or debug** any **website, landing page, portfolio, web app, dashboard, admin portal, SaaS, REST/GraphQL API, live service, or full-stack application**.
-2. **Audit, test, capture live browser evidence/recordings, or upgrade an existing website URL** (for example: `"use webcraft on https://..."`, `"@webcraft-agent https://..."`, `"check, test, record evidence, and improve this website"`).
+1. **Build, scaffold, design, redesign, extend, deploy, or debug** any **website, landing page, portfolio, web app, dashboard, admin portal, SaaS, REST/GraphQL/gRPC API, backend/database service, live service, or full-stack application**.
+2. **Audit, test, optimize web quality (CWV, Lighthouse, WCAG 2.2 accessibility, SEO, security best practices), capture live browser evidence/recordings, or upgrade an existing website URL** (for example: `"use webcraft on https://..."`, `"@webcraft-agent https://..."`, `"check, test, record evidence, and improve this website"`).
 3. Explicitly invokes `@webcraft-agent`, `[webcraft-agent]`, or `use webcraft`.
 
 ### When to Stay Out of the Way
@@ -18,12 +18,12 @@ Do **NOT** summon `webcraft-agent` when:
 
 When `webcraft-agent` is summoned, the active workflow MUST:
 
-1. **Route via `skill-router` (`skills/skill-router/SKILL.md`)** using `[skill-router]` audit prefixes across **Tier 1** (the 13 bundled skills) and **Tier 2** (local domain specialists such as `web-perf`, `modern-web-guidance`, `cloudflare`, `figma`, `browser`).
-2. **Follow Dynamic JS Mastery Depth**:
-   - **Quick Website / Landing Page**: `Alpha` (`scope` -> `architect` if undecided -> `develop` -> `check verify`).
-   - **Dashboard / SaaS / Live Service / Existing URL Upgrade**: `Beta / GA` (`audit` + `scope` -> `architect` -> `develop` -> `check verify` -> `test` -> `check review` -> `document` -> `sync`).
-   - **Bug / Failing Test**: `debug` -> `test` -> `check verify`.
-   - **Live URL Evidence**: Use the `browser` subagent and/or `web-perf` to inspect, interact, record console/network diagnostics, and capture screenshot evidence before and after changes.
+1. **Route via `skill-router` (`skills/skill-router/SKILL.md`)** using `[skill-router]` audit prefixes across **Tier 1** (the 20 bundled core skills) and **Tier 2** (local domain specialists such as `web-perf`, `modern-web-guidance`, `cloudflare`, `figma`, `browser`).
+2. **Follow Dynamic Engineering Depth & Specialist Pairing**:
+   - **Quick Website / Landing Page**: `Alpha` (`scope` -> `architect` if undecided -> `develop` -> `web-quality-audit` -> `check verify`).
+   - **Dashboard / SaaS / Full-Stack / Backend / Live Service / Existing URL Upgrade**: `Beta / GA` (`audit` + `scope` -> `architect` + `senior-backend-dev` for APIs/schemas/ADRs -> `develop` -> `web-quality-audit` / `core-web-vitals` / `performance` / `accessibility` / `seo` / `best-practices` -> `check verify` -> `test` -> `check review` -> `document` -> `sync`).
+   - **Bug / Failing Test**: `debug` (+ `senior-backend-dev` or `performance`/`core-web-vitals`/`accessibility` when relevant) -> `test` -> `check verify`.
+   - **Live URL Evidence**: Use the `browser` subagent and/or `web-perf` alongside `web-quality-audit` to inspect, interact, record console/network diagnostics, and capture screenshot evidence before and after changes.
 3. **Enforce Mandatory Quality Gates at Every Depth**:
    - **Human Copy Gate (`stop-slop` -> `no-ai-slop`)**: Audit and tighten all human-facing UI copy, headings, microcopy, error messages, empty states, and documentation. Never touch source code identifiers or syntax.
    - **AI Provenance Gate (`remove-ai-watermarks`)**: Run `probe.py` and `remove-ai-watermarks identify` + stripping commands on any generated or user-owned AI images, icons, audio, video, or text assets. Never strip third-party stock/marketplace watermarks, and respect macOS CPU vs CUDA limits.

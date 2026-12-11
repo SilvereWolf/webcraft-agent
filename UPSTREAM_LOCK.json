@@ -74,6 +74,37 @@
       "bundledSkills": [
         "skill-router"
       ]
+    },
+    {
+      "id": "web-quality-skills",
+      "repo": "addyosmani/web-quality-skills",
+      "url": "https://github.com/addyosmani/web-quality-skills.git",
+      "branch": "main",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "commitDate": "2026-08-24T14:07:33-07:00",
+      "license": "MIT",
+      "mode": "verbatim",
+      "bundledSkills": [
+        "accessibility",
+        "best-practices",
+        "core-web-vitals",
+        "performance",
+        "seo",
+        "web-quality-audit"
+      ]
+    },
+    {
+      "id": "senior-backend-dev",
+      "repo": "codewithowais/senior-backend-dev",
+      "url": "https://github.com/codewithowais/senior-backend-dev.git",
+      "branch": "master",
+      "commit": "f6c882d7c4dfeac7edd71d0bd285b3eec039da06",
+      "commitDate": "2026-02-10T20:40:03+05:00",
+      "license": "MIT",
+      "mode": "verbatim",
+      "bundledSkills": [
+        "senior-backend-dev"
+      ]
     }
   ]
 }
