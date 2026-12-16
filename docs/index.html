@@ -230,11 +230,11 @@ dialog p { margin:4px 0; font-size:15px; line-height:1.45 }
 <aside aria-label="Explore the workflow">
   <h1>Trace a request</h1>
   <label id="mode" hidden><input type="checkbox" id="live-mode">Live Codex run</label>
-  <p id="live-info">Browser simulation · <a href="https://github.com/SilvereWolf/webcraft-agent#live-flowchart">Run live with your own Codex</a></p>
+  <p id="live-info"><a href="https://github.com/SilvereWolf/webcraft-agent#live-flowchart">Run live with your own Codex</a></p>
   <div id="prompt-box">
     <label for="task">Your task</label>
     <textarea id="task" rows="3" placeholder="Build a dashboard with login and an API" aria-describedby="match"></textarea>
-    <p id="match" aria-live="polite">Type a task or pick a workflow. Play simulates routing locally.</p>
+    <p id="match" aria-live="polite">Type a task to switch to a browser simulation.</p>
   </div>
   <label for="route">Workflow</label>
   <select id="route"></select>
@@ -481,7 +481,18 @@ edge("audit","quality","side","M1094 158H1149V664H747",null,0,0,true,"url");
 edge("develop","test","side","M744 531H1116V652C1103 652 1103 676 1116 676V1117H1097","Test the upgrade",934,536,true,"url");
 edge("check","sync","main","M416 1048H391V1377H413",null,0,0,true,"url");
 // Routes are examples of the installed workflows. Text and asset checks depend on the input.
+const recording = [
+  {"kind": "load", "name": "skill-router", "text": "Route heading regression", "second": 15.6},
+  {"kind": "pass", "name": "skill-router", "text": "Selected test, debug, then test", "second": 24.6},
+  {"kind": "load", "name": "test", "text": "Check the exact Welcome heading", "second": 27.2},
+  {"kind": "fail", "name": "test", "text": "Welcome heading missing because index.html is absent", "second": 42.7},
+  {"kind": "load", "name": "debug", "text": "Fix missing index.html", "second": 56.2},
+  {"kind": "pass", "name": "debug", "text": "Created and inspected minimal index.html", "second": 65.0},
+  {"kind": "load", "name": "test", "text": "Rerun unchanged heading assertion", "second": 65.2},
+  {"kind": "pass", "name": "test", "text": "Unchanged heading assertion passed, 1 of 1", "second": 69.8}
+];
 const paths = {
+  recording:["Recorded run · Heading regression","Press Play to replay a real Codex run. A test checks for a Welcome heading in an empty project. Watch the failure, fix and retry. Event times are original, with pauses shortened.",""],
   all:["All 23 skills","Play six examples covering all 23 skills, starting with a bug fix. Choose a workflow to play it on its own.",""],
   full:["Full-stack feature","A typical application change uses repository context, design, implementation, runtime proof, tests and a separate review.","router audit scope architect backend architect develop quality best perf a11y check.verify test check.review document sync"],
   quick:["Quick website","A new site starts with scope. Skip architect when the design is settled. Verify the resulting page in the browser.","router scope architect develop quality seo a11y vitals check.verify"],
@@ -532,6 +543,16 @@ function showRoute() {
   detail.replaceChildren();
   byId("steps").classList.toggle("available",items.length>0);
   if (!items.length) setExpanded(false);
+  if(route.value==="recording"){
+    htmlTag(detail,"h2","Recorded events");
+    const list=htmlTag(detail,"ol","");
+    frames.forEach((frame,index)=>{
+      const button=htmlTag(htmlTag(list,"li",""),"button",frame.second+"s · "+frame.title);
+      button.className="skill-link";
+      button.onclick=()=>seek(index);
+    });
+    return;
+  }
   if (!items.length) {
     htmlTag(detail,"h2","How to read the map");
     for (const [title,body] of [
@@ -796,7 +817,7 @@ function routePrompt() {
   let choice=match?.[0] || (requestedChecks.length?"url":"full");
   if (auditOnly) choice="url";
   if (choice==="service" && /website|front.?end|landing page/.test(prompt)) choice="full";
-  route.value=prompt?choice:"all";
+  route.value=prompt?choice:"recording";
   const reason=match?.[1].exec(prompt)?.[0];
   matchHint.textContent=!prompt ? initialHint : auditOnly ? "Local preview · Only the requested checks will run in this simulation." :
     reason ? "Suggested from “"+reason+"”. Change the workflow below to override." :
@@ -858,13 +879,24 @@ task.addEventListener("keydown",event=>{
     playButton.click();
   }
 });
+function recordedFrames(){
+  return recording.map((event,index)=>{
+    const id=[...skills].find(([,skill])=>skill.name===event.name)[0];
+    const retry=recording[index-1]?.kind==="fail";
+    const kind=event.kind==="load" ? (retry?"return":"step") : event.kind;
+    return {workflow:"recording",id,ids:[id],kind,title:event.name+" · "+event.kind,
+      failedId:kind==="fail"?id:null,description:event.text,second:event.second};
+  });
+}
 function preparePlayback() {
   route.querySelector('option[value="url"]').textContent=auditOnly?"Web quality audit":paths.url[0];
   const overview=route.value==="all";
   const examples=overview ? tourExamples : [route.value];
-  frames=task.value.trim()?promptFrames():examples.flatMap((name,index)=>buildExample(name,includeFailure.checked&&index===0,overview&&name==="full"));
+  const replay=route.value==="recording";
+  frames=replay?recordedFrames():task.value.trim()?promptFrames():examples.flatMap((name,index)=>buildExample(name,includeFailure.checked&&index===0,overview&&name==="full"));
   scrub.max=frames.length;
-  byId("jump").hidden=!includeFailure.checked;
+  includeFailure.closest("label").hidden=replay;
+  byId("jump").hidden=!replay&&!includeFailure.checked;
   const sequence=byId("sequence");
   sequence.replaceChildren();
   frames.forEach((frame,index)=>{
@@ -874,7 +906,7 @@ function preparePlayback() {
     let title=frame.title;
     if (frame.id==="parallel" && !frame.failedId) title="Parallel checks";
     if (frame.id==="router" && overview) title+=" · "+paths[frame.workflow][0];
-    button.append(title+(frame.kind==="fail"?" · failed":""));
+    button.append(replay?frame.second+"s · "+title:title+(frame.kind==="fail"?" · failed":""));
     button.classList.toggle("fault",frame.kind==="fail");
     button.addEventListener("click",()=>seek(index));
   });
@@ -889,6 +921,8 @@ function transitionPaths(previous,frame) {
   if (!previous || frame.id==="router") return [];
   const from=previous.id;
   const to=frame.id;
+  if (from==="router" && to==="test") return ["M744 137H768V109H1126V1122H1097"];
+  if (frame.workflow==="recording" && from===to) return [];
   if (from==="router" && to==="quality") return ["M744 158H772V682H747"];
   const entry=id=>158+specialists.indexOf(id)*211;
   if (to==="parallel") return frame.ids.map(id=>"M580 726V751H"+entry(id)+"V775");
@@ -1034,6 +1068,7 @@ function renderStep(index,animate=true) {
   byId("now").dataset.kind=frame.kind;
   const chapter=route.value==="all" ? "Example "+(tourExamples.indexOf(frame.workflow)+1)+" of "+tourExamples.length : "Example";
   byId("tour-title").textContent=task.value.trim() ? "Simulation · "+(auditOnly?"Web audit":paths[frame.workflow][0]) : chapter+" · "+exampleTitles[frame.workflow];
+  if(frame.workflow==="recording") byId("tour-title").textContent="Recorded Webcraft run · +"+frame.second+"s";
   const phases={fail:"Check failed",return:"Loop back",pass:"Passed",step:"Active skill"};
   const parallel=frame.id==="parallel" && frame.kind==="step";
   byId("phase").textContent=ended?"Complete":parallel?"In parallel":phases[frame.kind];
@@ -1103,7 +1138,7 @@ function clearTask() {
   matchHint.textContent=initialHint;
 }
 route.addEventListener("change",()=>{
-  if(route.value==="all") clearTask();
+  if(route.value==="all" || route.value==="recording") clearTask();
   else if(task.value.trim()){
     auditOnly=false;
     matchHint.textContent="Manual workflow selected for your task.";

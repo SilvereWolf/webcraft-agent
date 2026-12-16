@@ -8,7 +8,9 @@
 
 Webcraft’s router selects from nine open-source skill projects and any relevant local skills. Antigravity also provides a `PreInvocation` auto-summon hook.
 
-**[Open the interactive flowchart](https://silvereWolf.github.io/webcraft-agent/)** · Enter a task and press **Play** to preview the route through 23 skills. Choose **Jump to failure** to follow a retry. The public demo matches keywords in your browser and uses illustrative outcomes. Your prompt stays on the page.
+**[Play a recorded Webcraft run](https://silverewolf.github.io/webcraft-agent/)** · Press **Play** to watch a real Codex run from an empty project. A heading test fails, Webcraft creates the missing page, and the same test passes on retry. The replay shows eight captured skill events with original timestamps and shortened pauses. It runs in your browser without a Codex installation or account.
+
+Enter your own task to switch to a keyword-based simulation. Select **Recorded run** to return to the captured events.
 
 ## Live flowchart
 
