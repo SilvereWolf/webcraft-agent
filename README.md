@@ -8,6 +8,22 @@
 
 Webcraft’s router selects from nine open-source skill projects and any relevant local skills. Antigravity also provides a `PreInvocation` auto-summon hook.
 
+**[Open the interactive flowchart](https://silvereWolf.github.io/webcraft-agent/)** · Enter a task and press **Play** to preview the route through 23 skills. Choose **Jump to failure** to follow a retry. The public demo matches keywords in your browser and uses illustrative outcomes. Your prompt stays on the page.
+
+## Live flowchart
+
+To run the actual agent, use a local checkout, Python 3.9 or later and a signed-in Codex CLI on macOS or Linux.
+
+```sh
+git clone https://github.com/SilvereWolf/webcraft-agent.git
+cd webcraft-agent
+python3 scripts/flow.py
+```
+
+Open [the local chart](http://127.0.0.1:47821/) if it doesn't open automatically. With **Live Codex run** checked, enter a task and press **Play**. This sends your prompt to Codex using your account and consumes your usual usage allowance. Each run gets a new folder under `webcraft-runs/` beside the checkout. The CLI uses workspace-write isolation and ignores user configuration. Use **Stop run** to cancel and Ctrl+C in the terminal to stop the server.
+
+The timeline records reads through the bundled skill loader and outcomes reported by the agent. Select an event to revisit a transition. A skill read outside the loader or an unreported result can be absent. The final message and working folder appear under the log. Uncheck live mode to explore the offline examples.
+
 ---
 
 ## Bundled projects

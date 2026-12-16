@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webcraft Agent · How the 23 skills connect</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:light; --ink:#142944; --muted:#465e75; --blue:#2256be; --teal:#007765; --rust:#b94921; --paper:#f8fafc }
+body { margin:0; color:var(--ink); background:#e9eef4; font-family:Inter,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased }
+button, select { font:inherit; color:inherit; cursor:pointer }
+button, select, aside { background:white; border:1px solid #cdd8e4; border-radius:9px }
+button, select { min-height:38px; padding:7px 12px; font-size:14px; font-weight:550 }
+button:hover { background:#edf3ff }
+button:focus-visible,select:focus-visible { outline:3px solid #78a5ef; outline-offset:2px }
+main { max-width:1516px; margin:auto; padding:16px; display:grid; grid-template-columns:minmax(0,1160px) minmax(262px,308px); gap:16px; align-items:start }
+#paper { background:var(--paper); border-radius:14px; overflow:auto; box-shadow:0 2px 6px #19314d0b }
+svg { width:100%; display:block; font-family:inherit; text-rendering:geometricPrecision }
+svg text { user-select:none; fill:var(--ink) }
+svg .title { font-size:32px; font-weight:730; letter-spacing:-1.1px }
+svg .caption { font-size:16px; fill:var(--muted) }
+svg .legend { font-size:15px; font-weight:550 }
+.edge, .node, .note { transition:opacity .15s ease }
+.edge path { stroke-width:2.4; fill:none; stroke-linejoin:round; stroke-linecap:round }
+.main path { stroke:var(--blue) }
+.side path { stroke:var(--teal); stroke-dasharray:6 6 }
+.back path { stroke:var(--rust) }
+.edge text,.note text { font-size:15.5px; font-weight:550; fill:var(--muted) }
+.edge text { paint-order:stroke; stroke:var(--paper); stroke-width:8; stroke-linejoin:round }
+.back text { fill:#aa411d }
+.side text { fill:#006c5f }
+.main text { fill:#244f9f }
+.node { cursor:pointer; outline:none }
+.node rect { stroke-width:1.55; stroke:#9cb7e1; fill:#f0f5ff }
+.node .label { font-size:20.5px; font-weight:655; letter-spacing:-.4px; fill:#123e85 }
+.node .trigger { font-size:16.5px; fill:#354f69 }
+.node.special rect { stroke:#86c0b7; fill:#eef9f7 }
+.node.special .label { fill:#005e53 }
+.node.repair rect { stroke:#e7a285; fill:#fff3ec }
+.node.repair .label { fill:#9c3817 }
+.node.router rect { fill:#204dad; stroke:#204dad }
+.node.router .label, .node.router .trigger { fill:white }
+.node.router .label { font-size:23px }
+.node.selected rect,.node:hover rect,.node:focus-visible rect { stroke-width:3.3; stroke:#142944 }
+.node:focus-visible rect { stroke:#8752d2 }
+.node.dim,.edge.dim,.note.dim { opacity:.24 }
+.node.dim:hover,.node.dim:focus { opacity:1 }
+.note .eyebrow { fill:#506580; font-size:13px; font-weight:700; letter-spacing:1.4px }
+.endbox { fill:var(--ink) }
+.endtitle { font-weight:650; font-size:20px; fill:white }
+.endtext { font-size:16px; fill:#e0e9f4 }
+aside { padding:20px; position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; border-color:#dbe3ec; border-radius:14px }
+aside h1,aside h2 { margin:0; letter-spacing:-.5px; font-size:21px; line-height:1.2; overflow-wrap:anywhere }
+aside label,aside h3 { display:block; font-size:12px; font-weight:700; letter-spacing:1.1px; color:#516780; text-transform:uppercase; margin:18px 0 7px }
+aside select { width:100%; background:#f6f9ff; color:#163e83; padding-right:4px }
+aside p,aside li { font-size:14px; line-height:1.5; color:#41566d; margin:6px 0 0 }
+aside ol { margin:0; padding:0 0 0 22px; color:#5f7690 }
+aside li { margin:3px 0 }
+.skill-link { color:#1e54a7; text-align:left; font-size:14px; padding:2px 4px; border:none; min-height:24px; border-radius:4px }
+.skill-link:hover { text-decoration:underline }
+#detail { margin-top:17px; padding-top:17px; border-top:1px solid #e4e9ef }
+#detail h3 { margin-top:14px }
+#detail h3:first-of-type { margin-top:12px }
+#close { margin:14px 0 0; min-height:32px; font-size:13px }
+#steps { display:none }
+#toolbar { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px }
+#toolbar button { flex:1; white-space:nowrap; padding:7px 8px; font-size:13px }
+.meta { font-size:12px; color:#64788c; padding-top:12px }
+[hidden] { display:none !important }
+#task { width:100%; resize:vertical; display:block; font:inherit; font-size:14px; line-height:1.4; padding:10px; border:1px solid #afc1d9; border-radius:9px; color:var(--ink) }
+#task:focus { outline:2px solid #3263bb }
+#match { font-size:12px; color:#415b78; margin-top:5px }
+.watching #prompt-box { display:none }
+#player { margin:14px 0; color:var(--ink) }
+.transport,.settings,.step-line,.step-heading { display:flex; align-items:center; gap:7px }
+.transport button { height:40px; min-width:38px; padding:0 10px; display:flex; align-items:center; justify-content:center; gap:7px }
+.transport svg { width:16px; height:16px; fill:currentColor }
+.transport #play { flex:1; color:white; background:#204dad; border-color:#204dad; font-weight:650 }
+.transport #play:hover { background:#173d90 }
+.transport #speed { min-width:46px; font-size:13px }
+button:disabled { opacity:.38; cursor:default; background:#fff }
+.settings,.step-line,.step-heading { justify-content:space-between }
+.settings { margin-top:9px; gap:2px }
+.settings label { display:flex; align-items:center; gap:5px; letter-spacing:0; text-transform:none; margin:0; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer }
+.settings input { margin:0; width:15px; height:15px; accent-color:var(--blue) }
+.text-button { color:var(--blue); padding:3px 0; font-size:13px; background:none; border:none; min-height:25px }
+.text-button:hover { text-decoration:underline; background:none }
+#jump { color:#ab3d19 }
+#now { margin-top:11px; --accent:var(--blue) }
+#now[data-kind=fail],#now[data-kind=return] { --accent:#b34116 }
+#now[data-kind=pass] { --accent:#006e5b }
+#position { color:#526479; font-size:13px; font-variant-numeric:tabular-nums }
+#scrub { display:block; accent-color:var(--accent); width:100%; margin:0 0 8px; height:21px; cursor:pointer }
+#event { background:#f2f6ff; border-left:3px solid var(--accent); border-radius:0 9px 9px 0; padding:12px }
+#now[data-kind=fail] #event,#now[data-kind=return] #event { background:#fff4ec }
+#now[data-kind=pass] #event { background:#e9f8f3 }
+#phase { color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.45px; text-transform:uppercase }
+#current { margin:6px 0 0; font-size:19px; line-height:1.2; letter-spacing:-.3px; overflow-wrap:anywhere }
+#explanation { color:#304864; line-height:1.42; margin-top:6px; font-size:14px }
+#itinerary { margin-top:14px; padding-top:12px; border-top:1px solid #dfe6f0 }
+#itinerary h2 { font-size:15px; letter-spacing:0 }
+#sequence { padding:0; margin:9px 0 0; max-height:clamp(110px,calc(100dvh - 574px),400px); overflow:auto; list-style:none }
+#sequence button { width:100%; text-align:left; display:flex; align-items:baseline; gap:10px; font-size:13px; color:#50647c; min-height:31px; border:none; border-radius:6px; padding:7px 8px }
+#sequence button span { min-width:17px; color:#72839c; font-size:12px; font-variant-numeric:tabular-nums }
+#sequence .fault { color:#ac3a15 }
+#sequence [aria-current=step] { background:#e7efff; color:var(--blue); font-weight:650 }
+#sequence .fault[aria-current=step] { background:#fff0e3; color:#a2350c }
+#sequence button:focus-visible { outline-offset:-2px }
+#tour-title { margin:0 0 5px; color:var(--muted); font-weight:500; font-size:13px }
+@media screen {
+  body.watching main { height:100dvh; overflow:hidden; grid-template-rows:minmax(0,1fr) }
+  body.watching #paper { height:100%; overscroll-behavior:contain; overflow-anchor:none }
+  body.watching aside { padding:16px; position:static; overflow-anchor:none }
+  body.watching #summary,body.watching .meta,body.watching #detail { display:none }
+  body.watching #toolbar { margin-top:10px }
+  body.watching #chart .node { opacity:.22 }
+  body.watching #chart .node.upcoming { opacity:.5 }
+  body.watching #chart .node.visited { opacity:.85 }
+  body.watching #chart .node.current,body.watching #chart .node:hover,body.watching #chart .node:focus-visible { opacity:1 }
+  body.watching #chart .node.current rect { fill:#204dad; stroke:#0e398e; stroke-width:3; filter:drop-shadow(0 3px 6px #19366c33) }
+  body.watching #chart .node.current.fail rect,body.watching #chart .node.current.return rect { fill:#b34116; stroke:#93300c }
+  body.watching #chart .node.failed-source rect { stroke:#bc4c21; stroke-width:2.8; fill:#fff2e9 }
+  body.watching #chart .node.failed-source .label { fill:#99340d }
+  body.watching #chart .node.current.pass rect { fill:#006e5b; stroke:#03584d }
+  body.watching #chart .node.current text { fill:#fff }
+  body.watching #chart .node.current text.other-mode { opacity:.48 }
+  body.watching #chart .node.current circle { fill:white }
+  body.watching #chart .edge { opacity:.15 }
+  body.watching #chart .edge text { visibility:hidden }
+  body.watching #chart .note { opacity:.2 }
+  body.watching #chart .note.relevant { opacity:.98 }
+  body.watching #chart #handoff.current .endbox { fill:#006e5b }
+  #motion { pointer-events:none }
+}
+dialog { padding:18px; border:none; border-radius:14px; width:min(440px,93vw); max-height:80vh; color:var(--ink) }
+dialog::backdrop { background:#12253c66 }
+dialog h2 { margin:4px 0 14px; font-size:20px }
+dialog h3 { font-size:14px; margin-bottom:5px }
+dialog p { margin:4px 0; font-size:15px; line-height:1.45 }
+@media(max-width:980px) {
+  main { display:flex; flex-direction:column; padding:8px; gap:8px }
+  #paper { width:100%; order:2 }
+  aside { order:1; position:static; width:100%; max-height:none; padding:12px 14px }
+  aside h1 { font-size:18px }
+  #toolbar { margin:8px 0 0 }
+  aside label { margin-top:10px }
+  #detail,.meta { display:none }
+  #steps.available { display:block }
+  #detail.expanded { display:block }
+  #summary { margin-top:7px; font-size:13px }
+  #player { margin:9px 0 }
+  body.watching #paper { min-height:0; flex:1 }
+  body.watching aside { padding:10px 12px; max-height:52dvh; flex-shrink:0 }
+  body.watching aside h1,body.watching label[for=route],body.watching #itinerary,body.watching #steps { display:none }
+  body.watching #player { margin:7px 0 0 }
+  body.watching .settings,body.watching #now { margin-top:4px }
+  body.watching #event { padding:8px 10px }
+  body.watching #current { font-size:17px; margin-top:3px }
+  body.watching #explanation { font-size:13px; margin-top:4px; line-height:1.32 }
+  body.watching #scrub { height:17px; margin-bottom:4px }
+  body.watching #toolbar { margin:6px 0 0 }
+  body.watching #toolbar button { min-height:30px; padding:3px }
+  body.watching #chart { width:max(100%,740px) }
+  body.watching #chart.parallel { width:100% }
+}
+@media print {
+  @page { size:A3 portrait; margin:7mm }
+  main { display:block; padding:0 }
+  body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  #paper { box-shadow:none; border-radius:0 }
+  aside,dialog,#motion { display:none }
+  #chart { width:100% !important; height:auto }
+  .node.dim,.edge.dim,.note.dim { opacity:1 }
+  .node.selected rect { stroke-width:1.55 }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none !important } }
+#mode { margin-top:10px;display:flex;align-items:center;gap:8px;font-size:14px;letter-spacing:0;text-transform:none }
+#mode input { accent-color:var(--blue) }
+#live-info { font-size:13px }
+#live-info a {color:var(--blue)}
+.live #route,.live label[for=route],.live #summary,.live #detail,.live .settings,.live #speed,.live #prev,.live #next,.live #steps {display:none}
+#live-log {padding:0;list-style:none;margin:8px 0;max-height:28vh;overflow:auto}
+#live-log button {font-size:13px;width:100%;text-align:left;padding:7px;line-height:1.35;overflow-wrap:anywhere}
+#live-log .issue {color:#a63611;background:#fff2eb}
+#live-log .ok {color:#006e5b;background:#effaf7}
+#live-output,#live-status {white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+#live-status {font-weight:600;color:#194b98}
+.live #play.running {background:#a8361b;border-color:#a8361b}
+.live .node.current rect {fill:#204dad;stroke:#0e398e;stroke-width:3}
+.live .node.current.fail rect,.live .node.current.return rect {fill:#b34116;stroke:#93300c}
+.live .node.current.pass rect {fill:#006e5b;stroke:#03584d}
+.live .node.current text {fill:white}
+.live #paper {max-height:calc(100dvh - 32px);position:sticky;top:16px}
+@media(max-width:980px){.live #paper{position:static;max-height:48dvh}.live aside{max-height:47dvh;overflow:auto}}
+</style>
+</head>
+<body data-bridge="">
+<main>
+<section id="paper" aria-label="Webcraft Agent flowchart">
+<svg xmlns="http://www.w3.org/2000/svg" id="chart" viewBox="0 0 1160 1574" role="group" aria-labelledby="charttitle chartdesc">
+  <title id="charttitle">How the 23 Webcraft Agent skills connect</title>
+  <desc id="chartdesc">The central path is a full-stack build. Teal dashed paths lead to conditional skills. Orange arrows show where work returns. Select a skill to read its triggers, next steps and possible corrections.</desc>
+  <defs>
+    <marker id="main" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#2256be"/></marker>
+    <marker id="side" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#007765"/></marker>
+    <marker id="back" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#b94921"/></marker>
+  </defs>
+  <rect width="1160" height="1574" fill="#f8fafc"/>
+  <text class="title" x="48" y="46">Webcraft Agent</text>
+  <text class="caption" x="49" y="73">23 bundled skills  ·  Version 1.3.0</text>
+  <g transform="translate(480 49)">
+    <path d="M0 0h35" stroke="#2256be" stroke-width="2.5" marker-end="url(#main)"/>
+    <text class="legend" x="46" y="5">Build path</text>
+    <path d="M166 0h35" stroke="#007765" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#side)"/>
+    <text class="legend" x="212" y="5">As needed</text>
+    <path d="M342 0h35" stroke="#b94921" stroke-width="2.5" marker-end="url(#back)"/>
+    <text class="legend" x="388" y="5">Fix or revisit</text>
+    <circle cx="542" cy="0" r="5" fill="#007765"/>
+    <text class="legend" x="554" y="5">Direct entry</text>
+  </g>
+  <path d="M48 94H1112" stroke="#d7e0eb"/>
+  <g id="edges"></g><g id="notes"></g><g id="motion"></g><g id="nodes"></g>
+  <g id="handoff">
+    <rect class="endbox" x="222" y="1474" width="716" height="74" rx="13"/>
+    <text class="endtitle" x="580" y="1504" text-anchor="middle">Report results and hand off</text>
+    <text class="endtext" x="580" y="1530" text-anchor="middle">Show evidence and open decisions. A new task returns to skill-router.</text>
+  </g>
+</svg>
+</section>
+<aside aria-label="Explore the workflow">
+  <h1>Trace a request</h1>
+  <label id="mode" hidden><input type="checkbox" id="live-mode">Live Codex run</label>
+  <p id="live-info">Browser simulation · <a href="https://github.com/SilvereWolf/webcraft-agent#live-flowchart">Run live with your own Codex</a></p>
+  <div id="prompt-box">
+    <label for="task">Your task</label>
+    <textarea id="task" rows="3" placeholder="Build a dashboard with login and an API" aria-describedby="match"></textarea>
+    <p id="match" aria-live="polite">Type a task or pick a workflow. Play simulates routing locally.</p>
+  </div>
+  <label for="route">Workflow</label>
+  <select id="route"></select>
+  <section id="player" aria-label="Example playback">
+    <div class="transport">
+      <button id="prev" aria-label="Previous step" title="Previous step" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h2v12H2zm12 0L5 8l9 6z"/></svg></button>
+      <button id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="play-symbol" d="M3 1l11 7-11 7z"/></svg><span>Play</span></button>
+      <button id="next" aria-label="Next step" title="Next step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 2h2v12h-2zM2 2l9 6-9 6z"/></svg></button>
+      <button id="speed" title="Change playback speed" aria-label="Playback speed, 1×">1×</button>
+    </div>
+    <div class="settings">
+      <label><input id="failures" type="checkbox" checked>Include a failure</label>
+      <button id="jump" class="text-button">Jump to failure</button>
+    </div>
+    <div id="now" hidden>
+      <div class="step-line"><span id="position"></span><button id="exit" class="text-button">End tour</button></div>
+      <input id="scrub" aria-label="Playback step" type="range" min="1" value="1" step="1">
+      <div id="event" role="status" aria-atomic="true">
+        <div id="tour-title"></div>
+        <div id="phase"></div><h2 id="current"></h2>
+        <p id="explanation"></p>
+      </div>
+    </div>
+  </section>
+  <section id="live-view" hidden>
+    <p id="live-status" role="status"></p>
+    <ol id="live-log"></ol>
+    <p id="live-output"></p>
+  </section>
+  <p id="summary"></p>
+  <div id="toolbar">
+    <button id="fit" type="button">Fit width</button>
+    <button id="zoom" type="button">Zoom in</button>
+    <button id="reset" type="button">Reset</button>
+    <button id="steps" type="button" aria-expanded="false" aria-controls="detail">Steps</button>
+  </div>
+  <section id="itinerary" hidden><h2>Playback steps</h2><ol id="sequence"></ol></section>
+  <div id="detail" aria-live="polite"></div>
+  <p class="meta">Based on the installed Webcraft Agent 1.3.0 router and bundled skill instructions.</p>
+</aside>
+</main>
+<dialog id="popup" aria-labelledby="popup-title"><div id="small-detail"></div><button id="dismiss" type="button">Close</button></dialog>
+<script>
+"use strict";
+const chart = document.querySelector("#chart");
+const svgNS = chart.namespaceURI;
+const skills = new Map();
+const connections = [];
+const byId = id => document.getElementById(id);
+function draw(parent, tag, attributes, content) {
+  const element = document.createElementNS(svgNS, tag);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  if (content !== undefined) element.textContent = content;
+  parent.appendChild(element);
+  return element;
+}
+function line(parent, x, y, value, style, anchor="middle") {
+  return draw(parent, "text", {x, y, class:style, "text-anchor":anchor}, value);
+}
+function edge(from, to, kind, path, note, x, y, arrow=true, routes="") {
+  const group = draw(byId("edges"),"g",{class:"edge "+kind});
+  const attrs = {d:path};
+  if (arrow) attrs["marker-end"]="url(#"+kind+")";
+  draw(group,"path",attrs);
+  if (note) line(group,x,y,note,"");
+  connections.push({group,from,to,routes:routes.split(" ").filter(Boolean)});
+}
+function note(ids, x, y, heading, ...lines) {
+  const group = draw(byId("notes"),"g",{class:"note","data-ids":ids});
+  if (heading) line(group,x,y,heading,"eyebrow");
+  lines.forEach((value,i)=>line(group,x,y+23*(i+1),value,""));
+}
+function skill(id, name, x, y, width, height, style, captions, when, next, loop, direct=false) {
+  const group = draw(byId("nodes"),"g",{class:"node "+style,role:"button",tabindex:0,"aria-label":name+". "+when,"data-skill":name,"aria-pressed":false});
+  draw(group,"rect",{x,y,width,height,rx:12});
+  const mid=x+width/2;
+  const labelY=y+height/2-(captions.length-1)*12-6;
+  const title=line(group,mid,labelY,name,"label");
+  if (width<220) title.style.fontSize="18.5px";
+  captions.forEach((caption,i)=>{
+    const text=line(group,mid,labelY+26+23*i,caption,"trigger");
+    if(width<220) text.style.fontSize="15.5px";
+  });
+  if (direct) draw(group,"circle",{cx:x+15,cy:y+15,r:4.7,fill:"#007765"});
+  group.addEventListener("click",()=>inspectSkill(id));
+  group.addEventListener("keydown",event=>{
+    if (event.key==="Enter" || event.key===" ") {event.preventDefault(); inspectSkill(id);}
+  });
+  skills.set(id,{name,group,when,next,loop});
+}
+// The central column follows the full-stack route. Other entry points can skip it.
+skill("router","skill-router",416,118,328,80,"router",["Classify the request and pick a route"],
+  "A Webcraft request arrives, the user explicitly asks for routing, or the task changes domain.",
+  "Scan bundled skills first, then relevant local specialists. Choose the smallest matching workflow. An explicit specialist request can start at that skill.",
+  "A related follow-up continues the active route. A different task starts a fresh scan. Ask for clarification when competing routes would lead to different work.");
+skill("icm","icm-architect",66,118,294,80,"special",["Workspace map or handoff"],
+  "A file-based workspace, context map, repeatable process or handoff needs structure.",
+  "Inventory the files and references. For a proposal, show the map in chat. For an existing workspace, obtain approval of the migration map before moving files.",
+  "After a build or approved migration, walk the workspace from its entry file. Fix missing inputs, broken links or unclear checks and walk it again.",true);
+skill("audit","audit",800,118,294,80,"special",["Repository context or missing docs"],
+  "An existing codebase needs discovery, project guidance is missing, or a full build needs repository context.",
+  "Inspect conventions, entry points and project guidance. Feed that evidence into scope and architecture. A live-site audit can also use local source when available.",
+  "When review or sync exposes a gap in repository guidance, revisit the affected area.",true);
+skill("scope","scope",416,244,328,80,"",["New product, feature or next slice"],
+  "A new idea, feature, visual scene, or set of audit findings needs a bounded plan.",
+  "Define the next slice. Route unresolved design decisions to architect. Send planned visual work to the selected visual skill.",
+  "Revisit scope when live findings change the work, or start a new slice after handoff.",true);
+skill("architect","architect",416,372,328,80,"",["An important design choice is open"],
+  "A technical or product decision materially affects implementation and the existing design leaves it open.",
+  "Compare options, resolve decisions with the owner as needed, and record the design. Bring in senior-backend-dev for backend contracts.",
+  "If development or diagnosis exposes an unresolved decision, revisit the design before resuming the affected work.");
+skill("backend","senior-backend-dev",800,372,294,80,"special",["APIs, data models or services"],
+  "A task touches APIs, storage, reliability, backend architecture or service behavior.",
+  "Support design and development, or join debug and review when the issue is in the backend. A backend-only change can proceed directly to runtime verification.",
+  "Revise an incorrect contract with architect. Reproduce implementation defects in debug, then retest.");
+skill("parallax","nano-banana-parallax",66,366,294,80,"special",["Scroll-driven layered scenes"],
+  "The design calls for 2.5D depth or parallax as the page scrolls.",
+  "Prepare the layers and scene. Check generated assets when applicable. Audit speed, accessibility and visual stability.",
+  "Repair failed contrast, positioning or motion behavior and repeat the affected scene and browser checks.");
+skill("live","nano-banana-live2d",66,484,294,80,"special",["Interactive web characters"],
+  "A web character needs expressions, pointer tracking or layered motion.",
+  "Build and validate the character layers and interaction. Check applicable assets, then audit the web experience.",
+  "Correct or regenerate invalid layers, recheck alignment, and repeat the interaction checks.");
+skill("develop","develop",416,504,328,80,"",["Build from an agreed design"],
+  "A page, component, application feature or backend change is sufficiently specified to implement.",
+  "Implement the change. Send a web surface to web-quality-audit. A backend-only change goes to check verify. Site upgrades run the relevant tests before re-verification.",
+  "Return open design decisions to architect. Complete missing behavior here and rerun the affected checks.");
+skill("quality","web-quality-audit",416,644,328,82,"",["New web UI or an existing URL"],
+  "A live URL needs assessment, a web surface has changed, or the user requests a quality review.",
+  "Collect browser and source evidence. Select relevant specialist checks below. A report-only request can end with findings. An upgrade feeds findings into scope.",
+  "After a fix, repeat equivalent measurements and manual checks. Compare with the baseline and identify any remaining limitations.",true);
+skill("perf","performance",59,778,198,84,"special",["Loading and speed"],
+  "The site loads slowly or spends too much time on scripts, assets, requests or rendering.",
+  "Identify the bottleneck and recommend or implement a targeted fix within scope.",
+  "Rerun the affected load or interaction under comparable conditions and compare the measurements.");
+skill("vitals","core-web-vitals",270,778,198,84,"special",["LCP, INP and CLS"],
+  "Large content paints late, inputs respond slowly, or content shifts during loading.",
+  "Check field or lab evidence for Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift. Identify the underlying cause.",
+  "Retest the specific metric after a fix. Distinguish immediate lab results from field data that needs time to update.");
+skill("a11y","accessibility",481,778,198,84,"special",["WCAG and keyboard"],
+  "A page needs accessible interaction, clear focus, meaningful semantics, readable contrast or assistive technology support.",
+  "Check the relevant flows with appropriate automated and manual techniques.",
+  "Fix the issue, replay the keyboard or assistive technology flow, and rerun the relevant checks.");
+skill("seo","seo",692,778,198,84,"special",["Search visibility"],
+  "Crawlability, indexing, metadata, structured data or search visibility is in scope.",
+  "Inspect rendered content, page metadata, crawl directives and other relevant search signals.",
+  "Recheck the affected URLs and rendered output after fixes.");
+skill("best","best-practices",903,778,198,84,"special",["Security and browser fit"],
+  "Web security, browser compatibility, modern APIs or implementation quality need review.",
+  "Identify relevant browser or source findings and pass actionable changes to development.",
+  "Repeat the affected browser, compatibility or security check after the fix.");
+skill("check","check",416,936,328,140,"",["verify · Run the app against the spec","review · Independently inspect the diff"],
+  "A change needs proof against acceptance criteria, or a completed diff needs an independent review.",
+  "Use verify for runtime evidence. A full build then goes through test and returns here in review mode. Quick sites and bug fixes can finish after successful verification.",
+  "Send missing behavior to develop and faulty behavior to debug. Route review findings to their owner and recheck the correction. Report unavailable prerequisites as blockers.");
+skill("debug","debug",800,936,294,84,"repair",["Broken behavior or a failed check"],
+  "A bug is reported, a check exposes wrong behavior, or a failing test needs diagnosis.",
+  "Reproduce and localize the failure. Test one explanation at a time, apply a minimal fix, then add regression coverage through test.",
+  "A rejected explanation leads to another hypothesis. A design flaw goes to architect. A persistent failure loops back through diagnosis.",true);
+skill("test","test",800,1080,294,84,"",["After a fix or full build verification"],
+  "New or changed code needs automated coverage, or a bug fix needs a regression test.",
+  "Write and run the relevant tests. Continue to check review on a verified full build, or check verify after a bug fix or site upgrade.",
+  "If the application is wrong, return to debug. Correct a faulty test or setup at its source, then rerun the suite.");
+skill("document","document",416,1206,328,80,"",["PR, release notes or postmortem"],
+  "A completed change needs a pull request description, changelog entry, release note or postmortem.",
+  "Draft from evidence and the actual diff. Apply both writing checks, then continue to sync when the project needs reconciliation.",
+  "Correct unsupported claims against the evidence and recheck the revised text.");
+skill("stop","stop-slop",66,1206,294,80,"special",["UI text and prose · minimum 35/50"],
+  "Human-facing UI text, a README, a PR description or another piece of prose is drafted or edited.",
+  "Remove filler and check the draft for directness, rhythm, trust, authenticity and density. Pass the draft to no-ai-slop.",
+  "Revise a score below 35 out of 50 and score again before the final editorial pass.",true);
+skill("edit","no-ai-slop",66,1338,294,80,"special",["Final edit that keeps the voice"],
+  "A draft needs a final review for generic phrasing, clarity and the author's voice.",
+  "Make the smallest necessary edits and return the approved text to the active task. A scan-only request can end with findings.",
+  "If the prose still fails the check, revise the affected passage and read it again before handoff.");
+skill("assets","remove-ai-watermarks",800,1206,294,80,"special",["User-owned AI assets or files"],
+  "The workflow generates, downloads or bundles eligible user-owned AI media or generated files, or the user requests a dedicated asset check.",
+  "Check tool support and identify marks first. Process eligible material within the authorized scope and verify the resulting output.",
+  "If verification fails, revisit the asset and report any tool or ownership limits. Skip this branch when no eligible assets are involved.",true);
+skill("sync","sync",416,1338,328,80,"",["Update project guidance and status"],
+  "A completed change affects durable project guidance, the scope record or the status of design decisions.",
+  "Reconcile project knowledge with the actual change and flag outdated decisions. Hand off the result with evidence.",
+  "Missing repository context can lead to audit. Stale design choices can lead to architect. A new slice starts again at scope.");
+edge("router","icm","side","M416 158H363");
+edge("router","audit","side","M744 158H797");
+edge("router","scope","main","M580 198V241",null,0,0,true,"all full quick service scene character");
+edge("audit","scope","side","M947 198V259Q947 270 936 270H747","Project context",947,232,true,"all full service");
+note("icm",213,212,"","Proposal → reply in chat","Approved move → walk and recheck");
+edge("scope","architect","main","M580 324V369");
+edge("architect","backend","side","M744 397H797");
+edge("backend","architect","side","M800 427H747");
+edge("architect","develop","main","M580 452V501");
+edge("develop","architect","back","M744 522H763Q775 522 775 510V457Q775 445 763 445H747","Open decision",855,486);
+edge("scope","parallax live","side","M416 282H55Q42 282 42 295V406",null,0,0,false);
+edge("scope","parallax","side","M42 406H63");
+edge("scope","live","side","M42 406V512Q42 524 54 524H63");
+note("parallax live",213,325,"INTERACTIVE VISUAL","Choose the scene or the character");
+edge("parallax","quality","side","M360 406H373Q385 406 385 418V672Q385 684 397 684H413");
+edge("live","quality","side","M360 524H385V672Q385 684 397 684H413");
+edge("develop","quality","main","M580 584V641","Web UI",580,618);
+edge("quality","scope","back","M744 684H1123Q1136 684 1136 671V318Q1136 305 1123 305H747","Plan a live-site upgrade",935,310,true,"all url");
+edge("develop","check","side","M744 552H1104Q1117 552 1117 565V672C1105 672 1105 696 1117 696V900Q1117 912 1105 912H691Q679 912 679 924V933","Backend only → verify",926,557,true,"all service");
+note("quality",943,628,"LIVE SITE","Start with a baseline audit");
+note("quality perf vitals a11y seo best",217,686,"WEB QUALITY","Run the relevant checks in parallel");
+const specialists=["perf","vitals","a11y","seo","best"];
+edge("quality",specialists.join(" "),"side","M580 726V751M158 751H1002",null,0,0,false);
+edge(specialists.join(" "),"check","main","M158 891H1002M580 891V933");
+specialists.forEach((id,index)=>{
+  const x=158+index*211;
+  edge("quality",id,"side","M"+x+" 751V775");
+  edge(id,"check","main","M"+x+" 862V891",null,0,0,false);
+});
+edge("quality perf vitals a11y seo best","develop","back","M158 891H26","Fix findings",93,896,false);
+edge("check quality perf vitals a11y seo best","develop","back","M26 968V620Q26 606 40 606H373C373 594 397 594 397 606H448Q460 606 460 594V587","Rework and recheck",213,611);
+edge("check","develop","back","M416 968H26","Missing behavior or review findings",220,973,false);
+edge("check","debug","back","M744 977H797");
+edge("check","test","main","M744 1044H765Q777 1044 777 1056V1110Q777 1122 789 1122H797",null,0,0,true,"all full service");
+edge("debug","test","main","M865 1020V1077","Fix",865,1055);
+edge("test","debug","back","M1030 1080V1023","Bug persists",1030,1055);
+edge("test","check","main","M947 1164V1173Q947 1185 935 1185H707Q695 1185 695 1173V1079");
+note("check test",202,1018,"AFTER TESTS","Full build → check review","Bug fix → check verify","Site upgrade → verify, then review");
+note("check",202,1136,"SHORT ROUTES","Quick sites and bug fixes can","finish after verification.");
+edge("check","document","main","M580 1076V1203","Review passed",580,1143);
+edge("document","sync","main","M580 1286V1335");
+edge("document","stop","side","M416 1246H363");
+edge("stop","edit","side","M213 1286V1335");
+edge("edit","stop","back","M66 1378H47Q35 1378 35 1366V1258Q35 1246 47 1246H63","Revise",110,1317);
+edge("document","assets","side","M744 1246H797");
+note("assets",947,1314,"ASSETS AT ANY STAGE","Identify → process if applicable","Verify the output before handoff");
+edge("edit","finish","side","M213 1418V1440Q213 1452 225 1452H368Q380 1452 380 1464V1471");
+edge("assets","finish","side","M1094 1246H1110Q1123 1246 1123 1259V1440Q1123 1452 1111 1452H792Q780 1452 780 1464V1471");
+edge("sync","finish","main","M580 1418V1471");
+// Direct entries use the outer margins when a single route is selected.
+edge("router","debug","side","M744 137H768V109H1126V977H1097",null,0,0,true,"bug");
+edge("router","stop","side","M416 137H390V109H15V1228H63",null,0,0,true,"copy");
+edge("router","assets","side","M744 137H768V109H1144V1228H1097",null,0,0,true,"media");
+for (const [view,skillId,baseY] of [["scene","parallax",406],["character","live",524]]) {
+  const assetPath="M66 "+(baseY-20)+"H14V1194H947V1203";
+  const fixPath="M158 891H26V"+(baseY+20)+"H63";
+  edge(skillId,"assets","side",assetPath,null,0,0,true,view);
+  edge("quality",skillId,"back",fixPath,"Fix findings",93,896,true,view);
+}
+edge("audit","quality","side","M1094 158H1149V664H747",null,0,0,true,"url");
+edge("develop","test","side","M744 531H1116V652C1103 652 1103 676 1116 676V1117H1097","Test the upgrade",934,536,true,"url");
+edge("check","sync","main","M416 1048H391V1377H413",null,0,0,true,"url");
+// Routes are examples of the installed workflows. Text and asset checks depend on the input.
+const paths = {
+  all:["All 23 skills","Play six examples covering all 23 skills, starting with a bug fix. Choose a workflow to play it on its own.",""],
+  full:["Full-stack feature","A typical application change uses repository context, design, implementation, runtime proof, tests and a separate review.","router audit scope architect backend architect develop quality best perf a11y check.verify test check.review document sync"],
+  quick:["Quick website","A new site starts with scope. Skip architect when the design is settled. Verify the resulting page in the browser.","router scope architect develop quality seo a11y vitals check.verify"],
+  service:["Backend or API","Design the contract, implement it and verify the service. Backend expertise also supports review.","router audit scope architect backend architect develop check.verify test check.review document sync"],
+  url:["Existing site upgrade","Start from live evidence. Use local source when available, scope fixes, repeat the measurements and compare the results.","router audit quality perf vitals a11y seo best scope architect develop test check.verify check.review sync"],
+  bug:["Bug fix","Reproduce the defect, test a fix and verify the running application. A persistent failure goes back to debug.","router debug test check.verify"],
+  scene:["Parallax scene","Prepare the layered scene, check eligible assets, then check performance, accessibility and visual stability.","router scope parallax assets quality perf a11y vitals check.verify"],
+  character:["Interactive character","Prepare and validate the character layers, check eligible assets, then test the web experience.","router scope live assets quality perf a11y vitals check.verify"],
+  workspace:["Workspace handoff","A proposal ends in chat. An approved migration adds a walk test and a correction loop inside icm-architect.","router icm"],
+  copy:["Human-facing text","Draft, score and edit the prose. Repeat the affected pass when the draft falls short.","router stop edit"],
+  media:["Owned AI assets","Identify marks, process eligible assets within scope and verify the output.","router assets"]
+};
+const route=byId("route");
+for (const [key,[name]] of Object.entries(paths)) route.add(new Option(name,key));
+const small=window.matchMedia("(max-width:980px)");
+function setFocus(active, selected, workflow=route.value) {
+  for (const [id,skill] of skills) {
+    skill.group.classList.toggle("dim",active.size>0 && !active.has(id));
+    skill.group.classList.toggle("selected",id===selected);
+    skill.group.setAttribute("aria-pressed",String(id===selected));
+  }
+  const hasAny=values=>values.split(" ").some(id=>active.has(id));
+  for (const {group,from,to,routes} of connections) {
+    const direct=routes.length && !routes.includes("all");
+    const onRoute=!routes.length || routes.includes(workflow);
+    const relevant=selected ? from.split(" ").includes(selected)||to.split(" ").includes(selected)
+      : onRoute && hasAny(from)&&(hasAny(to)||to==="finish");
+    group.style.display=direct&&!onRoute ? "none":"";
+    group.classList.toggle("dim",active.size>0&&!relevant);
+  }
+  for (const note of document.querySelectorAll(".note")) note.classList.toggle("dim",active.size>0&&!hasAny(note.dataset.ids));
+  byId("handoff").style.opacity=active.size && !["sync","edit","assets","check"].some(id=>active.has(id)) ? ".3":"1";
+}
+function htmlTag(parent,tag,value) {
+  const element=document.createElement(tag);
+  element.textContent=value;
+  parent.appendChild(element);
+  return element;
+}
+function showRoute() {
+  if (cursor>=0) return;
+  const [,summary,steps]=paths[route.value];
+  const items=task.value.trim() ? frames.filter(f=>f.id!=="finish").flatMap(f=>f.mode?[f.id+"."+f.mode]:f.ids) : steps ? steps.split(" "):[];
+  const active=new Set(items.map(item=>item.split(".")[0]));
+  byId("summary").textContent=auditOnly?"Web quality checks and a findings report.":summary;
+  setFocus(active);
+  const detail=byId("detail");
+  detail.replaceChildren();
+  byId("steps").classList.toggle("available",items.length>0);
+  if (!items.length) setExpanded(false);
+  if (!items.length) {
+    htmlTag(detail,"h2","How to read the map");
+    for (const [title,body] of [
+      ["Start","The router picks a path from the request. A green dot marks a common entry point."],
+      ["Branches","Teal paths apply when the work calls for them. The five web checks can run together. Text and asset checks can occur at any stage."],
+      ["Returns","Orange paths send findings back to the skill that can resolve them. A missing decision or prerequisite can pause work."],
+      ["Two modes, one skill","The verify mode exercises the running app. The review mode independently examines the diff. Both belong to check."]
+    ]) {htmlTag(detail,"h3",title);htmlTag(detail,"p",body);}
+    return;
+  }
+  htmlTag(detail,"h2","Selected route");
+  const list=htmlTag(detail,"ol","");
+  for (const item of items) {
+    const [id,mode]=item.split(".");
+    const row=htmlTag(list,"li","");
+    const button=htmlTag(row,"button",skills.get(id).name+(mode?" "+mode:""));
+    button.className="skill-link";
+    button.addEventListener("click",()=>{inspectSkill(id);skills.get(id).group.scrollIntoView({block:"center",inline:"center"});});
+  }
+  if (active.has("quality")) htmlTag(detail,"p","The web checks can run in parallel. Text and asset checks apply when the work includes those materials.");
+}
+function inspectSkill(id) {
+  const skill=skills.get(id);
+  const inTour=cursor>=0;
+  if (inTour) pause();
+  const active=new Set([id]);
+  for (const {group,from,to} of connections) {
+    if(group.style.display==="none") continue;
+    const sources=from.split(" "),targets=to.split(" ");
+    if (sources.includes(id)) targets.forEach(value=>active.add(value));
+    if (targets.includes(id)) sources.forEach(value=>active.add(value));
+  }
+  if (!inTour) setFocus(active,id);
+  const useDialog=small.matches || inTour;
+  const detail=byId(useDialog?"small-detail":"detail");
+  detail.replaceChildren();
+  const title=htmlTag(detail,"h2",skill.name);
+  if(useDialog) title.id="popup-title";
+  for(const [label,value] of [["Triggered by",skill.when],["Next step",skill.next],["Return path",skill.loop]]) {
+    htmlTag(detail,"h3",label);
+    htmlTag(detail,"p",value);
+  }
+  if (useDialog) byId("popup").showModal();
+  else {
+    const close=htmlTag(detail,"button","Back to route");
+    close.id="close";
+    close.addEventListener("click",()=>{showRoute(); route.focus();});
+    document.querySelector("aside").scrollTop=0;
+  }
+}
+function setExpanded(open) {
+  byId("detail").classList.toggle("expanded",open);
+  byId("steps").setAttribute("aria-expanded",String(open));
+  byId("steps").textContent=open?"Hide steps":"Steps";
+}
+byId("steps").onclick=()=>setExpanded(!byId("detail").classList.contains("expanded"));
+byId("dismiss").onclick=()=>byId("popup").close();
+byId("popup").addEventListener("close",showRoute);
+small.addEventListener("change",()=>{byId("popup").close();showRoute();});
+document.addEventListener("keydown",event=>{
+  if(event.key!=="Escape" || byId("popup").open) return;
+  if (playing) pause();
+  else if (cursor>=0) endTour();
+  else if (!small.matches) showRoute();
+});
+function fit() { chart.style.width="100%"; if(cursor>=0) followCurrent(false); }
+byId("fit").onclick=fit;
+byId("zoom").onclick=()=>{
+  chart.style.width=Math.min(2100,Math.max(930,chart.clientWidth*1.25))+"px";
+  if(cursor>=0) followCurrent(false);
+};
+
+// Each example starts with a new request. A frame can represent parallel checks.
+const tourExamples=["bug","full","scene","character","copy","workspace"];
+const exampleTitles={
+  bug:"Fix a broken cart", full:"Build a storefront", quick:"Launch a landing page",
+  service:"Add an orders API", url:"Upgrade a live site", scene:"Create a scrolling scene",
+  character:"Animate a character", copy:"Edit release notes", workspace:"Map a handoff",
+  media:"Check an owned asset"
+};
+function buildExample(workflow,fail,broadAudit=false) {
+  const frames=[];
+  const includes=paths[workflow][2].split(" ");
+  const checks=specialists.filter(id=>broadAudit || includes.includes(id) || requestedChecks.includes(id));
+  function add(token,description,kind="step") {
+    const [id,mode]=token.split(".");
+    const ids=id==="parallel" ? checks : [id];
+    let title;
+    if (id==="parallel") title=checks.map(key=>skills.get(key).name).join(" · ");
+    else if (id==="finish") title="Report and hand off";
+    else title=skills.get(id).name+(mode?" "+mode:"");
+    const failedId=kind==="fail" ? (id==="parallel"?"a11y":id) : null;
+    if (failedId && id==="parallel") title=skills.get(failedId).name;
+    frames.push({workflow,id,ids,mode,title,description,kind,failedId});
+  }
+  function auditWeb(reason) {
+    add("quality",reason);
+    add("parallel","The selected specialists check the same page in parallel.");
+  }
+  function design() {
+    add("architect","Agree on the design and the behavior the change must support.");
+    if (includes.includes("backend")) {
+      add("backend","The feature needs an API. Define the data, responses and failure cases.");
+      add("architect","Bring the API contract back into the design before implementation.");
+    }
+    add("develop","Build the agreed change, then follow the checks for this type of project.");
+  }
+  function closeBuild() {
+    add("check.review","Review the diff independently for regressions and missing requirements.");
+    if (includes.includes("document")) add("document","Draft the change notes from the diff and verified results.");
+    add("sync","Update project guidance and reconcile the completed work with the plan.");
+    add("finish","Hand off the evidence, changes and any open decisions.","pass");
+  }
+  add("router","Read the request and choose the "+paths[workflow][0].toLowerCase()+" workflow.");
+  switch (workflow) {
+    case "bug":
+      add("debug","Reproduce a cart that loses its quantity on refresh. Fix the suspected cause.");
+      if (fail) {
+        add("test","The regression test expected two items after refresh and found one. Return to debug.","fail");
+        add("debug","The first fix only updated the display. Save the quantity too, then rerun the same test.","return");
+      }
+      add("test","The regression test now finds both items after a refresh.","pass");
+      add("check.verify","Reload the running storefront and confirm the cart still shows two items.","pass");
+      break;
+    case "full":
+    case "service": {
+      const service=workflow==="service";
+      add("audit","Read the repository guidance and inspect how the existing order flow works.");
+      add("scope","Define what a customer should see after placing an order.");
+      design();
+      if (!service) auditWeb("The storefront has a new web surface. Select the relevant browser checks.");
+      if (fail) {
+        add("check.verify","Submitting an order twice creates two orders. The runtime check fails.","fail");
+        add("debug","Reproduce the duplicate submission and fix how repeat requests are handled.","return");
+        add("test","Repeat the submission in a regression test. It now creates one order.","pass");
+      }
+      add("check.verify",service?"Call the running API twice with the same order and confirm one result.":"Submit the order in the running storefront and confirm one order appears.","pass");
+      add("test","Run the broader order tests before the independent review.");
+      closeBuild();
+      break;
+    }
+    case "quick":
+      add("scope","Define the page goal and its main call to action.");
+      design();
+      add("quality","Choose search, accessibility and page experience checks for the landing page.");
+      if (fail) {
+        add("parallel","The accessibility check finds that keyboard users cannot reach the sign-up button.","fail");
+        add("develop","Restore the button to the keyboard focus order.","return");
+        add("quality","Repeat the same checks against the corrected page.");
+      }
+      add("parallel","Search and page experience checks pass. The button is reachable by keyboard.","pass");
+      add("check.verify","Tab to the button on the running page and confirm it opens the sign-up form.","pass");
+      break;
+    case "url":
+      add("audit","Inspect the available local source and identify the pages to compare.");
+      auditWeb("Capture a baseline on the live URL before planning an upgrade.");
+      add("quality","Collect the findings. The menu needs a keyboard navigation fix.");
+      add("scope","Use the baseline to define the upgrade and its acceptance criteria.");
+      design();
+      add("test","Test keyboard navigation through the updated menu.");
+      if (fail) {
+        add("check.verify","Closing the menu loses focus. The implementation is missing a required step.","fail");
+        add("develop","Restore focus to the menu button when the menu closes.","return");
+        add("test","Add and run the test for focus after closing the menu.","pass");
+      }
+      add("check.verify","Repeat the original keyboard sequence and compare the result with the baseline.","pass");
+      closeBuild();
+      break;
+    case "scene":
+    case "character": {
+      const scene=workflow==="scene";
+      const visual=scene?"parallax":"live";
+      add("scope",scene?"Plan the scene layers and scrolling behavior.":"Choose the character layers and interactions.");
+      add(visual,scene?"Prepare the background, foreground and scroll motion.":"Prepare the face, eye and mouth layers for interaction.");
+      add("assets","This example uses owned generated layers. Identify applicable marks and verify the output.");
+      add(visual,"Return the checked layers to their visual workflow and assemble them.");
+      add("quality","Check motion, accessibility and page responsiveness.");
+      if (fail) {
+        add("parallel",scene?"A caption becomes unreadable over a bright layer during scrolling.":"The character keeps moving when the viewer requests reduced motion.","fail");
+        add(visual,scene?"Adjust the backdrop behind the caption and replay that scroll position.":"Respect the reduced-motion preference in the character controls.","return");
+        add("quality","Repeat the affected browser checks at the same viewport and settings.");
+      }
+      add("parallel","The visual passes the selected accessibility, speed and stability checks.","pass");
+      add("check.verify",scene?"Scroll through the running page and confirm the caption stays legible.":"Exercise the character controls and confirm motion preferences work.","pass");
+      break;
+    }
+    case "copy":
+      add("stop","Draft the release notes from the change and score the writing.");
+      if (fail) {
+        add("edit","The editorial pass finds a vague claim about speed. Return the passage for revision.","fail");
+        add("stop","Replace the claim with a measured result and score the revised draft again.","return");
+      }
+      add("edit","Check the supporting facts and keep the original voice.","pass");
+      add("finish","Return the edited release notes to the requester.","pass");
+      break;
+    case "workspace":
+      add("icm","Inventory the brief, review checklist and decision record. Map the handoff.");
+      if (fail) {
+        add("icm","Walking the proposed layout reveals a broken link to the checklist.","fail");
+        add("icm","Correct the proposed relative path and walk the handoff again.","return");
+      }
+      add("icm","The paths resolve. Present the proposed layout in chat for review.","pass");
+      break;
+    case "media":
+      add("assets","Check the eligible source file, identify marks and verify the processed output.");
+      if (fail) {
+        add("assets","The output cannot be opened. Keep the original and retry within the same skill.","fail");
+        add("assets","Regenerate the output from the original and open it again.","return");
+      }
+      add("assets","The output opens successfully and the verification check passes.","pass");
+      add("finish","Return the verified output and report what was checked.","pass");
+  }
+  return frames;
+}
+
+let frames=[];
+let cursor=-1;
+let playing=false;
+let timer;
+let speed=1;
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+const paper=byId("paper");
+const sidebar=document.querySelector("aside");
+const playButton=byId("play");
+const includeFailure=byId("failures");
+const scrub=byId("scrub");
+const motion=byId("motion");
+const handoff=byId("handoff");
+const task=byId("task");
+const matchHint=byId("match");
+const initialHint=matchHint.textContent;
+const signals=[
+  ["workspace",/hand[- ]?off|context map|workspace|map (?:the |my |this )?(?:repo|project)|\bicm\b/],
+  ["media",/watermark|provenance|c2pa|asset hygiene/],
+  ["bug",/\b(?:bugs?|debug|broken|crash\w*|regression|fails?|failing|errors?|exception|500|404)\b|doesn.t work|not working/],
+  ["copy",/rewrite|proofread|copywriting|microcopy|edit (?:my |the )?(?:text|copy|draft)|\b(?:prose|copy|changelog|release notes)\b/],
+  ["character",/live.?2d|interactive character|avatar|mascot/],
+  ["scene",/parallax|2\.5d|scroll.?driven|scrollytelling/],
+  ["url",/https?:\/\/|existing (?:web|site)|redesign|audit|lighthouse/],
+  ["full",/dashboard|full.?stack|saas|e.?commerce|web ?app|storefront|shopping cart|authentication|login|sign.?in|admin panel/],
+  ["service",/\bapis?\b|back.?end|database|schema|endpoint|webhook|postgres|graphql|microservice/],
+  ["quick",/landing|portfolio|web.?site|\bsite\b|homepage|front.?end|page|blog/],
+  ["bug",/\bfix\b/]
+];
+const checkSignals={
+  perf:/performance|speed|slow|load time/,
+  vitals:/web vitals|\b(lcp|inp|cls)\b|layout shift/,
+  a11y:/accessib|wcag|a11y|keyboard|screen reader/,
+  seo:/\bseo\b|sitemap|search visibility|indexing/,
+  best:/best practices|security|compatibility/
+};
+let requestedChecks=[];
+let auditOnly=false;
+function routePrompt() {
+  if (liveMode.checked) return;
+  const prompt=task.value.trim().toLowerCase();
+  requestedChecks=specialists.filter(id=>checkSignals[id].test(prompt));
+  const match=signals.find(([,pattern])=>pattern.test(prompt));
+  const building=/\b(build|develop|make|create|implement|launch)\b/.test(prompt);
+  auditOnly=!!prompt && !building && !/upgrade|redesign|implement fixes|fix (?:the )?findings/.test(prompt)
+    && (match?.[0]==="url" || (requestedChecks.length && !["bug","copy","media","workspace"].includes(match?.[0])));
+  let choice=match?.[0] || (requestedChecks.length?"url":"full");
+  if (auditOnly) choice="url";
+  if (choice==="service" && /website|front.?end|landing page/.test(prompt)) choice="full";
+  route.value=prompt?choice:"all";
+  const reason=match?.[1].exec(prompt)?.[0];
+  matchHint.textContent=!prompt ? initialHint : auditOnly ? "Local preview · Only the requested checks will run in this simulation." :
+    reason ? "Suggested from “"+reason+"”. Change the workflow below to override." :
+    "No clear match. Using a full-stack example. Pick a workflow to refine it.";
+  endTour();
+}
+function promptFrames() {
+  const workflow=route.value;
+  const fail=includeFailure.checked;
+  const result=buildExample(workflow,fail);
+  const prompt=task.value.trim();
+  result[0].description="Simulate “"+(prompt.length>145?prompt.slice(0,142)+"…":prompt)+"”";
+  if (auditOnly) {
+    const checks=requestedChecks.length?requestedChecks:specialists;
+    const quality=result.find(frame=>frame.id==="quality");
+    const parallel=result.find(frame=>frame.id==="parallel");
+    const batch={...parallel,ids:checks,title:checks.map(id=>skills.get(id).name).join(" · ")};
+    const flow=[result[0],{...quality,description:"Collect baseline evidence for the requested web checks."}];
+    if (fail) {
+      flow.push({...batch,kind:"fail",failedId:checks[0],title:skills.get(checks[0]).name,description:"One measurement is incomplete. Return to the audit and collect it again."});
+      flow.push({...quality,kind:"return",description:"Repeat the affected check under the same conditions."});
+    }
+    return [...flow,{...batch,kind:"pass",description:"Report the findings, supporting evidence and any remaining gaps."}];
+  }
+  const descriptions={
+    scope:"Define the task boundaries and what a successful result should do.",
+    audit:"Inspect the project conventions and the code affected by this request.",
+    debug:"Reproduce the reported behavior and isolate its cause.",
+    test:"Run the relevant automated tests against the expected behavior.",
+    check:"Exercise the requested behavior in the running application.",
+    icm:"Map the existing files, dependencies and handoff requirements.",
+    stop:"Draft or revise the requested text and score its clarity.",
+    edit:"Check the revised text for accuracy and the author’s voice."
+  };
+  const recovery={
+    bug:["The regression test still reproduces the reported problem.","Revisit the cause, correct the fix and rerun that test."],
+    full:["The running feature fails an acceptance check.","Reproduce the failed interaction and fix the underlying behavior."],
+    service:["The endpoint returns a response outside the agreed contract.","Trace the incorrect response, fix the handler and retest."],
+    url:["The updated site still misses a required behavior.","Complete the missing behavior and repeat the original comparison."],
+    copy:["The draft contains an unsupported claim.","Revise the claim against the source material and rescore the draft."],
+    workspace:["The proposed map has a broken reference.","Correct the proposed path and walk the handoff again."]
+  };
+  for (const frame of result) {
+    if (frame.kind==="fail" || frame.kind==="return") {
+      frame.description=recovery[workflow]?.[frame.kind==="fail"?0:1] || frame.description;
+    } else if (frame.mode!=="review" && descriptions[frame.id]) {
+      frame.description=descriptions[frame.id]+(frame.kind==="pass"?" The example passes.":"");
+    }
+    if (frame.id==="finish" && workflow==="copy") frame.description="Return the reviewed text.";
+    if (frame.id==="quality" && workflow==="url") frame.description="Compare the requested site behavior with the baseline and prioritize the findings.";
+  }
+  return result;
+}
+task.addEventListener("input",routePrompt);
+task.addEventListener("keydown",event=>{
+  if(event.key==="Enter" && !event.shiftKey && !event.isComposing && task.value.trim()){
+    event.preventDefault();
+    playButton.focus();
+    playButton.click();
+  }
+});
+function preparePlayback() {
+  route.querySelector('option[value="url"]').textContent=auditOnly?"Web quality audit":paths.url[0];
+  const overview=route.value==="all";
+  const examples=overview ? tourExamples : [route.value];
+  frames=task.value.trim()?promptFrames():examples.flatMap((name,index)=>buildExample(name,includeFailure.checked&&index===0,overview&&name==="full"));
+  scrub.max=frames.length;
+  byId("jump").hidden=!includeFailure.checked;
+  const sequence=byId("sequence");
+  sequence.replaceChildren();
+  frames.forEach((frame,index)=>{
+    const row=htmlTag(sequence,"li","");
+    const button=htmlTag(row,"button","");
+    htmlTag(button,"span",index+1);
+    let title=frame.title;
+    if (frame.id==="parallel" && !frame.failedId) title="Parallel checks";
+    if (frame.id==="router" && overview) title+=" · "+paths[frame.workflow][0];
+    button.append(title+(frame.kind==="fail"?" · failed":""));
+    button.classList.toggle("fault",frame.kind==="fail");
+    button.addEventListener("click",()=>seek(index));
+  });
+  updateControls();
+}
+// Follow existing SVG paths. Join split connectors where a branch fans out or returns.
+function connector(from,to) {
+  const link=connections.find(edge=>edge.from===from && edge.to===to);
+  return link.group.querySelector("path").getAttribute("d");
+}
+function transitionPaths(previous,frame) {
+  if (!previous || frame.id==="router") return [];
+  const from=previous.id;
+  const to=frame.id;
+  if (from==="router" && to==="quality") return ["M744 158H772V682H747"];
+  const entry=id=>158+specialists.indexOf(id)*211;
+  if (to==="parallel") return frame.ids.map(id=>"M580 726V751H"+entry(id)+"V775");
+  if (from==="parallel" && to==="check") return previous.ids.map(id=>"M"+entry(id)+" 862V891H580V933");
+  if (from==="parallel" && to==="quality") return previous.ids.map(id=>"M"+entry(id)+" 778V751H580V729");
+  if (from==="parallel" && (to==="parallax" || to==="live")) {
+    return ["M580 862V891H158"+connector("quality",to).slice("M158 891".length)];
+  }
+  if ((from==="parallel" || from==="check") && to==="develop") {
+    const start=from==="check" ? "M416 968H26" : "M580 862V891H26";
+    const returnLine=connector("check quality perf vitals a11y seo best","develop");
+    return [start+returnLine.slice("M26 968".length)];
+  }
+  if (from==="scope" && (to==="parallax" || to==="live")) {
+    return [connector("scope","parallax live")+connector(from,to).slice("M42 406".length)];
+  }
+  if (from==="assets" && (to==="parallax" || to==="live")) {
+    const y=to==="parallax"?386:504;
+    return ["M947 1206V1194H14V"+y+"H63"];
+  }
+  if (from===to) {
+    const box=skills.get(to).group.querySelector("rect").getBBox();
+    const x=box.x+box.width;
+    const y=box.y+box.height/2;
+    return ["M"+x+" "+(y-18)+"c48 0 48 36 3 36"];
+  }
+  return [connector(from,to)];
+}
+let motionFrame=0;
+function stopMotion() {
+  cancelAnimationFrame(motionFrame);
+  for (const trace of motion.querySelectorAll(".moving")) trace.remove();
+}
+function drawTransition(frame,paths,animate) {
+  const rework=frame.kind==="return" || (frame.id==="scope" && frame.workflow==="url");
+  const color=rework ? "#bd4618" : frame.kind==="pass" ? "#007765" : "#205cce";
+  const marker=rework ? "back" : frame.kind==="pass" ? "side" : "main";
+  const moving=[];
+  for (const d of paths) {
+    const path=draw(motion,"path",{d,fill:"none",stroke:color,"stroke-width":4,
+      "stroke-linecap":"round","stroke-linejoin":"round","marker-end":"url(#"+marker+")"});
+    if (animate && !reduceMotion.matches) {
+      const dot=draw(motion,"circle",{class:"moving",r:6.5,stroke:"white","stroke-width":2.5,fill:color});
+      moving.push({path,dot,length:path.getTotalLength()});
+    }
+  }
+  if (!moving.length) return;
+  const duration=1050/speed;
+  const start=performance.now();
+  function advance(now) {
+    const fraction=Math.min(1,Math.max(0,(now-start)/duration));
+    for (const {path,dot,length} of moving) {
+      const point=path.getPointAtLength(length*fraction);
+      dot.setAttribute("cx",point.x);
+      dot.setAttribute("cy",point.y);
+    }
+    if (fraction<1) motionFrame=requestAnimationFrame(advance);
+    else stopMotion();
+  }
+  advance(start);
+}
+function targetGroup(id) { return id==="finish" ? handoff : skills.get(id).group; }
+function followCurrent(smooth) {
+  if (cursor<0 && !liveMode.checked) return;
+  const frame=liveMode.checked ? liveTrace.at(-1) : frames[cursor];
+  if (!frame) return;
+  const boxes=frame.ids.map(id=>targetGroup(id).getBBox());
+  const scale=chart.clientWidth/chart.viewBox.baseVal.width;
+  const left=Math.min(...boxes.map(box=>box.x))*scale;
+  const right=Math.max(...boxes.map(box=>box.x+box.width))*scale;
+  const top=boxes[0].y*scale;
+  const bottom=(boxes[0].y+boxes[0].height)*scale;
+  function centerIfNeeded(min,max,position,size) {
+    const margin=Math.min(95,size*.17);
+    if (min>=position+margin && max<=position+size-margin) return position;
+    return (min+max-size)/2;
+  }
+  paper.scrollTo({
+    top:centerIfNeeded(top,bottom,paper.scrollTop,paper.clientHeight),
+    left:centerIfNeeded(left,right,paper.scrollLeft,paper.clientWidth),
+    behavior:smooth && !reduceMotion.matches ? "smooth" : "instant"
+  });
+}
+function paintMap(frame,animate) {
+  stopMotion();
+  motion.replaceChildren();
+  const start=frames.slice(0,cursor+1).findLastIndex(item=>item.id==="router");
+  const inExample=frames.filter(item=>item.workflow===frame.workflow);
+  const active=new Set(inExample.flatMap(item=>item.ids));
+  const visited=new Set(frames.slice(start,cursor).flatMap(item=>item.ids));
+  setFocus(active,null,frame.workflow);
+  chart.classList.toggle("parallel",frame.id==="parallel");
+  const failedSource=frame.kind==="return" ? frames[cursor-1]?.failedId : null;
+  for (const [id,{group}] of skills) {
+    group.classList.remove("current","fail","pass","return","step");
+    group.classList.toggle("failed-source",id===failedSource && !frame.ids.includes(id));
+    group.classList.toggle("visited",visited.has(id));
+    group.classList.toggle("upcoming",active.has(id));
+    for(const text of group.querySelectorAll(".trigger")) {
+      text.classList.toggle("other-mode",id==="check" && !!frame.mode && !text.textContent.startsWith(frame.mode));
+    }
+  }
+  handoff.classList.remove("current","pass");
+  handoff.style.opacity=frame.id==="finish"?"1":".26";
+  for (const id of frame.ids) {
+    const kind=frame.failedId && id!==frame.failedId?"step":frame.kind;
+    targetGroup(id).classList.add("current",kind);
+  }
+  for (const note of document.querySelectorAll(".note")) {
+    note.classList.toggle("relevant",note.dataset.ids.split(" ").some(id=>frame.ids.includes(id)));
+  }
+  for (let index=start+1;index<cursor;index++) {
+    for (const d of transitionPaths(frames[index-1],frames[index])) {
+      draw(motion,"path",{d,fill:"none",stroke:"#537fb9","stroke-width":2.5,opacity:.46});
+    }
+  }
+  drawTransition(frame,transitionPaths(frames[cursor-1],frame),animate);
+}
+function updateControls() {
+  const ended=cursor===frames.length-1;
+  playButton.querySelector("span").textContent=playing?"Pause":ended?"Replay":cursor<0?"Play":"Resume";
+  byId("play-symbol").setAttribute("d",playing?"M3 2h4v12H3zm6 0h4v12H9z":"M3 1l11 7-11 7z");
+  byId("prev").disabled=cursor<=0;
+  byId("next").disabled=ended;
+  byId("now").hidden=cursor<0;
+  byId("itinerary").hidden=cursor<0;
+}
+function renderStep(index,animate=true) {
+  const firstView=cursor<0;
+  cursor=index;
+  const frame=frames[index];
+  const ended=index===frames.length-1;
+  if (ended) playing=false;
+  if (firstView) {
+    document.body.classList.add("watching");
+    sidebar.scrollTop=0;
+    window.scrollTo(0,0);
+  }
+  updateControls();
+  byId("position").textContent="Step "+(index+1)+" of "+frames.length;
+  scrub.value=index+1;
+  scrub.setAttribute("aria-valuetext",(index+1)+" of "+frames.length+", "+frame.title);
+  byId("now").dataset.kind=frame.kind;
+  const chapter=route.value==="all" ? "Example "+(tourExamples.indexOf(frame.workflow)+1)+" of "+tourExamples.length : "Example";
+  byId("tour-title").textContent=task.value.trim() ? "Simulation · "+(auditOnly?"Web audit":paths[frame.workflow][0]) : chapter+" · "+exampleTitles[frame.workflow];
+  const phases={fail:"Check failed",return:"Loop back",pass:"Passed",step:"Active skill"};
+  const parallel=frame.id==="parallel" && frame.kind==="step";
+  byId("phase").textContent=ended?"Complete":parallel?"In parallel":phases[frame.kind];
+  byId("current").textContent=frame.title;
+  byId("explanation").textContent=frame.description;
+  const sequence=byId("sequence");
+  sequence.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  const row=sequence.children[index];
+  row.firstChild.setAttribute("aria-current","step");
+  sequence.scrollTop=row.offsetTop-sequence.firstElementChild.offsetTop-(sequence.clientHeight-row.offsetHeight)/2;
+  paintMap(frame,animate);
+  followCurrent(animate && !firstView);
+}
+function schedule() {
+  clearTimeout(timer);
+  if (!playing) return;
+  const duration=frames[cursor].kind==="fail" ? 4200 : 3200;
+  timer=setTimeout(()=>{
+    renderStep(cursor+1);
+    schedule();
+  },duration/speed);
+}
+function pause() {
+  clearTimeout(timer);
+  playing=false;
+  stopMotion();
+  updateControls();
+}
+function seek(index,animate=false) {
+  if (index<0 || index>=frames.length) return;
+  pause();
+  renderStep(index,animate);
+}
+function endTour() {
+  pause();
+  cursor=-1;
+  document.body.classList.remove("watching");
+  chart.classList.remove("parallel");
+  motion.replaceChildren();
+  handoff.classList.remove("current","pass");
+  for (const {group} of skills.values()) {
+    group.classList.remove("current","visited","upcoming","step","return","pass","fail","failed-source");
+  }
+  paper.scrollTo(0,0);
+  sidebar.scrollTop=0;
+  preparePlayback();
+  showRoute();
+}
+playButton.onclick=()=>{
+  if (liveMode.checked) {runLive();return;}
+  if (playing) {pause();return;}
+  playing=true;
+  if (cursor<0 || cursor===frames.length-1) renderStep(0);
+  else updateControls();
+  schedule();
+};
+byId("prev").onclick=()=>seek(cursor-1);
+byId("next").onclick=()=>seek(cursor+1,true);
+byId("jump").onclick=()=>seek(frames.findIndex(frame=>frame.kind==="fail"));
+byId("exit").onclick=()=>{endTour();playButton.focus();};
+scrub.oninput=()=>seek(Number(scrub.value)-1);
+includeFailure.onchange=endTour;
+function clearTask() {
+  task.value="";
+  requestedChecks=[];
+  auditOnly=false;
+  matchHint.textContent=initialHint;
+}
+route.addEventListener("change",()=>{
+  if(route.value==="all") clearTask();
+  else if(task.value.trim()){
+    auditOnly=false;
+    matchHint.textContent="Manual workflow selected for your task.";
+  }
+  endTour();
+});
+byId("speed").onclick=()=>{
+  const choices=[1,1.5,2,.75];
+  speed=choices[(choices.indexOf(speed)+1)%choices.length];
+  byId("speed").textContent=speed+"×";
+  byId("speed").setAttribute("aria-label","Playback speed, "+speed+"×");
+  schedule();
+};
+byId("reset").onclick=()=>{
+  if(liveMode.checked){clearTask();resetLive();return;}
+  clearTask();
+  route.value="all";
+  includeFailure.checked=true;
+  speed=1;
+  byId("speed").textContent="1×";
+  byId("speed").setAttribute("aria-label","Playback speed, 1×");
+  chart.style.removeProperty("width");
+  endTour();
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden && playing) pause();});
+window.addEventListener("resize",()=>{if(cursor>=0) followCurrent(false);});
+const liveMode=byId("live-mode");
+const liveTrace=[];
+let liveRun=null;
+function resetLive(){
+  liveTrace.length=0;
+  stopMotion();
+  motion.replaceChildren();
+  byId("live-log").replaceChildren();
+  byId("live-output").textContent="";
+  byId("live-status").textContent="";
+  for(const {group} of skills.values()) group.classList.remove("current","fail","pass","return","step");
+  setFocus(new Set(),null);
+}
+function setMode(){
+  resetLive();
+  document.body.classList.toggle("live",liveMode.checked);
+  byId("live-view").hidden=!liveMode.checked;
+  byId("live-info").hidden=liveMode.checked;
+  if(!liveMode.checked){routePrompt();return;}
+  byId("match").textContent="Uses your signed-in Codex CLI. Each task gets a new writable folder. Skill reads and reported outcomes appear below.";
+  playButton.querySelector("span").textContent="Play";
+}
+function highlightLive(index){
+  const frame=liveTrace[index];
+  const previous=liveTrace[index-1];
+  const active=new Set(liveTrace.slice(0,index+1).map(item=>item.id));
+  setFocus(active,null);
+  for(const {group} of skills.values()) group.classList.remove("current","fail","pass","return","step");
+  targetGroup(frame.id).classList.add("current",frame.kind);
+  stopMotion();
+  motion.replaceChildren();
+  if(previous){
+    const source=targetGroup(previous.id).getBBox();
+    const dest=targetGroup(frame.id).getBBox();
+    const x=source.x+source.width/2,y=source.y+source.height/2;
+    const dx=dest.x+dest.width/2-x,dy=dest.y+dest.height/2-y;
+    const fraction=Math.min(dest.width/2/Math.abs(dx),dest.height/2/Math.abs(dy));
+    const d=previous.id===frame.id ? transitionPaths(previous,frame) :
+      ["M"+x+" "+y+"L"+(x+dx*(1-fraction))+" "+(y+dy*(1-fraction))];
+    drawTransition(frame,d,true);
+  }
+  const box=targetGroup(frame.id).getBBox();
+  const scale=chart.clientWidth/1160;
+  paper.scrollTo({top:(box.y+box.height/2)*scale-paper.clientHeight/2,left:(box.x+box.width/2)*scale-paper.clientWidth/2,behavior:reduceMotion.matches?"instant":"smooth"});
+}
+function liveRecord(event){
+  const status=byId("live-status");
+  if(event.kind==="heartbeat")return;
+  if(event.kind==="folder"){status.textContent="Starting Codex…";byId("live-output").textContent=event.text;return;}
+  if(event.kind==="message" || event.kind==="note"){
+    byId("live-output").textContent=byId("live-output").textContent.split("\n")[0]+"\n\n"+event.text;
+    return;
+  }
+  if(event.kind==="end"){
+    status.textContent=event.code?"Codex stopped with exit code "+event.code:liveTrace.length?"Run ended · "+liveTrace.length+" events":"Run ended without observed skill events.";
+    return;
+  }
+  const id=[...skills].find(([,skill])=>skill.name===event.name)?.[0];
+  if(!id)return;
+  const failed=event.kind==="fail" || event.kind==="blocked";
+  const back=event.kind==="load" && liveTrace.at(-1)?.kind==="fail";
+  const kind=failed?"fail":back?"return":event.kind==="pass"?"pass":"step";
+  const index=liveTrace.push({id,ids:[id],kind})-1;
+  const title=(index+1)+" · "+event.name+" · "+(back?"recovery":event.kind);
+  const list=byId("live-log");
+  const button=htmlTag(htmlTag(list,"li",""),"button",title+" — "+event.text);
+  button.className=failed||back?"issue":kind==="pass"?"ok":"";
+  button.onclick=()=>highlightLive(index);
+  list.scrollTop=list.scrollHeight;
+  status.textContent=title;
+  highlightLive(index);
+}
+async function runLive(){
+  if(liveRun){liveRun.abort();return;}
+  if(!task.value.trim()){task.focus();byId("live-status").textContent="Enter a task first.";return;}
+  resetLive();
+  liveRun=new AbortController();
+  task.disabled=liveMode.disabled=byId("reset").disabled=true;
+  playButton.classList.add("running");
+  playButton.querySelector("span").textContent="Stop run";
+  byId("play-symbol").setAttribute("d","M2 2h12v12H2z");
+  try{
+    const response=await fetch("/run",{method:"POST",headers:{"X-Flow":document.body.dataset.bridge},body:task.value,signal:liveRun.signal});
+    if(!response.ok)throw Error(response.status===409?"Another run is active.":"Local bridge error "+response.status);
+    const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer="",ended=false;
+    while(true){
+      const {value,done}=await reader.read();
+      if(done)break;
+      const lines=(buffer+value).split("\n");
+      buffer=lines.pop();
+      for(const line of lines){
+        const event=JSON.parse(line);
+        liveRecord(event);
+        if(event.kind==="end")ended=true;
+      }
+    }
+    if(!ended)throw Error("Lost connection to the local bridge.");
+  }catch(error){byId("live-status").textContent=liveRun.signal.aborted?"Stop requested.":error.message;}
+  finally{
+    liveRun=null;
+    task.disabled=liveMode.disabled=byId("reset").disabled=false;
+    playButton.classList.remove("running");
+    updateControls();
+  }
+}
+if(document.body.dataset.bridge){
+  byId("mode").hidden=false;
+  liveMode.checked=true;
+  liveMode.onchange=setMode;
+}
+preparePlayback();
+showRoute();
+setMode();
+</script>
+</body>
+</html>
