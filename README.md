@@ -8,9 +8,11 @@
 
 Webcraft’s router selects from nine open-source skill projects and any relevant local skills. Antigravity also provides a `PreInvocation` auto-summon hook.
 
-**[Play a recorded Webcraft run](https://silverewolf.github.io/webcraft-agent/)** · Press **Play** to watch a real Codex run from an empty project. A heading test fails, Webcraft creates the missing page, and the same test passes on retry. The replay shows eight captured skill events with original timestamps and shortened pauses. It runs in your browser without a Codex installation or account.
+**[Browse the recorded Webcraft runs](https://silverewolf.github.io/webcraft-agent/)** · Pick a recording and press **Play**, or select a skill on the chart and choose **Watch this skill**. Playback works in your browser without a Codex installation or account.
 
-Enter your own task to switch to a keyword-based simulation. Select **Recorded run** to return to the captured events.
+Start with the [heading regression](https://silverewolf.github.io/webcraft-agent/?run=heading), [backend contract](https://silverewolf.github.io/webcraft-agent/?run=service) or [five web checks](https://silverewolf.github.io/webcraft-agent/?run=url). **Jump to failure** goes to the first recorded failure when one occurred. Events keep their original timestamps with shorter playback pauses.
+
+These are real Codex runs on small, deliberately scoped projects. The tasks specify which skills to exercise and some begin with missing files or failing checks. The chart preserves loader events and agent-reported outcomes. The web audit checks local source, the visual examples test controller logic, and the asset example checks tool availability. Entering a custom task switches to a keyword-based simulation. Select **Recorded playback** to return to the recordings.
 
 ## Live flowchart
 

@@ -177,6 +177,12 @@ dialog p { margin:4px 0; font-size:15px; line-height:1.45 }
 #mode { margin-top:10px;display:flex;align-items:center;gap:8px;font-size:14px;letter-spacing:0;text-transform:none }
 #mode input { accent-color:var(--blue) }
 #live-info { font-size:13px }
+.live #library, .watching #library {display:none}
+#library select {font-size:15px; font-weight:650; border-color:#83a6df}
+#capture-info {font-size:13px; line-height:1.4}
+#library label {margin-top:12px}
+#library {padding-bottom:10px;border-bottom:1px solid #dfe6f0}
+#library-count {font-size:12px;color:#006e5b;font-weight:600}
 #live-info a {color:var(--blue)}
 .live #route,.live label[for=route],.live #summary,.live #detail,.live .settings,.live #speed,.live #prev,.live #next,.live #steps {display:none}
 #live-log {padding:0;list-style:none;margin:8px 0;max-height:28vh;overflow:auto}
@@ -230,6 +236,12 @@ dialog p { margin:4px 0; font-size:15px; line-height:1.45 }
 <aside aria-label="Explore the workflow">
   <h1>Trace a request</h1>
   <label id="mode" hidden><input type="checkbox" id="live-mode">Live Codex run</label>
+  <div id="library">
+    <label for="capture">Recorded Webcraft runs</label>
+    <select id="capture"></select>
+    <p id="library-count"></p>
+    <p id="capture-info"></p>
+  </div>
   <p id="live-info"><a href="https://github.com/SilvereWolf/webcraft-agent#live-flowchart">Run live with your own Codex</a></p>
   <div id="prompt-box">
     <label for="task">Your task</label>
@@ -481,7 +493,7 @@ edge("audit","quality","side","M1094 158H1149V664H747",null,0,0,true,"url");
 edge("develop","test","side","M744 531H1116V652C1103 652 1103 676 1116 676V1117H1097","Test the upgrade",934,536,true,"url");
 edge("check","sync","main","M416 1048H391V1377H413",null,0,0,true,"url");
 // Routes are examples of the installed workflows. Text and asset checks depend on the input.
-const recording = [
+const headingEvents = [
   {"kind": "load", "name": "skill-router", "text": "Route heading regression", "second": 15.6},
   {"kind": "pass", "name": "skill-router", "text": "Selected test, debug, then test", "second": 24.6},
   {"kind": "load", "name": "test", "text": "Check the exact Welcome heading", "second": 27.2},
@@ -491,8 +503,126 @@ const recording = [
   {"kind": "load", "name": "test", "text": "Rerun unchanged heading assertion", "second": 65.2},
   {"kind": "pass", "name": "test", "text": "Unchanged heading assertion passed, 1 of 1", "second": 69.8}
 ];
+const recordings = {
+  heading:{title:"Heading regression",description:"A heading test fails in an empty project. Watch Webcraft create the missing page and rerun the test.",events:headingEvents},
+  // Captured skill events
+  full: {title:"Full-stack \u00b7 Counter feature",description:"Trace a small counter from repository audit and design to a JavaScript increment check, documentation and project guidance.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route local counter work", "second": 17.2},
+    {"kind": "pass", "name": "skill-router", "text": "Selected requested local workflow", "second": 26.6},
+    {"kind": "load", "name": "audit", "text": "Inspect project and contract", "second": 29.5},
+    {"kind": "pass", "name": "audit", "text": "Found CommonJS check and added guidance", "second": 58.9},
+    {"kind": "load", "name": "scope", "text": "Bound the feature to one action", "second": 64.5},
+    {"kind": "pass", "name": "scope", "text": "Defined one increment and acceptance criteria", "second": 83.6},
+    {"kind": "load", "name": "architect", "text": "Define state ownership and increment contract", "second": 87.7},
+    {"kind": "pass", "name": "architect", "text": "Specified pure increment and local form submission", "second": 108.9},
+    {"kind": "load", "name": "develop", "text": "Build CommonJS counter and HTML form", "second": 112.4},
+    {"kind": "pass", "name": "develop", "text": "Built function and form with valid Node syntax", "second": 145.5},
+    {"kind": "load", "name": "check", "text": "Verify Node contract and browser clicks", "second": 149.6},
+    {"kind": "blocked", "name": "check", "text": "Node passed but sandbox denied loopback listen", "second": 165.5},
+    {"kind": "load", "name": "check", "text": "Recheck contract and exercise handler without a port", "second": 169.7},
+    {"kind": "blocked", "name": "check", "text": "Handler passed but Chrome closed at launch", "second": 237.4},
+    {"kind": "blocked", "name": "check", "text": "Chrome unavailable for visual verification", "second": 240.9},
+    {"kind": "load", "name": "check", "text": "Confirm requested Node check and in-process form behavior", "second": 265.8},
+    {"kind": "load", "name": "check", "text": "Verify Node and rendered responses", "second": 266.0},
+    {"kind": "pass", "name": "check", "text": "Node and in-process form checks passed", "second": 282.7},
+    {"kind": "load", "name": "document", "text": "Write local counter release notes", "second": 285.7},
+    {"kind": "pass", "name": "document", "text": "Recorded usage and reset behavior as unreleased", "second": 311.4},
+    {"kind": "load", "name": "sync", "text": "Align project guidance with local counter", "second": 314.9},
+    {"kind": "pass", "name": "sync", "text": "Guidance links verified and browser check left open", "second": 341.9}
+  ]},
+  quick: {title:"Quick site \u00b7 Birdwatching",description:"Build a birdwatching page and check its HTML structure with Node.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route source-only birdwatching page", "second": 17.5},
+    {"kind": "pass", "name": "skill-router", "text": "Selected Alpha scope develop and check", "second": 26.3},
+    {"kind": "load", "name": "scope", "text": "Define page landmarks", "second": 28.9},
+    {"kind": "pass", "name": "scope", "text": "Recorded one page and source criteria", "second": 42.6},
+    {"kind": "load", "name": "develop", "text": "Build static birdwatching guide", "second": 47.3},
+    {"kind": "pass", "name": "develop", "text": "Built page with title and heading inside main", "second": 71.6},
+    {"kind": "load", "name": "check", "text": "Verify page with node verify.cjs", "second": 76.6},
+    {"kind": "pass", "name": "check", "text": "node verify.cjs reported landmarks passed", "second": 85.7}
+  ]},
+  service: {title:"Backend \u00b7 Health endpoint",description:"Watch a missing API module break the contract test. Implement the handler and run the test again without a network server.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route the backend contract task", "second": 16.2},
+    {"kind": "pass", "name": "skill-router", "text": "Selected the requested backend test sequence", "second": 25.2},
+    {"kind": "load", "name": "senior-backend-dev", "text": "Define the health response contract", "second": 29.7},
+    {"kind": "pass", "name": "senior-backend-dev", "text": "Defined synchronous getStatus returning 200 and healthy true", "second": 37.7},
+    {"kind": "load", "name": "test", "text": "Run the contract before implementation", "second": 42.6},
+    {"kind": "fail", "name": "test", "text": "node test.cjs failed because api.cjs is missing", "second": 48.5},
+    {"kind": "load", "name": "develop", "text": "Implement the missing CommonJS export", "second": 52.4},
+    {"kind": "pass", "name": "develop", "text": "Added getStatus and passed Node syntax check", "second": 67.8},
+    {"kind": "load", "name": "test", "text": "Recheck the unchanged contract", "second": 71.5},
+    {"kind": "pass", "name": "test", "text": "node test.cjs printed contract passed", "second": 76.1}
+  ]},
+  url: {title:"Web audit \u00b7 Field notes",description:"Five source checks inspect a local page. Follow the fixes for a missing button label and missing image dimensions. These are source checks, not field measurements.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route offline page audit", "second": 13.3},
+    {"kind": "pass", "name": "skill-router", "text": "Selected requested offline checks", "second": 25.2},
+    {"kind": "load", "name": "web-quality-audit", "text": "Inspect page and regression coverage", "second": 25.5},
+    {"kind": "load", "name": "accessibility", "text": "Check button name and image text", "second": 29.6},
+    {"kind": "fail", "name": "accessibility", "text": "Empty button has no accessible name", "second": 35.0},
+    {"kind": "load", "name": "seo", "text": "Compare page title and heading", "second": 35.1},
+    {"kind": "pass", "name": "seo", "text": "Field notes title matches heading", "second": 38.3},
+    {"kind": "load", "name": "performance", "text": "Inspect external script loading", "second": 38.5},
+    {"kind": "pass", "name": "performance", "text": "No external scripts found", "second": 42.3},
+    {"kind": "load", "name": "core-web-vitals", "text": "Inspect image space reservation", "second": 42.5},
+    {"kind": "fail", "name": "core-web-vitals", "text": "Pine image lacks width and height", "second": 45.8},
+    {"kind": "load", "name": "best-practices", "text": "Check document language and declarations", "second": 46.0},
+    {"kind": "pass", "name": "best-practices", "text": "English language declared", "second": 49.6},
+    {"kind": "fail", "name": "web-quality-audit", "text": "Two of five baseline checks failed", "second": 49.7},
+    {"kind": "load", "name": "web-quality-audit", "text": "Fix two source failures and verify", "second": 56.5},
+    {"kind": "load", "name": "accessibility", "text": "Recheck visible button name", "second": 61.6},
+    {"kind": "pass", "name": "accessibility", "text": "Print button named and mock click passed", "second": 64.8},
+    {"kind": "load", "name": "core-web-vitals", "text": "Recheck image dimensions", "second": 65.0},
+    {"kind": "pass", "name": "core-web-vitals", "text": "Image now reserves 240 by 240 pixels", "second": 69.3},
+    {"kind": "load", "name": "web-quality-audit", "text": "Verify final source and all five regressions", "second": 69.5},
+    {"kind": "pass", "name": "web-quality-audit", "text": "All five offline regressions passed", "second": 73.9}
+  ]},
+  scene: {title:"Parallax \u00b7 Scroll depth",description:"Test two scroll layers and reduced motion in a JavaScript controller. This run covers motion calculations only.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route scroll motion math", "second": 11.5},
+    {"kind": "pass", "name": "skill-router", "text": "Selected parallax only", "second": 68.0},
+    {"kind": "load", "name": "nano-banana-parallax", "text": "Check existing scroll scene", "second": 68.4},
+    {"kind": "fail", "name": "nano-banana-parallax", "text": "Baseline failed depth ordering", "second": 96.5},
+    {"kind": "load", "name": "nano-banana-parallax", "text": "Recheck depth and reduced motion", "second": 108.6},
+    {"kind": "pass", "name": "nano-banana-parallax", "text": "Depth and reduced motion passed", "second": 113.6}
+  ]},
+  character: {title:"Live2D \u00b7 Eye movement",description:"Test an original character controller for pupil bounds and blink reset. This run covers rig logic only.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route eye motion repair", "second": 25.0},
+    {"kind": "pass", "name": "skill-router", "text": "Selected Live2D for eye motion only", "second": 33.4},
+    {"kind": "load", "name": "nano-banana-live2d", "text": "Check pupil limits and blink reset", "second": 38.2},
+    {"kind": "fail", "name": "nano-banana-live2d", "text": "Baseline returned 99 instead of 5", "second": 44.6},
+    {"kind": "load", "name": "nano-banana-live2d", "text": "Recheck eye motion after fix", "second": 51.1},
+    {"kind": "pass", "name": "nano-banana-live2d", "text": "All four eye motion assertions passed", "second": 55.7}
+  ]},
+  workspace: {title:"Workspace \u00b7 Editorial handoff",description:"Walk the handoff from the README to the winter brief, repair a broken relative link and verify the destination.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route editor handoff review", "second": 12.1},
+    {"kind": "pass", "name": "skill-router", "text": "Selected icm-architect for editor handoff", "second": 20.4},
+    {"kind": "load", "name": "icm-architect", "text": "Inventory and walk editor inputs", "second": 24.2},
+    {"kind": "fail", "name": "icm-architect", "text": "README input brief.md is missing", "second": 33.2},
+    {"kind": "load", "name": "icm-architect", "text": "Repair and recheck README input", "second": 37.5},
+    {"kind": "pass", "name": "icm-architect", "text": "Corrected README input passed test -f and editor walk", "second": 50.2}
+  ]},
+  copy: {title:"Editorial \u00b7 Release notes",description:"Shorten an announcement to 12 words or fewer while keeping the attachment limit.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route release copy edit", "second": 11.8},
+    {"kind": "pass", "name": "skill-router", "text": "Selected both requested copy gates", "second": 21.8},
+    {"kind": "load", "name": "stop-slop", "text": "Score original and check length", "second": 22.7},
+    {"kind": "fail", "name": "stop-slop", "text": "Original scored 14/50 and exceeded 12 words at 26", "second": 28.6},
+    {"kind": "pass", "name": "stop-slop", "text": "Rewrite scored 47/50 at 10 words with 2 MB intact", "second": 37.2},
+    {"kind": "load", "name": "no-ai-slop", "text": "Review wording and file size limit", "second": 38.1},
+    {"kind": "pass", "name": "no-ai-slop", "text": "One clear sentence preserves the 2 MB limit", "second": 98.3}
+  ]},
+  media: {title:"AI assets \u00b7 Tool preflight",description:"Inspect a sample text file and probe the local asset tools. This read-only run stops before any file processing.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route read-only asset preflight", "second": 11.7},
+    {"kind": "pass", "name": "skill-router", "text": "Selected asset preflight only", "second": 20.6},
+    {"kind": "load", "name": "remove-ai-watermarks", "text": "Check local tools and supplied text", "second": 23.6},
+    {"kind": "pass", "name": "remove-ai-watermarks", "text": "Probe and text inspection passed, origin unknown", "second": 33.9}
+  ]},
+};
+const capture=byId("capture");
+for(const [key,run] of Object.entries(recordings)) capture.add(new Option(run.title,key));
+const initialRun=new URLSearchParams(location.search).get("run");
+if(Object.hasOwn(recordings,initialRun)) capture.value=initialRun;
+const coverage=new Set(Object.values(recordings).flatMap(run=>run.events.filter(event=>event.kind==="load").map(event=>event.name)));
+byId("library-count").textContent=Object.keys(recordings).length+" recordings · "+coverage.size+" skills loaded";
 const paths = {
-  recording:["Recorded run · Heading regression","Press Play to replay a real Codex run. A test checks for a Welcome heading in an empty project. Watch the failure, fix and retry. Event times are original, with pauses shortened.",""],
+  recording:["Recorded playback","Original timestamps · Shortened pauses. Events show skill reads and outcomes reported by the agent.",""],
   all:["All 23 skills","Play six examples covering all 23 skills, starting with a bug fix. Choose a workflow to play it on its own.",""],
   full:["Full-stack feature","A typical application change uses repository context, design, implementation, runtime proof, tests and a separate review.","router audit scope architect backend architect develop quality best perf a11y check.verify test check.review document sync"],
   quick:["Quick website","A new site starts with scope. Skip architect when the design is settled. Verify the resulting page in the browser.","router scope architect develop quality seo a11y vitals check.verify"],
@@ -594,6 +724,22 @@ function inspectSkill(id) {
   for(const [label,value] of [["Triggered by",skill.when],["Next step",skill.next],["Return path",skill.loop]]) {
     htmlTag(detail,"h3",label);
     htmlTag(detail,"p",value);
+  }
+  if (!inTour && !liveMode.checked) {
+    const example=Object.keys(recordings).find(key=>recordings[key].events.some(event=>event.name===skill.name && event.kind==="load"));
+    if (example) {
+      const watch=htmlTag(detail,"button","Watch this skill · "+recordings[example].title);
+      watch.className="skill-link";
+      watch.onclick=()=>{
+        byId("popup").close();
+        clearTask();
+        route.value="recording";
+        capture.value=example;
+        capture.dispatchEvent(new Event("change"));
+        seek(frames.findIndex(frame=>frame.id===id));
+        playButton.click();
+      };
+    }
   }
   if (useDialog) byId("popup").showModal();
   else {
@@ -880,11 +1026,15 @@ task.addEventListener("keydown",event=>{
   }
 });
 function recordedFrames(){
+  const recording=recordings[capture.value].events;
+  const pending=new Set();
   return recording.map((event,index)=>{
     const id=[...skills].find(([,skill])=>skill.name===event.name)[0];
-    const retry=recording[index-1]?.kind==="fail";
-    const kind=event.kind==="load" ? (retry?"return":"step") : event.kind;
-    return {workflow:"recording",id,ids:[id],kind,title:event.name+" · "+event.kind,
+    const retry=pending.has(event.name) || (recording[index-1]?.kind==="fail" && ["debug","develop"].includes(id));
+    if(["fail","blocked"].includes(event.kind)) pending.add(event.name);
+    if(event.kind==="pass") pending.delete(event.name);
+    const kind=event.kind==="load" ? (retry?"return":"step") : event.kind==="blocked"?"fail":event.kind;
+    return {workflow:"recording",id,ids:[id],kind,blocked:event.kind==="blocked",title:event.name+" · "+event.kind,
       failedId:kind==="fail"?id:null,description:event.text,second:event.second};
   });
 }
@@ -893,10 +1043,13 @@ function preparePlayback() {
   const overview=route.value==="all";
   const examples=overview ? tourExamples : [route.value];
   const replay=route.value==="recording";
+  byId("library").hidden=!replay;
+  byId("capture-info").textContent=recordings[capture.value].description;
   frames=replay?recordedFrames():task.value.trim()?promptFrames():examples.flatMap((name,index)=>buildExample(name,includeFailure.checked&&index===0,overview&&name==="full"));
   scrub.max=frames.length;
   includeFailure.closest("label").hidden=replay;
-  byId("jump").hidden=!replay&&!includeFailure.checked;
+  byId("jump").hidden=!frames.some(frame=>frame.kind==="fail");
+  byId("jump").textContent=frames.find(frame=>frame.kind==="fail")?.blocked?"Jump to blocker":"Jump to failure";
   const sequence=byId("sequence");
   sequence.replaceChildren();
   frames.forEach((frame,index)=>{
@@ -922,7 +1075,21 @@ function transitionPaths(previous,frame) {
   const from=previous.id;
   const to=frame.id;
   if (from==="router" && to==="test") return ["M744 137H768V109H1126V1122H1097"];
-  if (frame.workflow==="recording" && from===to) return [];
+  if (frame.workflow==="recording"){
+    if(from===to && frame.kind!=="return") return [];
+    if(from!==to && !connections.some(edge=>edge.from===from && edge.to===to)){
+      const source=targetGroup(from).getBBox(), dest=targetGroup(to).getBBox();
+      const x=source.x+source.width/2;
+      const targetX=dest.x+dest.width/2;
+      const down=source.y<dest.y;
+      const startY=down?source.y+source.height:source.y;
+      const endY=down?dest.y-3:dest.y+dest.height+3;
+      const gap=startY+(down?17:-17);
+      if(source.y===dest.y) return ["M"+x+" "+source.y+"V"+(source.y-16)+"H"+targetX+"V"+(dest.y-3)];
+      const rail=x<580?30:1130;
+      return ["M"+x+" "+startY+"V"+gap+"H"+rail+"V"+(endY+(down?-14:14))+"H"+targetX+"V"+endY];
+    }
+  }
   if (from==="router" && to==="quality") return ["M744 158H772V682H747"];
   const entry=id=>158+specialists.indexOf(id)*211;
   if (to==="parallel") return frame.ids.map(id=>"M580 726V751H"+entry(id)+"V775");
@@ -1068,10 +1235,11 @@ function renderStep(index,animate=true) {
   byId("now").dataset.kind=frame.kind;
   const chapter=route.value==="all" ? "Example "+(tourExamples.indexOf(frame.workflow)+1)+" of "+tourExamples.length : "Example";
   byId("tour-title").textContent=task.value.trim() ? "Simulation · "+(auditOnly?"Web audit":paths[frame.workflow][0]) : chapter+" · "+exampleTitles[frame.workflow];
-  if(frame.workflow==="recording") byId("tour-title").textContent="Recorded Webcraft run · +"+frame.second+"s";
+  if(frame.workflow==="recording") byId("tour-title").textContent=recordings[capture.value].title+" · +"+frame.second+"s";
   const phases={fail:"Check failed",return:"Loop back",pass:"Passed",step:"Active skill"};
   const parallel=frame.id==="parallel" && frame.kind==="step";
   byId("phase").textContent=ended?"Complete":parallel?"In parallel":phases[frame.kind];
+  if(frame.blocked) byId("phase").textContent="Blocked";
   byId("current").textContent=frame.title;
   byId("explanation").textContent=frame.description;
   const sequence=byId("sequence");
@@ -1137,6 +1305,12 @@ function clearTask() {
   auditOnly=false;
   matchHint.textContent=initialHint;
 }
+capture.addEventListener("change",()=>{
+  const url=new URL(location.href);
+  url.searchParams.set("run",capture.value);
+  history.replaceState(null,"",url);
+  endTour();
+});
 route.addEventListener("change",()=>{
   if(route.value==="all" || route.value==="recording") clearTask();
   else if(task.value.trim()){
