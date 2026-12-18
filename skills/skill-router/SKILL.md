@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: "Autonomous English two-tier meta-router for webcraft-agent. Scans 23 Tier 1 bundled skills (ICM workspace design, JS Mastery workflow, Web Quality & Lighthouse 13+ suite, Senior Backend Dev, Nano Banana 3 2.5D parallax & Live2D visuals, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
+description: "Autonomous English two-tier meta-router for webcraft-agent. Scans 24 Tier 1 bundled skills (ICM workspace design, JS Mastery workflow, Web Quality & Lighthouse 13+ suite, Senior Backend Dev, Nano Banana 3 2.5D parallax & Live2D visuals, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
 triggers:
   - route
   - which skill
@@ -31,7 +31,7 @@ Adapted from `Liber1917/skill-router` for `webcraft-agent`:
 Every routing decision line **MUST** be prefixed with `[skill-router]` so routing behavior is grep-able across session logs (`grep '\[skill-router\]'`).
 
 ```text
-[skill-router] ENTRY GUARD -> SCAN (23 Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
+[skill-router] ENTRY GUARD -> SCAN (24 Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
 ```
 
 ---
@@ -54,9 +54,9 @@ Run this before scanning or loading any skill:
 
 Scan skills dynamically rather than guessing from memory. Deduplicate by `name` with **Tier 1 > Project > User Global** precedence:
 
-### Tier 1 — Bundled Core Backbone (Highest Priority, 23 Skills)
+### Tier 1 — Bundled Core Backbone (Highest Priority, 24 Skills)
 
-Scan the 23 bundled `webcraft-agent` skills first. Load the skills selected for this task:
+Scan the 24 bundled `webcraft-agent` skills first. Load the skills selected for this task:
 
 1. **Engineering Lifecycle (`jsmastery-pro/skills`, 9)**:
    - `scope` — feature scope & workflow depth (`docs/scope/`)
@@ -87,7 +87,9 @@ Scan the 23 bundled `webcraft-agent` skills first. Load the skills selected for 
    - `remove-ai-watermarks` — identify & strip visible AI marks, C2PA/EXIF/XMP metadata, audio marks, and text provenance on user-owned assets
 7. **Workspace design (`RinDig/icm-architect`, 1)**
    - `icm-architect` — design a file-based agent workspace or map the stages, contracts, and references of an existing one.
-8. **Router (1)**:
+8. **Visual continuity (1)**:
+   - `design-continuity` — use for existing UI changes and related multi-screen sets: pinned reference, shared shell, token/layout checks and side-by-side proof.
+9. **Router (1)**:
    - `skill-router` — this routing protocol
 
 ### Tier 2 — Local Domain Specialists (Opportunistic)
@@ -155,7 +157,11 @@ When the user supplies an existing live URL or deployed site alongside requests 
 
 ## 5. MANDATORY EXIT GATES (Run at Every Depth)
 
-No website, dashboard, live service, or application build is complete until both quality gates pass:
+No website, dashboard, live service, or application build is complete until all applicable quality gates pass:
+
+### Visual continuity (existing UI changes and multi-screen designs)
+
+Load [design-continuity](../design-continuity/SKILL.md) before creating the first screen or generated image. Retain the same product reference and shared visual system, document deliberate variants, and review same-size renders together. This also applies to a design-only handoff. Skip when there is no UI; missing render evidence is not a pass.
 
 ### Gate A — Two-Stage Human Copy Pipeline (`stop-slop` -> `no-ai-slop`)
 - **Scope**: STRICTLY human-facing text (hero/marketing copy, headings, CTA labels, empty states, error/validation messages, onboarding text, tooltips, emails, `README.md`, release notes, PR prose). **NEVER** mutate code identifiers, API keys, JSON schemas, CSS tokens, or syntax.

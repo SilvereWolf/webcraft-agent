@@ -1,12 +1,12 @@
 # Skill Routing & Quality Gate Guide
 
-This guide explains how `webcraft-agent` uses `skill-router` to pick the right engineering phases, audit Lighthouse 13+ web quality, design production backends, craft interactive 4K 2.5D/Live2D web visuals, keep copy human, and strip AI watermarks.
+This guide explains how `webcraft-agent` uses `skill-router` to pick the right engineering phases, audit Lighthouse 13+ web quality, design production backends, craft interactive 4K 2.5D/Live2D web visuals, keep related screens visually consistent, keep copy human, and strip AI watermarks.
 
 ## Two-Tier Skill Discovery
 
 When `webcraft-agent` starts a task, `skill-router` resolves skills with strict precedence:
 
-1. **Tier 1: Bundled Core Backbone (23 skills inside `webcraft-agent`)**
+1. **Tier 1: Bundled Core Backbone (24 skills inside `webcraft-agent`)**
    - Engineering lifecycle (`jsmastery-pro/skills`, 9): `scope`, `audit`, `architect`, `develop`, `check`, `test`, `document`, `sync`, `debug`
    - Web quality & Lighthouse 13+ (`addyosmani/web-quality-skills`, 6): `web-quality-audit`, `core-web-vitals`, `performance`, `accessibility`, `seo`, `best-practices`
    - Backend systems engineering (`codewithowais/senior-backend-dev`, 1): `senior-backend-dev`
@@ -14,6 +14,7 @@ When `webcraft-agent` starts a task, `skill-router` resolves skills with strict 
    - Human copy defense (2): `stop-slop`, `no-ai-slop`
    - Asset provenance (1): `remove-ai-watermarks`
    - Workspace design (`RinDig/icm-architect`, 1): `icm-architect`
+   - Visual continuity (1): [`design-continuity`](../skills/design-continuity/SKILL.md)
    - Meta-routing (1): `skill-router`
 2. **Tier 2: Local Domain Specialists (scanned on demand)**
    - Discovered from project-local (`.agents/skills/`, `.claude/skills/`, `.gemini/skills/`, `.cursor/skills/`) and global (`~/.agents/skills/`, `~/.claude/skills/`, `~/.gemini/config/skills/`, `~/.gemini/config/plugins/*/skills/`).
@@ -51,6 +52,10 @@ For example, `@webcraft-agent propose an ICM workspace for reviewing client brie
   - `nano-banana-parallax` builds 4K multi-plane scroll-driven storytelling sites (`sharp` RGBA compositing + Playwright pixel-contrast QA).
   - `nano-banana-live2d` turns a character prompt or image into a zero-dependency interactive WebGL avatar (`dist/index.html`) with mouse tracking, blinking, lip movement, hair physics, and 7 expressions.
   - **Zero-key default & first-use setup**: By default in Antigravity, `webcraft-agent` uses the built-in `image-generator` subagent (zero external API key needed) paired with automatic flat-backdrop chroma keying (`clean-rgba --key-bg auto`) and Live2D layer manifest/uncrop helpers (`manifest` / `uncrop`). If `EVOLINK_API_KEY` (or EvoLink MCP) is explicitly configured, the scripts can also call EvoLink directly. On first use, run `npm install` inside the skill's `scripts/` folder (`sharp` + `playwright`). Any generated AI image layers pass through `remove-ai-watermarks` before final packaging.
+
+## Visual continuity for existing UI and related screens
+
+Load [`design-continuity`](../skills/design-continuity/SKILL.md) before extending an existing design or making multiple related screens. Pin the approved reference, reuse the shared shell and tokens, and review same-size renders together. The optional receipt checker detects differences in recorded observations; it does not inspect screenshots or replace visual review.
 
 ## Why `stop-slop` and `no-ai-slop` Work Best Together
 
