@@ -43,7 +43,7 @@ Never invent undocumented project structure; read existing code, tests, `AGENTS.
 ### Gate A — Human Copy Pipeline (`stop-slop` -> `no-ai-slop`)
 Apply ONLY to human-facing text (UI copy, headlines, microcopy, empty states, error messages, tooltips, onboarding, emails, `README.md`, changelogs, PR prose). Never alter code identifiers, API payloads, JSON keys, or syntax.
 1. **Drafting Guardrails (`stop-slop`)**: Eliminate filler openers, AI clichés, passive/inanimate agency, and em-dash crutches; score prose across Directness, Rhythm, Trust, Authenticity, and Density (`>= 35/50`).
-2. **Editorial Audit (`no-ai-slop`)**: Perform a minimum-effective voice-preserving pass so copy stays concrete, sharp, and human.
+2. **Editorial Audit (`no-ai-slop`)**: Perform a minimum-effective voice-preserving pass so copy stays concrete, sharp, and human. For visible UI, run the router's [screen-label check](../skills/skill-router/SKILL.md#screen-label-check) before marking this gate passed.
 
 ### Gate B — AI Provenance & Watermark Gate (`remove-ai-watermarks`)
 Run whenever generating, downloading, or bundling user-owned AI images, icons, audio, video, or generated text/HTML files:
