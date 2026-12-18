@@ -43,6 +43,8 @@ Any Agent Skills client, macOS/Linux/Windows. Detection snippets (`find`, `cat |
 
 ## Step 0: Where the design comes from (one decision, made once)
 
+When extending an existing visual system, revising a screen, or making multiple related screens, load [design-continuity](../design-continuity/SKILL.md) before composing. Verify all affected surfaces side by side before delivery; a token checklist alone is not visual evidence.
+
 Check the governing spec first (`/develop` read it in Step 2). The design source is the engineer's choice, so follow what the spec recorded, never ask again, and never default to Figma just because an MCP is connected.
 
 Route on what the spec recorded, using the *Design source* table above:

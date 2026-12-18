@@ -35,6 +35,7 @@ def validate_package(staged):
         ".codex-plugin/plugin.json", "adapters/codex/skills/webcraft-agent/SKILL.md",
         "agents/webcraft-agent.md", "skills/skill-router/SKILL.md", "skills/icm-architect/SKILL.md",
         "skills/icm-architect/LICENSE", "LICENSE", "THIRD_PARTY_LICENSES.md", "UPSTREAM_LOCK.json",
+        "skills/design-continuity/SKILL.md", "skills/design-continuity/scripts/check_receipt.py",
     ]
     for folder, names in ICM_RESOURCES.items():
         required.extend(f"skills/icm-architect/{folder}/{name}" for name in names)
