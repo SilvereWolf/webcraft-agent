@@ -168,6 +168,14 @@ Load [design-continuity](../design-continuity/SKILL.md) before creating the firs
 - **Stage 1 (`stop-slop`)**: Apply banned-phrase avoidance, active-voice rules, concrete specificity, and the 5-dimension scorecard (`>= 35/50` required) while drafting copy and docs.
 - **Stage 2 (`no-ai-slop`)**: Run a minimum-effective voice-preserving audit/rewrite across all human-facing UI text and docs before shipping.
 
+#### Screen-label check
+
+Read the rendered navigation, headings, eyebrows (small labels above headings), tabs, and footers together. Could someone name the page or action aloud without reciting the site's internal categories? In a gallery already branded in the header, turn `Gallery // Calendar / Events` into `Upcoming events`. If an eyebrow only repeats the heading, remove it. Use spacing and type to show hierarchy; replacing every slash with a dot or a numbered prefix is the same problem.
+
+Keep punctuation that carries meaning: real navigable breadcrumbs, URLs, paths, units, market pairs such as `EUR/USD`, and exact source references or quoted titles. Never run a global replacement. As an optional shortlist, pipe **visible labels only**, one per line, to `python3 <skill-router-root>/scripts/review_labels.py`. It echoes lines with standalone slash tokens, not errors or rewrites; it cannot tell a breadcrumb from decoration, or catch wordy labels without a slash.
+
+Check wide and compact views. In the copy-gate receipt, name the surface and one rewrite, or explain why a marked separator stayed. If the screen wasn't rendered, report a copy-only review.
+
 ### Gate B — AI Asset Provenance Gate (`remove-ai-watermarks`)
 - **Scope**: Run whenever generating, downloading, or bundling **user-owned AI images, icons, audio, video, or generated text/HTML files**.
 - **Protocol**:
