@@ -52,6 +52,9 @@ Run whenever generating, downloading, or bundling user-owned AI images, icons, a
 2. Run `remove-ai-watermarks identify` before cleaning, then strip detected visible marks, C2PA/EXIF/XMP metadata, or text/audio provenance to a verified `-o` output path.
 3. **Lawful-Use Boundary**: NEVER touch stock-agency, marketplace, or third-party paid-asset watermarks. On macOS without NVIDIA CUDA, never run invisible image regeneration (`invisible`); clearly report CUDA requirements if requested.
 
+### Gate C — Verify the approved behavior slice
+For behavior changes, freeze the criterion IDs and approved spec digest at scope. Before handoff, follow `~/.claude/skills/design-continuity/acceptance.md` and run the `scripts/check_slice.py` from that skill directory against the exact candidate. Keep browser and brand review separate.
+
 ## 4. Required Completion Output
 
 Return a concise, evidence-backed summary with these sections:

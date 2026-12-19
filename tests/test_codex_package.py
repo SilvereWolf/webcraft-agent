@@ -40,6 +40,10 @@ class CodexPackageTests(unittest.TestCase):
             self.assertIn(canonical, targets)
             self.assertTrue(canonical.is_file())
 
+    def test_scope_and_review_entrypoints_route_to_acceptance(self):
+        for entry in ("agents/webcraft-agent.md", "rules/AGENTS.md", "adapters/claude-code/webcraft-agent.md"):
+            self.assertIn("design-continuity/acceptance.md", (ROOT / entry).read_text())
+
     def test_build_stages_only_runtime_files_and_removes_stale_outputs(self):
         builder = runpy.run_path(str(ROOT / "scripts/build-codex-plugin.py"))
         build = builder["build"]
@@ -51,6 +55,7 @@ class CodexPackageTests(unittest.TestCase):
                 "agents/webcraft-agent.md", "skills/example/SKILL.md", "skills/example/scripts/run.py",
                 "skills/icm-architect/SKILL.md", "skills/icm-architect/LICENSE", "skills/skill-router/SKILL.md",
                 "skills/design-continuity/SKILL.md", "skills/design-continuity/scripts/check_receipt.py",
+                "skills/design-continuity/acceptance.md", "skills/design-continuity/scripts/check_slice.py",
                 "skills/design-continuity/scripts/check_brand_gate.py", "skills/design-continuity/scripts/check_screen_set.py",
                 "skills/example/.env.example", "LICENSE", "THIRD_PARTY_LICENSES.md", "UPSTREAM_LOCK.json",
             }
@@ -77,6 +82,7 @@ class CodexPackageTests(unittest.TestCase):
                 "skills/icm-architect/references/forms.md", "skills/icm-architect/scripts/links.py",
                 "skills/example/SKILL.md", "skills/design-continuity/SKILL.md",
                 "skills/design-continuity/scripts/check_receipt.py",
+                "skills/design-continuity/acceptance.md", "skills/design-continuity/scripts/check_slice.py",
                 "skills/design-continuity/scripts/check_brand_gate.py", "skills/design-continuity/scripts/check_screen_set.py",
             ):
                 with self.subTest(missing=name):
