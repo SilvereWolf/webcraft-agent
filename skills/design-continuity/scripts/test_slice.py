@@ -85,7 +85,23 @@ class SliceGate(unittest.TestCase):
         self.spec["decision"]["adr"]="decisions/0001-choice.md"
         (self.base/"decisions").mkdir()
         (self.base/"decisions/0001-choice.md").write_text("# Keep the existing identity\nUse the existing installation rather than forking it.")
+        self.assertEqual(self.run_gate(), 1)
+        self.spec["decision"]["adr_sha256"]=hashlib.sha256((self.base/"decisions/0001-choice.md").read_bytes()).hexdigest()
         self.assertEqual(self.run_gate(), 0)
+        (self.base/"decisions/0001-choice.md").write_text("# Changed after approval")
+        self.assertEqual(self.run_gate(), 1)
+
+    def test_existing_optional_adr_must_also_be_pinned(self):
+        (self.base/"existing.md").write_text("# Prior choice")
+        self.spec["decision"]["adr"]="existing.md"
+        self.assertEqual(self.run_gate(), 1)
+        self.spec["decision"]["adr_sha256"]=hashlib.sha256(b"# Prior choice").hexdigest()
+        self.assertEqual(self.run_gate(), 0)
+
+    def test_stray_adr_digest_without_reference_rejected(self):
+        self.spec["decision"]["adr_sha256"]="a"*64
+        self.assertEqual(self.run_gate(), 1)
+
     def test_ordinary_change_needs_no_new_adr(self):
         self.spec["decision"].update(costly_to_reverse=True,real_tradeoff=True)
         self.assertEqual(self.run_gate(), 0)

@@ -60,9 +60,10 @@ def check(spec, receipt, root, revision):
     flags = ("costly_to_reverse","surprising","real_tradeoff")
     require(isinstance(d,dict) and all(isinstance(d.get(f),bool) for f in flags) and named(d.get("reason")),
             "record the architecture decision triage and why")
-    if all(d[f] for f in flags) or "adr" in d:
+    if all(d[f] for f in flags) or "adr" in d or "adr_sha256" in d:
         adr = artifact(root, d.get("adr"))
         require(adr.suffix.lower() == ".md", "reference a Markdown decision record")
+        require(d.get("adr_sha256") == digest(adr), "ADR missing digest or changed since approval")
     actual = indexed(receipt.get("results"))
     planned = indexed(spec.get("criteria"))
     require(planned.keys()==actual.keys(), "result IDs differ from approved scope")

@@ -2,13 +2,15 @@
 
 Before changing behavior, split the approved spec into a small user-visible slice. Assign stable IDs to observable criteria. Keep the approved input independent of the implementation: store its SHA-256 with the approval. Do not copy the candidate’s receipt back into the plan or replace failed checks with an easier test.
 
+Keep proportion: typo-only, routine copy and formatting edits need the normal review, not a feature spec or new ADR. For a small behavior fix, a single criterion and a regression log suffice.
+
 The slice can be as short as:
 
 ```json
 {"slice":"continue-practice","goal":"Resume the selected section.","non_goals":["Cloud sync"],"approval":"project decision 7","criteria":[{"id":"AC-1","expect":"After reopening, the selected section plays.","method":"interaction-test"}],"decision":{"costly_to_reverse":false,"surprising":false,"real_tradeoff":false,"reason":"Uses the current storage model."}}
 ```
 
-Record an Architecture Decision Record (ADR) only for a choice that is **costly to reverse, surprising later, and involved a real trade-off**. Record why, the chosen option and the meaningful alternative; link the existing decision instead of writing a duplicate. If all three apply, set `decision.adr` to a nonempty local artifact path inside the evidence root. Otherwise the short reason is sufficient. Maintain the project’s existing ADR naming and supersession policy.
+Record an Architecture Decision Record (ADR) only for a choice that is **costly to reverse, surprising later, and involved a real trade-off**. Record why, the chosen option and the meaningful alternative; link the existing decision instead of writing a duplicate. If all three apply, set `decision.adr` to a nonempty local artifact path inside the evidence root. Pin its bytes with `decision.adr_sha256` in the approved spec. An optional reference to an existing ADR must be pinned in exactly the same way. Otherwise the short reason is sufficient. Maintain the project’s existing ADR naming and supersession policy.
 
 Test on the intended surface and exact candidate. Keep one result for every approved criterion; a failed, blocked or unrun one is not done. Include the observed steps/result in the artifact, not just a sketch or test name:
 
