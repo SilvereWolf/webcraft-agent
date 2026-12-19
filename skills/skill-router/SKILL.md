@@ -114,14 +114,18 @@ Score the user's request against Tier 1 + Tier 2 `name`, `description`, and `tri
 | Archetype / Request Signal | JSMastery Depth | Primary Skill Chain | Tier 2 Specialists (If Relevant) |
 | --- | --- | --- | --- |
 | **ICM workspace, context map, or repeatable file-based process** | **Workspace** | `icm-architect` | — |
-| **Quick Website / Landing Page / Portfolio / Prototype** | **Alpha** | `scope` (greenfield) -> `architect` (if undecided) -> `develop` -> `web-quality-audit` (`seo`, `accessibility`, `core-web-vitals`) -> `check verify` | `modern-web-guidance`, `browser` |
+| **Quick Website / Landing Page / Portfolio / Prototype** | **Alpha** | `scope` (greenfield) -> `architect` (if undecided) -> `design-continuity` (screen-first) -> `develop` -> `web-quality-audit` (`seo`, `accessibility`, `core-web-vitals`) -> `check verify` | `modern-web-guidance`, `browser` |
 | **Interactive 2.5D Parallax / Live2D Web Experience** | **Alpha (or Beta in larger app)** | `scope` (scene/character plan) -> `nano-banana-parallax` OR `nano-banana-live2d` (built-in `image-generator` subagent by default with zero API key, or `EVOLINK_API_KEY` if set; `npm install` in skill `scripts/`) -> `web-quality-audit` (`performance`, `accessibility`, `core-web-vitals`) -> `check verify` | `image-generator`, `browser`, `web-perf`, `modern-web-guidance` |
-| **Dashboard / SaaS / Full-Stack Web App** | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` (APIs/DB/ADRs) -> `develop` -> `web-quality-audit` (`best-practices`, `performance`, `accessibility`) -> `check verify` -> `test` -> `check review` -> `document` -> `sync` | `cloudflare`, `durable-objects`, `web-perf`, `supabase` |
+| **Dashboard / SaaS / Full-Stack Web App** | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` (APIs/DB/ADRs) -> `design-continuity` (screen-first) -> `develop` -> `web-quality-audit` (`best-practices`, `performance`, `accessibility`) -> `check verify` -> `test` -> `check review` -> `document` -> `sync` | `cloudflare`, `durable-objects`, `web-perf`, `supabase` |
 | **Backend / Live Service / API / DB Engineering** | **Beta / GA** | `scope` + `audit` -> `architect` + `senior-backend-dev` -> `develop` -> `check verify` -> `test` -> `check review` (+ `senior-backend-dev` review) -> `document` -> `sync` | `cloudflare`, `durable-objects`, `supabase` |
 | **Existing Website URL Audit, Testing, Evidence & Upgrade** | **Beta / GA** | `audit` -> `web-quality-audit` (`core-web-vitals`, `performance`, `accessibility`, `seo`, `best-practices`) + live `browser`/`web-perf` recording -> `scope` -> `architect` (+ `senior-backend-dev` for backend/API fixes) -> `develop` -> `test` -> `check verify` -> `check review` -> `sync` | `browser` subagent (screenshots + live interaction), `web-perf` (CWV traces) |
 | **Bug / Regression / Failing Test** | **Targeted** | `debug` (+ `senior-backend-dev` for backend/DB/API issues or `performance`/`core-web-vitals`/`accessibility` for frontend quality defects) -> `test` -> `check verify` | `browser`, `web-perf` |
 | **Copy Audit / Rewrite Only** | **Gate-Only** | `stop-slop` -> `no-ai-slop` | — |
 | **Asset Watermark Audit / Clean Only** | **Gate-Only** | `remove-ai-watermarks` | — |
+
+### Screen-first routing
+
+For new or redesigned visual flows, use the screen-first gate before behavior wiring: reconcile the independent approved flow inventory, render and navigate every affected screen and state with fixtures, and review them together. Then wire real behavior and review fresh captures from the exact final build. Nonvisual work and small fixes without flow changes keep their existing scope. Follow [Design Continuity](../design-continuity/SKILL.md#render-the-whole-affected-flow-before-wiring-it). This precedes real integration even in the shortest or design-only route. A prototype-only handoff stops with a prototype review; do not claim a final integrated build.
 
 ### Workspace selection
 
