@@ -159,9 +159,9 @@ When the user supplies an existing live URL or deployed site alongside requests 
 
 No website, dashboard, live service, or application build is complete until all applicable quality gates pass:
 
-### Visual continuity (existing UI changes and multi-screen designs)
+### Project brand and visual continuity (every user-facing UI)
 
-Load [design-continuity](../design-continuity/SKILL.md) before creating the first screen or generated image. Retain the same product reference and shared visual system, document deliberate variants, and review same-size renders together. This also applies to a design-only handoff. Skip when there is no UI; missing render evidence is not a pass.
+Load [design-continuity](../design-continuity/SKILL.md) for all user-facing UI, including a one-screen prototype or design-only handoff. Run its brand preflight before drawing and its handoff check after inspecting the exact candidate. Keep one approved project reference and shared visual system. Record the preflight and handoff outcomes in the routing receipt; a missing approval, wrong brand, or missing rendered evidence blocks a branded deliverable. Skip only when there is no user-facing UI.
 
 ### Gate A — Two-Stage Human Copy Pipeline (`stop-slop` -> `no-ai-slop`)
 - **Scope**: STRICTLY human-facing text (hero/marketing copy, headings, CTA labels, empty states, error/validation messages, onboarding text, tooltips, emails, `README.md`, release notes, PR prose). **NEVER** mutate code identifiers, API keys, JSON schemas, CSS tokens, or syntax.

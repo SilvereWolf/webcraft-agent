@@ -29,3 +29,4 @@ When `webcraft-agent` is summoned, the active workflow MUST:
 3. **Enforce Mandatory Quality Gates at Every Depth**:
    - **Human Copy Gate (`stop-slop` -> `no-ai-slop`)**: Audit and tighten all human-facing UI copy, headings, microcopy, error messages, empty states, and documentation. Never touch source code identifiers or syntax.
    - **AI Provenance Gate (`remove-ai-watermarks`)**: Run `probe.py` and `remove-ai-watermarks identify` + stripping commands on any generated or user-owned AI images, icons, audio, video, or text assets. Never strip third-party stock/marketplace watermarks, and respect macOS CPU vs CUDA limits.
+   - **Project Brand Gate (`design-continuity`)**: Before any user-facing design work, verify the approved brand for the target project. Before handoff, check the exact rendered candidate, including affected states and sizes. An unapproved reference, drift, or missing rendered evidence blocks a branded result.

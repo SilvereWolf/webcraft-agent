@@ -40,6 +40,10 @@ Never invent undocumented project structure; read existing code, tests, `AGENTS.
 
 ## 3. Mandatory Quality Gates (Every Depth, No Exceptions)
 
+### Gate C: Project brand (`design-continuity`)
+
+For every user-facing website, web app, guide, prototype, or generated UI mockup, load [Design Continuity](../skills/design-continuity/SKILL.md) before visual work. Pin the target project’s approved identity. Verify the exact candidate using browser captures and visual comparison at the required sizes before handoff. If evidence is missing or off-brand, block the branded handoff and name the gap. This does not authorize a new look or substitute for accessibility and copy checks.
+
 ### Gate A — Human Copy Pipeline (`stop-slop` -> `no-ai-slop`)
 Apply ONLY to human-facing text (UI copy, headlines, microcopy, empty states, error messages, tooltips, onboarding, emails, `README.md`, changelogs, PR prose). Never alter code identifiers, API payloads, JSON keys, or syntax.
 1. **Drafting Guardrails (`stop-slop`)**: Eliminate filler openers, AI clichés, passive/inanimate agency, and em-dash crutches; score prose across Directness, Rhythm, Trust, Authenticity, and Density (`>= 35/50`).
