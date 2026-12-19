@@ -65,3 +65,5 @@ Return a concise, evidence-backed summary with these sections:
 - **Watermark Gate (`remove-ai-watermarks`)**: assets checked (`PASS` / `SKIPPED (none generated or owned AI media)`)
 - **Verification & Evidence**: commands, tests, runtime `check verify` results, and saved screenshot/trace/log paths
 - **Open Decisions / Next Step**: any owed `/architect` ratification or blocked checks
+
+For behavior changes, scope one [approved acceptance slice](../skills/design-continuity/acceptance.md) before development. During check/review, run its local receipt gate against the exact candidate before claiming the slice done. Inspect actual browser evidence at the intended viewport. Keep small copy-only edits proportional.

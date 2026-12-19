@@ -51,6 +51,7 @@ class CodexPackageTests(unittest.TestCase):
                 "agents/webcraft-agent.md", "skills/example/SKILL.md", "skills/example/scripts/run.py",
                 "skills/icm-architect/SKILL.md", "skills/icm-architect/LICENSE", "skills/skill-router/SKILL.md",
                 "skills/design-continuity/SKILL.md", "skills/design-continuity/scripts/check_receipt.py",
+                "skills/design-continuity/acceptance.md", "skills/design-continuity/scripts/check_slice.py",
                 "skills/design-continuity/scripts/check_brand_gate.py", "skills/design-continuity/scripts/check_screen_set.py",
                 "skills/example/.env.example", "LICENSE", "THIRD_PARTY_LICENSES.md", "UPSTREAM_LOCK.json",
             }
@@ -77,6 +78,7 @@ class CodexPackageTests(unittest.TestCase):
                 "skills/icm-architect/references/forms.md", "skills/icm-architect/scripts/links.py",
                 "skills/example/SKILL.md", "skills/design-continuity/SKILL.md",
                 "skills/design-continuity/scripts/check_receipt.py",
+                "skills/design-continuity/acceptance.md", "skills/design-continuity/scripts/check_slice.py",
                 "skills/design-continuity/scripts/check_brand_gate.py", "skills/design-continuity/scripts/check_screen_set.py",
             ):
                 with self.subTest(missing=name):

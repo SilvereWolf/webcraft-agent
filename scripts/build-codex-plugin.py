@@ -36,6 +36,7 @@ def validate_package(staged):
         "agents/webcraft-agent.md", "skills/skill-router/SKILL.md", "skills/icm-architect/SKILL.md",
         "skills/icm-architect/LICENSE", "LICENSE", "THIRD_PARTY_LICENSES.md", "UPSTREAM_LOCK.json",
         "skills/design-continuity/SKILL.md", "skills/design-continuity/scripts/check_receipt.py",
+        "skills/design-continuity/acceptance.md", "skills/design-continuity/scripts/check_slice.py",
         "skills/design-continuity/scripts/check_brand_gate.py", "skills/design-continuity/scripts/check_screen_set.py",
     ]
     for folder, names in ICM_RESOURCES.items():
