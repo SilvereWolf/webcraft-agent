@@ -40,6 +40,10 @@ class CodexPackageTests(unittest.TestCase):
             self.assertIn(canonical, targets)
             self.assertTrue(canonical.is_file())
 
+    def test_scope_and_review_entrypoints_route_to_acceptance(self):
+        for entry in ("agents/webcraft-agent.md", "rules/AGENTS.md", "adapters/claude-code/webcraft-agent.md"):
+            self.assertIn("design-continuity/acceptance.md", (ROOT / entry).read_text())
+
     def test_build_stages_only_runtime_files_and_removes_stale_outputs(self):
         builder = runpy.run_path(str(ROOT / "scripts/build-codex-plugin.py"))
         build = builder["build"]
