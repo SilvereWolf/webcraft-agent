@@ -4,6 +4,11 @@ allowed-tools: Bash, Read, Grep, Glob, Write, Edit, Agent, AskUserQuestion
 description: "Run /architect when choosing between approaches, designing a feature or page, picking a tech stack, or when /develop says a decision is owed, anytime a load bearing technical decision is unmade. Asks deep questions, recommends an answer, and writes a build spec to docs/specs/. Owns all spec files."
 ---
 
+## Mandatory human review
+
+Include an evidence log in every spec, even assumed specs. Present linked evidence and wait for explicit human approval before advancing scope, paid work, creative acceptance, staging and production as applicable. Record reviewer, UTC time, decision and revision. Missing or changed evidence blocks promotion. Always use isolated staging first. Before any production push, merge that deploys, publication or rollback, show the staging URL, smoke results, captures, rollback target and exact commit or artifact digest. Require separate human production approval for that destination and revision. Tests, prior approvals and automation cannot grant it. This overrides any automatic progression below.
+
+
 ## Output style (plain words, no dashes, no hyphens)
 
 <!-- OUTPUT-STYLE:START -->

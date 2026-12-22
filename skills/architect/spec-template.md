@@ -153,6 +153,19 @@ Do not repeat the pros/cons list, explain the reasoning. 1 to 3 paragraphs.>
 2. <Build task>, satisfies **AC-2**, **AC-3**
 N. <Build task>, satisfies **AC-N**
 
+
+## Evidence and human approval
+
+| Gate | Evidence link and revision | Human reviewer, UTC time and decision |
+| --- | --- | --- |
+| Scope | Criteria and design | Pending |
+| Paid work if applicable | Quote, cap and attempts | Pending |
+| Creative if applicable | Source and poster | Pending |
+| Staging | Diff and test results | Pending |
+| Production | Staging URL, captures, smoke checks, exact SHA or digest and rollback target | Pending |
+
+Present evidence and wait for explicit human approval before advancing each applicable gate. Record reasons for inapplicable optional gates. Changed evidence requires fresh review. Production always requires separate human approval.
+
 ## Consequences
 
 <!-- BUILD SPEC (the WHAT, /develop reads this: the constraints the build must honor) -->
@@ -252,7 +265,7 @@ The spec's status mirrors its feature's build lifecycle (scope: planned→`Propo
 **Umbrella child specs carry no lifecycle status.** In an umbrella directory (`NNNN-<x>/`), only the `index.md` has a `**Status**:` line, it mirrors the feature. The **child specs are spec content**, so **omit the `**Status**:` line on children** (they're governed by the umbrella). `/develop` and `/sync` advance the umbrella `index.md`'s status only, never a child's.
 
 **A directory spec splits build spec from reasoning.** A directory spec (`NNNN-<x>/`) always contains exactly two core files, plus optional extras:
-- **`index.md`**: the build spec `/develop` reads: `## Summary`, `## Requirements`, `## Decision`, the design/spec section, `## Build plan`, `## Consequences`, `## Follow-up`, and a one line `## Rationale` pointer to `rationale.md`. For an umbrella, `index.md` also opens with a **`## Structure`** section listing and linking every child spec (one line each: what it is + which decision it supports) and holds any **cross child contract**.
+- **`index.md`**: the build spec `/develop` reads: `## Summary`, `## Requirements`, `## Decision`, the design/spec section, `## Build plan`, `## Evidence and human approval`, `## Consequences`, `## Follow-up`, and a one line `## Rationale` pointer to `rationale.md`. For an umbrella, `index.md` also opens with a **`## Structure`** section listing and linking every child spec (one line each: what it is + which decision it supports) and holds any **cross child contract**.
 - **`rationale.md`**: everything in the decision record that `/develop` does not need: `## Context`, `## Options considered`, `## Rationale`, the `## References` section, and any supporting evidence (inventories, audits, a landscape scan). There is no separate `research/` folder; bulky evidence goes here, under its own subheading. This is read by humans and by `/architect` on update or supersede, never during a build.
 - Optional: **`verify.md`** (verify steps), and **child specs** `NNNN-<child>.md` for an umbrella (each sufficient on its own to build from, each with a short inline rationale rather than its own `rationale.md`; promote a child to its own directory only if it grows heavy).
 

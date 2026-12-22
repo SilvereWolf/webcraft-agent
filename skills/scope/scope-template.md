@@ -1,5 +1,18 @@
 Reference shapes for writing the scope and the completion report. Rules live in `SKILL.md`.
 
+
+## Evidence and human approval
+
+| Gate | Evidence link and revision | Human reviewer, UTC time and decision |
+| --- | --- | --- |
+| Scope | Criteria and design | Pending |
+| Paid work if applicable | Quote, cap and attempts | Pending |
+| Creative if applicable | Source and poster | Pending |
+| Staging | Diff and test results | Pending |
+| Production | Staging URL, captures, smoke checks, exact SHA or digest and rollback target | Pending |
+
+Present evidence and wait for explicit human approval before advancing each applicable gate. Record reasons for inapplicable optional gates. Changed evidence requires fresh review. Production always requires separate human approval.
+
 ## What keeps it readable (the format rules)
 
 - **Two parts:** a slim **At a glance** table for a quick scan, then **the plan** as clean feature sections grouped by phase. Build order is just the section order. There is no separate "build order" list to keep in sync.

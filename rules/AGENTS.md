@@ -1,5 +1,10 @@
 # WebCraft Agent Auto-Summon Rule
 
+## Mandatory human review
+
+Include an evidence log in every spec, even assumed specs. Present linked evidence and wait for explicit human approval before advancing scope, paid work, creative acceptance, staging and production as applicable. Record reviewer, UTC time, decision and revision. Missing or changed evidence blocks promotion. Always use isolated staging first. Before any production push, merge that deploys, publication or rollback, show the staging URL, smoke results, captures, rollback target and exact commit or artifact digest. Require separate human production approval for that destination and revision. Tests, prior approvals and automation cannot grant it. This overrides any automatic progression below.
+
+
 ## When to Summon `webcraft-agent`
 
 Automatically summon `webcraft-agent` (via `invoke_subagent` with `TypeName: "webcraft-agent"`, or execute the full `webcraft-agent` + `skill-router` workflow inline when the task requires interactive browser/user steps or direct main-thread edits) whenever the user asks to:

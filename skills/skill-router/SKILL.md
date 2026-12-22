@@ -22,6 +22,11 @@ triggers:
   - live2d avatar
 ---
 
+## Mandatory human review
+
+Include an evidence log in every spec, even assumed specs. Present linked evidence and wait for explicit human approval before advancing scope, paid work, creative acceptance, staging and production as applicable. Record reviewer, UTC time, decision and revision. Missing or changed evidence blocks promotion. Always use isolated staging first. Before any production push, merge that deploys, publication or rollback, show the staging URL, smoke results, captures, rollback target and exact commit or artifact digest. Require separate human production approval for that destination and revision. Tests, prior approvals and automation cannot grant it. This overrides any automatic progression below.
+
+
 # Skill Router — Autonomous Execution Lifecycle
 
 **CRITICAL: This is a meta-skill. It does not implement features itself; it selects, sequences, and verifies the right skills for the task.**
