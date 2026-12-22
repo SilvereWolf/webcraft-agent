@@ -1,5 +1,7 @@
 # WebCraft Agent (`webcraft-agent`)
 
+[Review the human approval and staging workflow](docs/approval-workflow.md)
+
 <p align="center">
   <img src="assets/logo.svg" alt="WebCraft Agent logo" width="128" height="128" />
 </p>

@@ -4,6 +4,11 @@ allowed-tools: Bash, Read, Grep, Glob, Write, Edit, Agent, AskUserQuestion
 description: "Run /develop to build a feature, UI or backend, from an approved design, a page, component, API, service, or data slice. If something load bearing is undecided and no spec records it, it stops and routes you to /architect; otherwise it reads the spec plus AGENTS.md, builds, and advances the scope."
 ---
 
+## Mandatory human review
+
+Include an evidence log in every spec, even assumed specs. Present linked evidence and wait for explicit human approval before advancing scope, paid work, creative acceptance, staging and production as applicable. Record reviewer, UTC time, decision and revision. Missing or changed evidence blocks promotion. Always use isolated staging first. Before any production push, merge that deploys, publication or rollback, show the staging URL, smoke results, captures, rollback target and exact commit or artifact digest. Require separate human production approval for that destination and revision. Tests, prior approvals and automation cannot grant it. This overrides any automatic progression below.
+
+
 ## Output style (plain words, no dashes, no hyphens)
 
 <!-- OUTPUT-STYLE:START -->
@@ -97,6 +102,19 @@ On `Build now, record it as an assumed spec`, write a minimal `Assumed` spec **b
 # NNNN · <feature>
 
 **Status**: Assumed
+
+## Evidence and human approval
+
+| Gate | Evidence link and revision | Human reviewer, UTC time and decision |
+| --- | --- | --- |
+| Scope | Criteria and design | Pending |
+| Paid work if applicable | Quote, cap and attempts | Pending |
+| Creative if applicable | Source and poster | Pending |
+| Staging | Diff and test results | Pending |
+| Production | Staging URL, captures, smoke checks, exact SHA or digest and rollback target | Pending |
+
+Present evidence and wait for explicit human approval before advancing each applicable gate. Record reasons for inapplicable optional gates. Changed evidence requires fresh review. Production always requires separate human approval.
+
 **Date**: <today>
 **Authorized by**: <engineer>, during /develop
 

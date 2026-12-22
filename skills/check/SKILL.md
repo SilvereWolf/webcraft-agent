@@ -5,6 +5,11 @@ argument-hint: [verify | review]
 description: "Confirm a change before merge. `/check verify` drives the real app to prove behavior against the spec (every acceptance criterion met, every surface built). `/check review` runs a senior code review on a fresh model, one that did not write the code. Verify after /develop, review before a PR. Writes to docs/reviews/, never edits code."
 ---
 
+## Mandatory human review
+
+Include an evidence log in every spec, even assumed specs. Present linked evidence and wait for explicit human approval before advancing scope, paid work, creative acceptance, staging and production as applicable. Record reviewer, UTC time, decision and revision. Missing or changed evidence blocks promotion. Always use isolated staging first. Before any production push, merge that deploys, publication or rollback, show the staging URL, smoke results, captures, rollback target and exact commit or artifact digest. Require separate human production approval for that destination and revision. Tests, prior approvals and automation cannot grant it. This overrides any automatic progression below.
+
+
 ## Output style (plain words, no dashes, no hyphens)
 
 <!-- OUTPUT-STYLE:START -->

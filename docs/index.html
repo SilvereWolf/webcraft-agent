@@ -525,6 +525,60 @@ const headingEvents = [
   {"kind": "pass", "name": "test", "text": "Unchanged heading assertion passed, 1 of 1", "second": 69.8}
 ];
 const recordings = {
+  hero: {
+  "title": "Hero video \u00b7 Generation blocked",
+  "description": "Offline review of a real rejected hero submission. The 22.5-credit quote was approved once. No video job was found. The final pass confirms the hold only. No footage or production release.",
+  "events": [
+    {
+      "kind": "load",
+      "name": "skill-router",
+      "text": "Route offline submission review",
+      "second": 12.0
+    },
+    {
+      "kind": "pass",
+      "name": "skill-router",
+      "text": "Selected offline video review and motion handoff",
+      "second": 21.1
+    },
+    {
+      "kind": "load",
+      "name": "higgsfield-video",
+      "text": "Verify quote approval and submission evidence",
+      "second": 23.7
+    },
+    {
+      "kind": "pass",
+      "name": "higgsfield-video",
+      "text": "Quote matches one approved attempt at 22.5 credits",
+      "second": 36.1
+    },
+    {
+      "kind": "blocked",
+      "name": "higgsfield-video",
+      "text": "Provider rejected submission with status 3 requiring Pro or Ultimate",
+      "second": 38.4
+    },
+    {
+      "kind": "pass",
+      "name": "higgsfield-video",
+      "text": "Subsequent video list verified empty",
+      "second": 44.9
+    },
+    {
+      "kind": "load",
+      "name": "motion-director",
+      "text": "Revise handoff after plan rejection",
+      "second": 48.5
+    },
+    {
+      "kind": "pass",
+      "name": "motion-director",
+      "text": "Verified hold requires eligible plan fresh quote and renewed approval",
+      "second": 69.1
+    }
+  ]
+},
   motion: {title:"Web video \u00b7 Size and playback",description:"A 30 fps test clip exceeds 400,000 bytes. Watch Webcraft encode desktop and mobile MP4s and retest the same file limits. Browser and creative review are separate.",events:[
     {"kind": "load", "name": "skill-router", "text": "Route local hero clip work", "second": 10.7},
     {"kind": "pass", "name": "skill-router", "text": "Selected local asset workflow", "second": 19.8},
