@@ -46,7 +46,7 @@ TARGET_NOUN_RE = re.compile(
     r"react\s+app|sveltekit|astro|remix|nuxt|vue\s+app|web\s+application|"
     r"application|e-?commerce|storefront|checkout|booking\s+app|crm|cms|"
     r"lighthouse|core\s+web\s+vitals|wcag|seo\s+audit|"
-    r"parallax|scrollytelling|2\.5d|live2d|web\s+avatar|vtuber|nano\s+banana)\b",
+    r"higgsfield|hero\s+video|motion\s+design|video\s+optimization|motion\s+qa|parallax|scrollytelling|2\.5d|live2d|web\s+avatar|vtuber|nano\s+banana)\b",
     re.IGNORECASE,
 )
 

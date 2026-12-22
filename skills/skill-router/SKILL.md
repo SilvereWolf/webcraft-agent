@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: "Autonomous English two-tier meta-router for webcraft-agent. Scans 24 Tier 1 bundled skills (ICM workspace design, JS Mastery workflow, Web Quality & Lighthouse 13+ suite, Senior Backend Dev, Nano Banana 3 2.5D parallax & Live2D visuals, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
+description: "Autonomous English two-tier meta-router for webcraft-agent. Scans 28 Tier 1 bundled skills (ICM workspace design, JS Mastery workflow, Web Quality & Lighthouse 13+ suite, Senior Backend Dev, Nano Banana 3 2.5D parallax & Live2D visuals, cinematic web video and motion QA, stop-slop, no-ai-slop, remove-ai-watermarks) and Tier 2 local specialist skills, selects workflow depth dynamically, composes multi-skill pipelines with [skill-router] audit logs, and enforces mandatory copy and watermark gates."
 triggers:
   - route
   - which skill
@@ -8,6 +8,9 @@ triggers:
   - webcraft
   - build website
   - build dashboard
+  - cinematic web video
+  - higgsfield
+  - motion QA
   - build web app
   - live service
   - audit website
@@ -31,7 +34,7 @@ Adapted from `Liber1917/skill-router` for `webcraft-agent`:
 Every routing decision line **MUST** be prefixed with `[skill-router]` so routing behavior is grep-able across session logs (`grep '\[skill-router\]'`).
 
 ```text
-[skill-router] ENTRY GUARD -> SCAN (24 Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
+[skill-router] ENTRY GUARD -> SCAN (28 Tier 1 + Tier 2) -> MATCH -> AUTONOMOUS LOAD GUARD -> EXECUTE PIPELINE + MANDATORY GATES -> VERIFY -> CONTROL BOUNDARY GUARD
 ```
 
 ---
@@ -54,9 +57,9 @@ Run this before scanning or loading any skill:
 
 Scan skills dynamically rather than guessing from memory. Deduplicate by `name` with **Tier 1 > Project > User Global** precedence:
 
-### Tier 1 — Bundled Core Backbone (Highest Priority, 24 Skills)
+### Tier 1 — Bundled Core Backbone (Highest Priority, 28 Skills)
 
-Scan the 24 bundled `webcraft-agent` skills first. Load the skills selected for this task:
+Scan the 28 bundled `webcraft-agent` skills first. Load the skills selected for this task:
 
 1. **Engineering Lifecycle (`jsmastery-pro/skills`, 9)**:
    - `scope` — feature scope & workflow depth (`docs/scope/`)
@@ -89,7 +92,8 @@ Scan the 24 bundled `webcraft-agent` skills first. Load the skills selected for 
    - `icm-architect` — design a file-based agent workspace or map the stages, contracts, and references of an existing one.
 8. **Visual continuity (1)**:
    - `design-continuity` — use for existing UI changes and related multi-screen sets: pinned reference, shared shell, token/layout checks and side-by-side proof.
-9. **Router (1)**:
+9. **Motion and video (4)** — motion-director, higgsfield-video, video-optimizer, motion-qa.
+10. **Router (1)**:
    - `skill-router` — this routing protocol
 
 ### Tier 2 — Local Domain Specialists (Opportunistic)
@@ -102,7 +106,7 @@ Only pull in Tier 2 skills when the request explicitly requires their specialist
 
 Emit:
 ```text
-[skill-router] Scan: 23 Tier-1 core skills + {N} Tier-2 local skills discovered.
+[skill-router] Scan: 28 Tier-1 core skills + {N} Tier-2 local skills discovered.
 ```
 
 ---
@@ -126,6 +130,13 @@ Score the user's request against Tier 1 + Tier 2 `name`, `description`, and `tri
 ### Screen-first routing
 
 For new or redesigned visual flows, use the screen-first gate before behavior wiring: reconcile the independent approved flow inventory, render and navigate every affected screen and state with fixtures, and review them together. Then wire real behavior and review fresh captures from the exact final build. Nonvisual work and small fixes without flow changes keep their existing scope. Follow [Design Continuity](../design-continuity/SKILL.md#render-the-whole-affected-flow-before-wiring-it). This precedes real integration even in the shortest or design-only route. A prototype-only handoff stops with a prototype review; do not claim a final integrated build.
+
+### Motion and video selection
+
+Route video, cinematic backgrounds, motion design, scroll reveals, looping footage, encoding and playback defects here, including standalone assets.
+For a web feature use scope → design-continuity → motion-director. Use native animation for UI, nano-banana-parallax for interactive depth and nano-banana-live2d for characters. For a cinematic shot use higgsfield-video when generation is needed, then video-optimizer → develop → motion-qa → web-quality-audit → check verify. Direct optimization or QA tasks may enter at their named skill. For an asset-only job omit UI stages.
+
+On failure return composition to motion-director, source defects to higgsfield-video, size or codec to video-optimizer, interaction defects to develop. Re-run the failing check with identical limits. Never retry a paid submission automatically. If remote access is blocked, record it and offer or use an authorized local source. Preserve existing approval, evidence, copy and provenance gates.
 
 ### Workspace selection
 
@@ -205,7 +216,7 @@ Check wide and compact views. In the copy-gate receipt, name the surface and one
 
 ```text
 [skill-router] Entry: build/upgrade intent detected (target: <archetype>, depth: <Alpha|Beta/GA|Debug|Workspace>)
-[skill-router] Scan: 23 Tier-1 core skills + <N> Tier-2 local skills
+[skill-router] Scan: 28 Tier-1 core skills + <N> Tier-2 local skills
 [skill-router] Pipeline: <skill-1> -> <skill-2> -> ... -> [stop-slop + no-ai-slop] -> [remove-ai-watermarks]
 [skill-router] Load (auto): <skill-name> (<score>)
 [skill-router] Gate Copy: stop-slop + no-ai-slop PASS (<files/surfaces audited>)

@@ -25,6 +25,7 @@ ALLOWED_PLUGIN_KEYS = {
 }
 
 EXPECTED_SKILLS = [
+    "motion-director", "higgsfield-video", "video-optimizer", "motion-qa",
     "scope",
     "audit",
     "architect",

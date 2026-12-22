@@ -26,13 +26,15 @@ flowchart TB
         AuditLog["[skill-router] Grep-able Audit Trail"]
     end
 
-    subgraph Tier1["Tier 1: 23 Bundled Core Skills"]
+    subgraph Tier1["Tier 1: 28 Bundled Core Skills"]
         direction TB
         ICM["Workspace design (icm-architect)"]
         JSM["JS Mastery Lifecycle (9: scope, audit, architect, develop, check, test, document, sync, debug)"]
         WQ["Web Quality Suite (6: web-quality-audit, core-web-vitals, performance, accessibility, seo, best-practices)"]
         SBD["Backend Engineering (1: senior-backend-dev APIs, DB schemas, ADRs, reliability)"]
         NB3["Interactive Visuals (2: nano-banana-parallax 4K 2.5D, nano-banana-live2d WebGL avatar)"]
+        Design["Design continuity"]
+        Motion["Motion director → Higgsfield or supplied video → optimizer → motion QA"]
         Gates["Mandatory Exit Gates (stop-slop, no-ai-slop, remove-ai-watermarks)"]
     end
 
@@ -58,6 +60,8 @@ flowchart TB
     SR --> Tier1
     SR -.->|"Opportunistic domain match"| Tier2
     Gates --> CLI
+    SR --> Design --> Motion
+    Motion --> Browser
     NB3 -->|"Default zero-key layer generation"| ImgGen
     NB3 -.->|"Clean generated RGBA layers"| CLI
     NB3 -.->|"Playwright pixel and avatar QA"| Browser
@@ -89,7 +93,7 @@ sequenceDiagram
     else Web / Dashboard / Backend / Visual / URL Intent Detected
         Hook-->>H: systemMessage ("[webcraft-agent] Auto-summon active")
         H->>W: Summon webcraft-agent (via rule + hook)
-        W->>R: Enter ENTRY GUARD -> SCAN (23 Tier-1 + Tier-2)
+        W->>R: Enter ENTRY GUARD -> SCAN (28 Tier-1 + Tier-2)
         R-->>W: [skill-router] Selected Depth + Pipeline Plan
 
         loop Feature / Backend / Visual / Upgrade Loop
@@ -130,7 +134,7 @@ stateDiagram-v2
     PassThrough --> [*]
 
     EntryGuard --> ScanSkills : Website, dashboard, 2.5D/Live2D, backend/API, URL audit, or bug detected
-    ScanSkills --> MatchAndScore : 23 Tier-1 bundled + N Tier-2 local skills indexed
+    ScanSkills --> MatchAndScore : 28 Tier-1 bundled + N Tier-2 local skills indexed
 
     MatchAndScore --> AutoLoadHigh : Confidence >= 0.85 or clear workflow phase
     MatchAndScore --> Disambiguate : Medium conflict or Low < 0.50

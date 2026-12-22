@@ -1,7 +1,7 @@
 {
   "name": "webcraft-agent",
-  "version": "1.3.0",
-  "description": "Plan, build, review, and test web projects with Webcraft, or map recurring work into stages, handoffs, and checks.",
+  "version": "1.4.0",
+  "description": "Motion direction, Higgsfield video, FFmpeg optimization and playback QA. Plan, build, review, and test web projects with Webcraft, or map recurring work into stages, handoffs, and checks.",
   "skills": ["./adapters/codex/skills/", "./skills/"],
   "interface": {
     "displayName": "webcraft-agent",

@@ -1,6 +1,6 @@
 ---
 name: webcraft-agent
-description: Entry point for the webcraft-agent plugin. Use when the user invokes @webcraft-agent or asks Webcraft to plan, build, audit, or test a web project, map a workspace, or design handoffs between workflow stages.
+description: Entry point for the webcraft-agent plugin. Use when the user invokes @webcraft-agent or asks Webcraft to plan, build, audit, or test a web project, create or optimize web video, test motion, map a workspace, or design handoffs between workflow stages.
 ---
 
 # Webcraft for Codex

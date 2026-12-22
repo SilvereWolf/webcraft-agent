@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Webcraft Agent · How the 23 skills connect</title>
+<title>Webcraft Agent · How the 28 skills connect</title>
 <style>
 * { box-sizing:border-box }
 :root { color-scheme:light; --ink:#142944; --muted:#465e75; --blue:#2256be; --teal:#007765; --rust:#b94921; --paper:#f8fafc }
@@ -203,17 +203,17 @@ dialog p { margin:4px 0; font-size:15px; line-height:1.45 }
 <body data-bridge="">
 <main>
 <section id="paper" aria-label="Webcraft Agent flowchart">
-<svg xmlns="http://www.w3.org/2000/svg" id="chart" viewBox="0 0 1160 1574" role="group" aria-labelledby="charttitle chartdesc">
-  <title id="charttitle">How the 23 Webcraft Agent skills connect</title>
+<svg xmlns="http://www.w3.org/2000/svg" id="chart" viewBox="0 0 1160 1950" role="group" aria-labelledby="charttitle chartdesc">
+  <title id="charttitle">How the 28 Webcraft Agent skills connect</title>
   <desc id="chartdesc">The central path is a full-stack build. Teal dashed paths lead to conditional skills. Orange arrows show where work returns. Select a skill to read its triggers, next steps and possible corrections.</desc>
   <defs>
     <marker id="main" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#2256be"/></marker>
     <marker id="side" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#007765"/></marker>
     <marker id="back" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#b94921"/></marker>
   </defs>
-  <rect width="1160" height="1574" fill="#f8fafc"/>
+  <rect width="1160" height="1950" fill="#f8fafc"/>
   <text class="title" x="48" y="46">Webcraft Agent</text>
-  <text class="caption" x="49" y="73">23 bundled skills  ·  Version 1.3.0</text>
+  <text class="caption" x="49" y="73">28 bundled skills  ·  Version 1.4.0</text>
   <g transform="translate(480 49)">
     <path d="M0 0h35" stroke="#2256be" stroke-width="2.5" marker-end="url(#main)"/>
     <text class="legend" x="46" y="5">Build path</text>
@@ -285,7 +285,7 @@ dialog p { margin:4px 0; font-size:15px; line-height:1.45 }
   </div>
   <section id="itinerary" hidden><h2>Playback steps</h2><ol id="sequence"></ol></section>
   <div id="detail" aria-live="polite"></div>
-  <p class="meta">Based on the installed Webcraft Agent 1.3.0 router and bundled skill instructions.</p>
+  <p class="meta">Based on the installed Webcraft Agent 1.4.0 router and bundled skill instructions.</p>
 </aside>
 </main>
 <dialog id="popup" aria-labelledby="popup-title"><div id="small-detail"></div><button id="dismiss" type="button">Close</button></dialog>
@@ -430,6 +430,27 @@ skill("sync","sync",416,1338,328,80,"",["Update project guidance and status"],
   "A completed change affects durable project guidance, the scope record or the status of design decisions.",
   "Reconcile project knowledge with the actual change and flag outdated decisions. Hand off the result with evidence.",
   "Missing repository context can lead to audit. Stale design choices can lead to architect. A new slice starts again at scope.");
+line(byId("notes"),580,1591,"Motion and video","endtitle").style.fill="#183b73";
+skill("continuity","design-continuity",56,1620,300,82,"special",["Pin the visual reference"],
+  "A new page or related screen needs consistent visual treatment.","Record the reference, shared layout and tokens before motion work.","Compare screens and correct visual drift before handoff.",true);
+skill("director","motion-director",430,1620,300,82,"",["Plan shots and motion limits"],
+  "A scene, transition or hero video needs choreography.","Choose code, interactive layers, existing footage or an approved generated shot.","Rework timing and framing if continuity or the loop fails.",true);
+skill("higgs","higgsfield-video",804,1620,300,82,"special",["Estimate and approve a shot"],
+  "A cinematic shot needs a new source.","Check authentication and model cost. Reserve an approved attempt before submission.","Reconcile uncertain jobs and seek approval for a new charge. Use authorized local footage if blocked.",true);
+skill("encode","video-optimizer",804,1784,300,82,"special",["Encode MP4s and a poster"],
+  "Footage needs web delivery.","Encode responsive silent variants and extract a poster.","Adjust compression from the original master, then repeat the same checks.",true);
+skill("motionqa","motion-qa",430,1784,300,82,"",["Check size, cadence and looping"],
+  "The clip or page needs motion verification.","Check file properties, then confirm looping and accessible playback in the browser.","Send size defects to the optimizer, playback bugs to develop and source defects back to shot planning.",true);
+edge("router","continuity","side","M416 134H387V102H12V1660H53",null,0,0,true,"video recording");
+edge("continuity","director","side","M356 1661H427");
+edge("director","higgs","side","M730 1661H801");
+edge("higgs","encode","side","M954 1702V1781","Approved footage",954,1749);
+edge("director","encode","side","M665 1702V1762H835V1781","Local clip",747,1767);
+edge("encode","motionqa","main","M804 1811H733");
+edge("motionqa","encode","back","M730 1845H801");
+edge("motionqa","director","back","M528 1784V1705","Shot issue",528,1749);
+edge("motionqa","develop","side","M430 1824H18V594H440V587","Integrate on page",191,1829);
+note("encode motionqa",580,1906,"RECHECK EACH RENDITION","Keep the original limits when retrying");
 edge("router","icm","side","M416 158H363");
 edge("router","audit","side","M744 158H797");
 edge("router","scope","main","M580 198V241",null,0,0,true,"all full quick service scene character");
@@ -504,6 +525,30 @@ const headingEvents = [
   {"kind": "pass", "name": "test", "text": "Unchanged heading assertion passed, 1 of 1", "second": 69.8}
 ];
 const recordings = {
+  motion: {title:"Web video \u00b7 Size and playback",description:"A 30 fps test clip exceeds 400,000 bytes. Watch Webcraft encode desktop and mobile MP4s and retest the same file limits. Browser and creative review are separate.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route local hero clip work", "second": 10.7},
+    {"kind": "pass", "name": "skill-router", "text": "Selected local asset workflow", "second": 19.8},
+    {"kind": "load", "name": "design-continuity", "text": "Pin the hero poster reference", "second": 22.0},
+    {"kind": "pass", "name": "design-continuity", "text": "Pinned frame zero at 800 by 450", "second": 35.3},
+    {"kind": "load", "name": "motion-director", "text": "Plan silent hero loop and fallback", "second": 38.3},
+    {"kind": "pass", "name": "motion-director", "text": "Recorded two second loop and limits", "second": 50.6},
+    {"kind": "load", "name": "motion-qa", "text": "Check source before encoding", "second": 54.1},
+    {"kind": "fail", "name": "motion-qa", "text": "Source exceeds budget at 1699183 bytes", "second": 60.2},
+    {"kind": "load", "name": "video-optimizer", "text": "Reduce size at width 800 and CRF 30", "second": 63.7},
+    {"kind": "pass", "name": "video-optimizer", "text": "Created both MP4s and JPEG poster", "second": 73.3},
+    {"kind": "load", "name": "motion-qa", "text": "Recheck both renditions with original limits", "second": 76.7},
+    {"kind": "pass", "name": "motion-qa", "text": "Both silent at 30 fps under 400000 bytes", "second": 88.4}
+  ]},
+  provider: {title:"Higgsfield \u00b7 Quote retry",description:"Webcraft validates saved responses from a live CLI estimate. Auto failed, then Seedance 2.0 returned a 22.5-credit quote. No video was purchased.",events:[
+    {"kind": "load", "name": "skill-router", "text": "Route offline quote validation", "second": 11.9},
+    {"kind": "pass", "name": "skill-router", "text": "Selected shot planning and offline estimates", "second": 20.4},
+    {"kind": "load", "name": "motion-director", "text": "Plan one ceramic bowl shot", "second": 22.8},
+    {"kind": "pass", "name": "motion-director", "text": "One timed shot includes still and acceptance criteria", "second": 34.2},
+    {"kind": "load", "name": "higgsfield-video", "text": "Check recorded automatic quote", "second": 36.8},
+    {"kind": "fail", "name": "higgsfield-video", "text": "Auto status 1 because seedance_2_6 was unavailable", "second": 44.3},
+    {"kind": "load", "name": "higgsfield-video", "text": "Verify explicit retry within 25 credits", "second": 47.9},
+    {"kind": "pass", "name": "higgsfield-video", "text": "seedance_2_0 status 0 and 22.5 of 25 credits", "second": 55.9}
+  ]},
   heading:{title:"Heading regression",description:"A heading test fails in an empty project. Watch Webcraft create the missing page and rerun the test.",events:headingEvents},
   // Captured skill events
   full: {title:"Full-stack \u00b7 Counter feature",description:"Trace a small counter from repository audit and design to a JavaScript increment check, documentation and project guidance.",events:[
@@ -623,7 +668,7 @@ const coverage=new Set(Object.values(recordings).flatMap(run=>run.events.filter(
 byId("library-count").textContent=Object.keys(recordings).length+" recordings · "+coverage.size+" skills loaded";
 const paths = {
   recording:["Recorded playback","Original timestamps · Shortened pauses. Events show skill reads and outcomes reported by the agent.",""],
-  all:["All 23 skills","Play six examples covering all 23 skills, starting with a bug fix. Choose a workflow to play it on its own.",""],
+  all:["All 28 skills","Play seven examples covering all 28 skills, starting with a bug fix. Choose a workflow to play it on its own.",""],
   full:["Full-stack feature","A typical application change uses repository context, design, implementation, runtime proof, tests and a separate review.","router audit scope architect backend architect develop quality best perf a11y check.verify test check.review document sync"],
   quick:["Quick website","A new site starts with scope. Skip architect when the design is settled. Verify the resulting page in the browser.","router scope architect develop quality seo a11y vitals check.verify"],
   service:["Backend or API","Design the contract, implement it and verify the service. Backend expertise also supports review.","router audit scope architect backend architect develop check.verify test check.review document sync"],
@@ -633,6 +678,7 @@ const paths = {
   character:["Interactive character","Prepare and validate the character layers, check eligible assets, then test the web experience.","router scope live assets quality perf a11y vitals check.verify"],
   workspace:["Workspace handoff","A proposal ends in chat. An approved migration adds a walk test and a correction loop inside icm-architect.","router icm"],
   copy:["Human-facing text","Draft, score and edit the prose. Repeat the affected pass when the draft falls short.","router stop edit"],
+  video:["Cinematic web video","Plan the page, prepare a shot, encode web variants and repeat failed playback checks.","router continuity director higgs encode motionqa develop quality perf a11y vitals check.verify"],
   media:["Owned AI assets","Identify marks, process eligible assets within scope and verify the output.","router assets"]
 };
 const route=byId("route");
@@ -772,8 +818,9 @@ byId("zoom").onclick=()=>{
 };
 
 // Each example starts with a new request. A frame can represent parallel checks.
-const tourExamples=["bug","full","scene","character","copy","workspace"];
+const tourExamples=["bug","full","scene","character","copy","workspace","video"];
 const exampleTitles={
+  video:"Create a cinematic hero",
   bug:"Fix a broken cart", full:"Build a storefront", quick:"Launch a landing page",
   service:"Add an orders API", url:"Upgrade a live site", scene:"Create a scrolling scene",
   character:"Animate a character", copy:"Edit release notes", workspace:"Map a handoff",
@@ -902,6 +949,20 @@ function buildExample(workflow,fail,broadAudit=false) {
       }
       add("icm","The paths resolve. Present the proposed layout in chat for review.","pass");
       break;
+    case "video":
+      add("continuity","Pin the reference layout, typography and poster frame.");
+      add("director","Plan the shot, loop boundary, byte limit and reduced-motion alternative.");
+      add("higgs","Check the model and estimate. Only generate with approval, or use supplied footage.");
+      add("encode","Create responsive MP4 renditions and a poster from the chosen clip.");
+      if (fail) {
+        add("motionqa","The desktop rendition exceeds the agreed size limit.","fail");
+        add("encode","Change compression and encode from the original master again.","return");
+      }
+      add("motionqa","Repeat the file checks with the original budget.","pass");
+      add("develop","Wire up the responsive sources, still fallback and pause control.");
+      auditWeb("Review speed, accessibility and layout stability.");
+      add("check.verify","Verify playback, looping and reduced motion on desktop and mobile.","pass");
+      break;
     case "media":
       add("assets","Check the eligible source file, identify marks and verify the processed output.");
       if (fail) {
@@ -931,6 +992,7 @@ const task=byId("task");
 const matchHint=byId("match");
 const initialHint=matchHint.textContent;
 const signals=[
+  ["video",/higgsfield|cinematic|hero video|video loop|video optimization|motion design|motion qa|video background|background video|optimize video|generate video/],
   ["workspace",/hand[- ]?off|context map|workspace|map (?:the |my |this )?(?:repo|project)|\bicm\b/],
   ["media",/watermark|provenance|c2pa|asset hygiene/],
   ["bug",/\b(?:bugs?|debug|broken|crash\w*|regression|fails?|failing|errors?|exception|500|404)\b|doesn.t work|not working/],
@@ -959,7 +1021,7 @@ function routePrompt() {
   const match=signals.find(([,pattern])=>pattern.test(prompt));
   const building=/\b(build|develop|make|create|implement|launch)\b/.test(prompt);
   auditOnly=!!prompt && !building && !/upgrade|redesign|implement fixes|fix (?:the )?findings/.test(prompt)
-    && (match?.[0]==="url" || (requestedChecks.length && !["bug","copy","media","workspace"].includes(match?.[0])));
+    && (match?.[0]==="url" || (requestedChecks.length && !["bug","copy","media","workspace","video"].includes(match?.[0])));
   let choice=match?.[0] || (requestedChecks.length?"url":"full");
   if (auditOnly) choice="url";
   if (choice==="service" && /website|front.?end|landing page/.test(prompt)) choice="full";
@@ -988,6 +1050,7 @@ function promptFrames() {
     }
     return [...flow,{...batch,kind:"pass",description:"Report the findings, supporting evidence and any remaining gaps."}];
   }
+  if(workflow==="video") return result;
   const descriptions={
     scope:"Define the task boundaries and what a successful result should do.",
     audit:"Inspect the project conventions and the code affected by this request.",
@@ -1030,7 +1093,7 @@ function recordedFrames(){
   const pending=new Set();
   return recording.map((event,index)=>{
     const id=[...skills].find(([,skill])=>skill.name===event.name)[0];
-    const retry=pending.has(event.name) || (recording[index-1]?.kind==="fail" && ["debug","develop"].includes(id));
+    const retry=pending.has(event.name) || (recording[index-1]?.kind==="fail" && ["debug","develop","encode"].includes(id));
     if(["fail","blocked"].includes(event.kind)) pending.add(event.name);
     if(event.kind==="pass") pending.delete(event.name);
     const kind=event.kind==="load" ? (retry?"return":"step") : event.kind==="blocked"?"fail":event.kind;

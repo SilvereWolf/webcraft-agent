@@ -18,7 +18,7 @@ Do **NOT** summon `webcraft-agent` when:
 
 When `webcraft-agent` is summoned, the active workflow MUST:
 
-1. **Route via `skill-router` (`skills/skill-router/SKILL.md`)** using `[skill-router]` audit prefixes across **Tier 1** (the 24 bundled core skills) and **Tier 2** (local domain specialists such as `web-perf`, `modern-web-guidance`, `cloudflare`, `figma`, `browser`).
+1. **Route via `skill-router` (`skills/skill-router/SKILL.md`)** using `[skill-router]` audit prefixes across **Tier 1** (the 28 bundled core skills) and **Tier 2** (local domain specialists such as `web-perf`, `modern-web-guidance`, `cloudflare`, `figma`, `browser`).
 2. **Follow Dynamic Engineering Depth & Specialist Pairing**:
    - **Agent workspace design**. When the requested deliverable is an ICM workspace, context map, or repeatable file-based workflow, load `icm-architect`. Propose a migration map and wait for approval before reorganizing an existing workspace.
    - **Quick Website / Landing Page**: `Alpha` (`scope` -> `architect` if undecided -> `develop` -> `web-quality-audit` -> `check verify`).
@@ -33,3 +33,7 @@ When `webcraft-agent` is summoned, the active workflow MUST:
    - **Project Brand Gate (`design-continuity`)**: Before any user-facing design work, verify the approved brand for the target project. Before handoff, check the exact rendered candidate, including affected states and sizes. An unapproved reference, drift, or missing rendered evidence blocks a branded result.
 
 For behavior changes, use the [acceptance slice](../skills/design-continuity/acceptance.md) at scope and check/review. Do not infer a production result from a passing local receipt.
+
+## Motion and video
+
+For cinematic video, hero loops, motion design, Higgsfield, encoding or motion QA, follow the motion branch in skill-router. Load motion-director for shot planning and preserve design-continuity on user-facing pages. Require explicit budget approval before remote generation.

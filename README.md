@@ -14,6 +14,29 @@ Start with the [heading regression](https://silverewolf.github.io/webcraft-agent
 
 These are real Codex runs on small, deliberately scoped projects. The tasks specify which skills to exercise and some begin with missing files or failing checks. The chart preserves loader events and agent-reported outcomes. The web audit checks local source, the visual examples test controller logic, and the asset example checks tool availability. Entering a custom task switches to a keyword-based simulation. Select **Recorded playback** to return to the recordings.
 
+## Motion and video in 1.4.0
+
+[Play the web video regression](https://silverewolf.github.io/webcraft-agent/?run=motion) or [inspect the Higgsfield quote retry](https://silverewolf.github.io/webcraft-agent/?run=provider). The first run uses an FFmpeg test clip. The second validates recorded responses from the signed-in CLI. No generation credits were spent.
+
+For a new shot, install the [official Higgsfield CLI](https://github.com/higgsfield-ai/cli), run `higgsfield auth login`, and select a workspace. Run these commands from the checkout in a network-enabled terminal. Sandbox restrictions may block remote calls in a live Codex session.
+
+```sh
+python3 skills/higgsfield-video/scripts/shot.py probe
+python3 skills/higgsfield-video/scripts/shot.py estimate --model seedance_2_0 --prompt "Slow push toward a ceramic bowl"
+```
+
+The estimate is a quote, not a price guarantee. For approved generation replace `estimate` with `submit` and supply `--approved --budget CREDITS --receipt PRIVATE_PATH`. Each receipt reserves one attempt and holds the provider response. Keep it private and reuse the downloaded master. Reconcile a timeout with the provider before authorizing a retry.
+
+For a silent background clip, install FFmpeg with ffprobe and run the following against a local master. Use a fresh output directory for each attempt.
+
+```sh
+python3 skills/video-optimizer/scripts/encode.py master.mp4 web-video
+python3 skills/motion-qa/scripts/verify.py web-video/desktop.mp4 --max-bytes 4000000
+python3 skills/motion-qa/scripts/verify.py web-video/mobile.mp4 --max-bytes 2000000
+```
+
+Check loop seams, reduced motion, fallback and browser playback separately. File verification covers format, average frame rate, decoding and byte limits.
+
 ## Live flowchart
 
 To run the actual agent, use a local checkout, Python 3.9 or later and a signed-in Codex CLI on macOS or Linux.
@@ -41,7 +64,7 @@ Each upstream project covers a distinct failure mode in full-stack web, visual, 
 | **Web Quality & Lighthouse 13+ (6 skills)** | [`addyosmani/web-quality-skills`](https://github.com/addyosmani/web-quality-skills) | Adds evidence-led audits for Core Web Vitals (`LCP`, `INP`, `CLS`), runtime performance, WCAG 2.2 accessibility, technical SEO, and security best practices instead of guessing optimizations. |
 | **Backend Systems Engineering (1 skill)** | [`codewithowais/senior-backend-dev`](https://github.com/codewithowais/senior-backend-dev) | Grounds APIs (REST, GraphQL, gRPC), database schemas/migrations, ADRs, and failure-mode design across Node.js/TypeScript, Python, Java, Go, and Rust. |
 | **2.5D Parallax & Live2D Visuals (2 skills)** | [`EvoLinkAI/Awesome-Nano-Banana-3-usecases-library`](https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library) | Adds scroll-driven 4K 2.5D multi-plane parallax websites (`nano-banana-parallax`) and zero-dependency WebGL interactive avatars (`nano-banana-live2d`), with generated assets routed straight through `remove-ai-watermarks` before shipping. |
-| **Autonomous Router (1 skill)** | [`Liber1917/skill-router`](https://github.com/Liber1917/skill-router) | Reads plain-English requests (or pasted URLs), discovers all 24 bundled skills plus local specialists, chooses workflow depth (`Alpha` vs `Beta/GA`), and outputs a grep-able `[skill-router]` audit trail. |
+| **Autonomous Router (1 skill)** | [`Liber1917/skill-router`](https://github.com/Liber1917/skill-router) | Reads plain-English requests (or pasted URLs), discovers all 28 bundled skills plus local specialists, chooses workflow depth (`Alpha` vs `Beta/GA`), and outputs a grep-able `[skill-router]` audit trail. |
 | **Structural Copy Rules (1 skill)** | [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) | Acts as Stage 1 during drafting: eliminates throat-clearing openers, em-dash crutches, passive inanimate agency, and binary contrasts with a 5-dimension `35/50` scorecard. |
 | **Voice-Preserving Edit (1 skill)** | [`petergyang/no-ai-slop`](https://github.com/petergyang/no-ai-slop) | Acts as Stage 2 before delivery: runs a minimum-effective editorial pass so headlines, UI microcopy, and docs keep crisp human voice instead of becoming bland corporate text. |
 | **AI Provenance Hygiene (1 skill)** | [`wiltodelta/remove-ai-watermarks`](https://github.com/wiltodelta/remove-ai-watermarks) | Audits and strips visible AI watermarks, C2PA/EXIF/XMP metadata, audio marks, and text provenance from **user-owned** AI media before shipping (never touching third-party stock assets). |
@@ -159,13 +182,15 @@ flowchart TB
         AuditLog["[skill-router] Grep-able Audit Trail"]
     end
 
-    subgraph Tier1["Tier 1: 23 Bundled Core Skills"]
+    subgraph Tier1["Tier 1: 28 Bundled Core Skills"]
         direction TB
         ICM["icm-architect (workspace design and handoff maps)"]
         JSM["JS Mastery Lifecycle (9: scope, audit, architect, develop, check, test, document, sync, debug)"]
         WQ["Web Quality Suite (6: web-quality-audit, core-web-vitals, performance, accessibility, seo, best-practices)"]
         SBD["Backend Engineering (1: senior-backend-dev APIs, DB schemas, ADRs, reliability)"]
         NB3["Interactive Visuals (2: nano-banana-parallax 4K 2.5D, nano-banana-live2d WebGL avatar)"]
+        Design["Design continuity"]
+        Motion["Motion director → Higgsfield or supplied video → optimizer → motion QA"]
         Gates["Mandatory Exit Gates (stop-slop, no-ai-slop, remove-ai-watermarks)"]
     end
 
@@ -191,6 +216,8 @@ flowchart TB
     SR --> Tier1
     SR -.->|"Opportunistic domain match"| Tier2
     Gates --> CLI
+    SR --> Design --> Motion
+    Motion --> Browser
     NB3 -->|"Default zero-key layer generation"| ImgGen
     NB3 -.->|"Clean generated RGBA layers"| CLI
     NB3 -.->|"Playwright pixel and avatar QA"| Browser
@@ -220,7 +247,7 @@ sequenceDiagram
     else Web / Dashboard / Backend / Visual / URL Intent Detected
         Hook-->>H: systemMessage ("[webcraft-agent] Auto-summon active")
         H->>W: Summon webcraft-agent (via rule + hook)
-        W->>R: Enter ENTRY GUARD -> SCAN (23 Tier-1 + Tier-2)
+        W->>R: Enter ENTRY GUARD -> SCAN (28 Tier-1 + Tier-2)
         R-->>W: [skill-router] Selected Depth + Pipeline Plan
 
         loop Feature / Backend / Visual / Upgrade Loop
@@ -259,7 +286,7 @@ stateDiagram-v2
     PassThrough --> [*]
 
     EntryGuard --> ScanSkills : Website, dashboard, 2.5D/Live2D, backend/API, URL audit, or bug detected
-    ScanSkills --> MatchAndScore : 23 Tier-1 bundled + N Tier-2 local skills indexed
+    ScanSkills --> MatchAndScore : 28 Tier-1 bundled + N Tier-2 local skills indexed
 
     MatchAndScore --> AutoLoadHigh : Confidence >= 0.85 or clear workflow phase
     MatchAndScore --> Disambiguate : Medium conflict or Low < 0.50
@@ -326,7 +353,7 @@ flowchart LR
 
 ---
 
-## Bundled Skills Matrix (23 Tier-1 Skills)
+## Bundled Skills Matrix (28 Tier-1 Skills)
 
 | Skill | Role | Upstream Source |
 | --- | --- | --- |
@@ -347,6 +374,11 @@ flowchart LR
 | `seo` | Technical SEO, metadata, crawlability, and structured data | `addyosmani/web-quality-skills` |
 | `best-practices` | Web security hardening, modern compatibility, and code quality | `addyosmani/web-quality-skills` |
 | `senior-backend-dev` | Production REST/GraphQL/gRPC APIs, DB schemas, ADRs, reliability | `codewithowais/senior-backend-dev` |
+| `design-continuity` | Preserve visual references across screens | Webcraft |
+| `motion-director` | Plan choreography, shot boundaries and fallbacks | Webcraft |
+| `higgsfield-video` | Estimate and submit approved shots | Webcraft |
+| `video-optimizer` | Encode web variants and poster | Webcraft |
+| `motion-qa` | Verify media and browser playback | Webcraft |
 | `nano-banana-parallax` | Scroll-driven 4K multi-plane 2.5D parallax storytelling websites | `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library` |
 | `nano-banana-live2d` | Live2D-style zero-dependency WebGL interactive web character | `EvoLinkAI/Awesome-Nano-Banana-3-usecases-library` |
 | `stop-slop` | Stage 1 AI-slop drafting guardrails + `35/50` scorecard | `hardikpandya/stop-slop` |

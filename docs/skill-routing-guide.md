@@ -78,3 +78,8 @@ Running two generic prose rewriters blindly creates churn. `webcraft-agent` spli
   - Video marks + bundled FFmpeg: `uv tool install "remove-ai-watermarks[video]"`
   - Apple Silicon local text regeneration: `uv tool install "remove-ai-watermarks[text-mlx]"`
   - Audio spectral/neural cleaning: `uv tool install "remove-ai-watermarks[audio-detect,audio-codec]"`
+
+
+## Cinematic web video
+
+Start with design-continuity and motion-director. Use higgsfield-video for a new approved shot or supply a local master. Pass footage through video-optimizer and motion-qa. Retry an over-budget rendition locally. Reconcile provider jobs before any approved resubmission. For interactive pages continue through develop, web-quality-audit and check verify.
