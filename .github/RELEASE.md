@@ -30,3 +30,9 @@ flowchart TD
 ## Trust boundary
 
 The staging workflow requests read access only and contains no publishing job. Repository settings enforce required checks, independent review and deployment reviewers. The owner can still change repository settings. Keep the owner's GitHub credentials out of unattended Webcraft sessions. Use a separate contributor identity with no administration, deployment approval or workflow editing permission. GitHub authenticates accounts and cannot tell who is using a shared token or whether a reviewer inspected each file.
+
+## Verify the PR identity
+
+For a Webcraft draft, check the PR author is the installed Webcraft GitHub App. The contributor who prepared the branch can differ from the bot that opened the PR. Match the staging run to this PR number and its current head SHA before using the evidence. Reject artifacts from a different branch, revision or attempt.
+
+The app needs pull request write access and read access to Actions, repository contents and metadata. Keep it scoped to this repository. Leave deployment, administration, workflow editing and code writes disabled. Reserve both environment decisions for SilvereWolf and keep administrator bypass disabled.
